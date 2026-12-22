@@ -272,7 +272,7 @@ export default function App() {
             <Link to="/terms">이용약관</Link>
             <Link to="/privacy">개인정보 처리방침</Link>
             {!user && <Link to="/login?mode=register">회원가입</Link>}
-            {user && <Link to="/account">내 정보·비밀번호 변경</Link>}
+            {user && <Link to="/account">{staff ? '내 정보' : '내 정보·비밀번호 변경'}</Link>}
           </section>
         </div>
       </dialog>

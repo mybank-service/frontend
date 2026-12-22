@@ -4,7 +4,7 @@ import { useAuth } from '../stores/auth'
 import { ApiError } from '../lib/api'
 import AppIcon from '../components/AppIcon'
 import ErrorNotice from '../components/ErrorNotice'
-import { destinationAfterAuthentication } from '../lib/navigation'
+import { destinationAfterAuthentication, staffLoginHref } from '../lib/navigation'
 import SignupAgreements from '../components/SignupAgreements'
 import {
   agreementErrorCodes,
@@ -175,6 +175,12 @@ export default function AuthPage() {
               안내를 받지 못한 변경은 다시 확인해 주세요.
             </div>
           )}
+          {params.get('staffLogin') === 'failed' && !registering && (
+            <div className="notice" role="status">
+              직원 로그인을 마치지 못했습니다. 다시 시도해도 같으면 운영 관리자에게 계정 상태를
+              확인해 주세요.
+            </div>
+          )}
           <ErrorNotice
             error={error}
             message={
@@ -284,6 +290,12 @@ export default function AuthPage() {
               {registering ? '로그인으로 이동' : '처음 이용하시나요? 회원가입'}
               <AppIcon name="chevron" size={14} />
             </button>
+            {!registering && (
+              <a className="text-button" href={staffLoginHref(params.get('redirect'))}>
+                직원 로그인
+                <AppIcon name="chevron" size={14} />
+              </a>
+            )}
           </div>
         </div>
         <aside className="auth-information">

@@ -51,7 +51,7 @@ npm run dev
 
 관리자 변경(등록·정책 발행·판매 중지)은 모두 확인 대화상자를 거치며 `Idempotency-Key`를 요청 내용에 묶어 둡니다. 응답을 받지 못했거나 5xx로 결과가 불명확하면 같은 키로만 다시 보내고, 화면에서 등록·반영 여부를 먼저 조회할 수 있습니다. 정책 발행은 화면에 보여 준 현재 버전을 `expectedCurrentVersion`으로 보내며, 다른 관리자가 먼저 발행해 409 `POLICY_VERSION_CONFLICT`가 오면 최신 정책을 다시 불러와 직접 바꾼 항목만 유지한 채 다시 확인받습니다. 변경 요청이 403이면 `/auth/me`로 세션 만료·권한 변경·CSRF 갱신을 구분합니다.
 
-백엔드 `local` 프로필의 가상 고객은 `customer@omb.local` / `OmbDemo123!`입니다. 직원은 `reviewer@omb.local`, `admin@omb.local`이며 같은 개발용 비밀번호를 사용합니다. 실제 개인정보를 입력하지 마세요. 다른 프로필에서는 개발 계정이 생성되지 않습니다.
+백엔드 `local` 프로필의 가상 고객은 `customer@omb.local` / `OmbDemo123!`입니다. 직원(`reviewer@omb.local`, `admin@omb.local`)은 로그인 화면의 **직원 로그인**을 눌러 별도의 직원 인증 서버(oh-my-auth)에서 비밀번호와 인증 앱 코드로 로그인합니다. 인증 서버가 켜져 있어야 하며 설정은 backend README에 있습니다. 실제 개인정보를 입력하지 마세요. 다른 프로필에서는 개발 계정이 생성되지 않습니다.
 
 ## 검증
 

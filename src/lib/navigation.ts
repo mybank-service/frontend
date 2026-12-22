@@ -24,6 +24,15 @@ export function destinationAfterAuthentication(
   return internal
 }
 
+/**
+ * Where "staff login" leads: out of this app to the staff authentication server and back to `/login`, signed in, with the same
+ * `redirect`. It must be a page load, not a route.
+ */
+export function staffLoginHref(redirect: string | null) {
+  const start = '/api/v1/auth/staff/login/oh-my-auth'
+  return redirect ? `${start}?redirect=${encodeURIComponent(redirect)}` : start
+}
+
 export function isStaffPath(path: string) {
   return path === '/staff' || path.startsWith('/staff/')
 }

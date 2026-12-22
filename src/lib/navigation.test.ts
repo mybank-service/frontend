@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { anchorId, destinationAfterAuthentication } from './navigation'
+import { anchorId, destinationAfterAuthentication, staffLoginHref } from './navigation'
 
 describe('authentication destinations', () => {
   it('returns every role to its own account page', () => {
@@ -35,6 +35,12 @@ describe('authentication destinations', () => {
     expect(destinationAfterAuthentication('/products', 'ADMIN')).toBe('/staff')
     expect(destinationAfterAuthentication(null, 'ADMIN')).toBe('/staff')
     expect(destinationAfterAuthentication('/applications/old-record', 'CUSTOMER', true)).toBe('/my')
+  })
+  it('carries the screen staff came from through the staff login', () => {
+    expect(staffLoginHref(null)).toBe('/api/v1/auth/staff/login/oh-my-auth')
+    expect(staffLoginHref('/staff/reviews?status=APPLIED&q=a b')).toBe(
+      '/api/v1/auth/staff/login/oh-my-auth?redirect=%2Fstaff%2Freviews%3Fstatus%3DAPPLIED%26q%3Da%20b',
+    )
   })
   it('returns staff to the review screen they were sent away from', () => {
     expect(destinationAfterAuthentication('/staff/reviews/app-1', 'REVIEWER')).toBe(

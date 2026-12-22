@@ -987,7 +987,9 @@ input:where([type='radio']) {
 .auth-form-links {
   margin-top: 15px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 0 28px;
 }
 .auth-information {
   padding: 42px 50px;

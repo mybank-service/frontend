@@ -13,6 +13,7 @@ import {
 } from '../lib/account'
 import { dateTime } from '../lib/format'
 import { fetchMyAgreements, legalPath, type AgreementRecord } from '../lib/legal'
+import { useAuth } from '../stores/auth'
 import { Link } from 'react-router-dom'
 import AppIcon from '../components/AppIcon'
 import ErrorNotice from '../components/ErrorNotice'
@@ -26,6 +27,8 @@ const fields: PasswordField[] = ['currentPassword', 'newPassword', 'confirmPassw
 const emptyForm: PasswordChange = { currentPassword: '', newPassword: '', confirmPassword: '' }
 
 export default function AccountPage() {
+  // The bank holds no password for staff: they sign in at the staff authentication server.
+  const staff = useAuth().user?.role !== 'CUSTOMER'
   const [account, setAccount] = useState<Account | null>(null)
   const [loadError, setLoadError] = useState<unknown>(null)
   const [reload, setReload] = useState(0)
@@ -102,7 +105,11 @@ export default function AccountPage() {
     <>
       <header className="page-title">
         <h1>내 정보</h1>
-        <p>로그인 기록과 약관 동의 이력을 확인하고 비밀번호를 변경하거나 회원 탈퇴를 신청합니다.</p>
+        <p>
+          {staff
+            ? '직원 계정 정보와 로그인 기록을 확인합니다.'
+            : '로그인 기록과 약관 동의 이력을 확인하고 비밀번호를 변경하거나 회원 탈퇴를 신청합니다.'}
+        </p>
       </header>
 
       <section
@@ -153,19 +160,23 @@ export default function AccountPage() {
                     : '기록 없음(이번이 첫 로그인입니다)'}
                 </dd>
               </div>
-              <div>
-                <dt>비밀번호 변경</dt>
-                <dd>
-                  {account.passwordChangedAt
-                    ? dateTime(account.passwordChangedAt)
-                    : '변경 기록 없음'}
-                </dd>
-              </div>
+              {!staff && (
+                <div>
+                  <dt>비밀번호 변경</dt>
+                  <dd>
+                    {account.passwordChangedAt
+                      ? dateTime(account.passwordChangedAt)
+                      : '변경 기록 없음'}
+                  </dd>
+                </div>
+              )}
             </dl>
             <p className="account-hint">
               <AppIcon name="info" size={16} />
-              직전 로그인 시각이 기억과 다르면 다른 사람이 계정을 사용했을 수 있습니다. 비밀번호를
-              바로 변경해 주세요.
+              직전 로그인 시각이 기억과 다르면 다른 사람이 계정을 사용했을 수 있습니다.{' '}
+              {staff
+                ? '운영 관리자에게 바로 알려 계정을 정지해 주세요.'
+                : '비밀번호를 바로 변경해 주세요.'}
             </p>
           </>
         )}
@@ -211,78 +222,92 @@ export default function AccountPage() {
         )}
       </section>
 
-      <section className="account-card" aria-labelledby="account-protection-title">
-        <h2 id="account-protection-title">로그인 보호</h2>
-        <p>
-          {account
-            ? `이메일 하나에 로그인을 ${account.loginPolicy.maxFailures}회 연속 실패하면 ${account.loginPolicy.lockMinutes}분 동안 로그인이 제한됩니다.`
-            : '연속으로 여러 번 로그인에 실패하면 잠시 로그인이 제한됩니다.'}{' '}
-          비밀번호 변경 화면의 현재 비밀번호 오입력도 같은 횟수에 포함됩니다. 이 기준은 교육용
-          가정값이며 실제 은행의 기준과 다를 수 있습니다.
-        </p>
-      </section>
+      {staff ? (
+        <section className="account-card" aria-labelledby="account-staff-login-title">
+          <h2 id="account-staff-login-title">비밀번호와 인증 앱</h2>
+          <p>
+            직원은 별도의 직원 인증 서버에서 비밀번호와 인증 앱 코드로 로그인합니다. 은행은 직원의
+            비밀번호를 보관하지 않으므로 이 화면에서는 바꿀 수 없습니다.
+          </p>
+        </section>
+      ) : (
+        <>
+          <section className="account-card" aria-labelledby="account-protection-title">
+            <h2 id="account-protection-title">로그인 보호</h2>
+            <p>
+              {account
+                ? `이메일 하나에 로그인을 ${account.loginPolicy.maxFailures}회 연속 실패하면 ${account.loginPolicy.lockMinutes}분 동안 로그인이 제한됩니다.`
+                : '연속으로 여러 번 로그인에 실패하면 잠시 로그인이 제한됩니다.'}{' '}
+              비밀번호 변경 화면의 현재 비밀번호 오입력도 같은 횟수에 포함됩니다. 이 기준은 교육용
+              가정값이며 실제 은행의 기준과 다를 수 있습니다.
+            </p>
+          </section>
 
-      <section className="account-card" aria-labelledby="account-password-title">
-        <h2 id="account-password-title">비밀번호 변경</h2>
-        <p>
-          변경하면 이 화면의 로그인은 유지되고, 다른 브라우저·기기의 로그인은 다음 요청 때
-          종료됩니다. 실제로 사용하는 비밀번호를 입력하지 마세요.
-        </p>
-        {changed && (
-          <div className="notice account-success" role="status">
-            비밀번호를 변경했습니다. 다른 곳의 로그인은 종료되며 다음 로그인부터 새 비밀번호를
-            사용합니다.
-          </div>
-        )}
-        <ErrorNotice
-          error={submitError}
-          message={
-            locked
-              ? `${submitError.message} 제한이 끝날 때까지 비밀번호를 변경할 수 없습니다.`
-              : undefined
-          }
-        />
-        <form className="stack-form account-form" onSubmit={submit} noValidate>
-          <fieldset className="form-fieldset" disabled={pending}>
-            {fields.map((field) => (
-              <div className="bank-application-field" key={field}>
-                <label htmlFor={`account-${field}`}>{passwordFieldLabels[field]}</label>
-                <input
-                  id={`account-${field}`}
-                  type="password"
-                  value={form[field]}
-                  onChange={(event) => edit(field, event.target.value)}
-                  maxLength={72}
-                  autoComplete={field === 'currentPassword' ? 'current-password' : 'new-password'}
-                  required
-                  aria-invalid={!!errors[field]}
-                  aria-describedby={
-                    [
-                      field === 'newPassword' ? 'account-newPassword-help' : '',
-                      errors[field] ? `account-${field}-error` : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' ') || undefined
-                  }
-                />
-                {field === 'newPassword' && (
-                  <p className="bank-application-help" id="account-newPassword-help">
-                    10자 이상, UTF-8 기준 72바이트 이하 · 현재 비밀번호와 달라야 합니다.
-                  </p>
-                )}
-                {errors[field] && (
-                  <p className="bank-application-error" id={`account-${field}-error`}>
-                    {errors[field]}
-                  </p>
-                )}
+          <section className="account-card" aria-labelledby="account-password-title">
+            <h2 id="account-password-title">비밀번호 변경</h2>
+            <p>
+              변경하면 이 화면의 로그인은 유지되고, 다른 브라우저·기기의 로그인은 다음 요청 때
+              종료됩니다. 실제로 사용하는 비밀번호를 입력하지 마세요.
+            </p>
+            {changed && (
+              <div className="notice account-success" role="status">
+                비밀번호를 변경했습니다. 다른 곳의 로그인은 종료되며 다음 로그인부터 새 비밀번호를
+                사용합니다.
               </div>
-            ))}
-            <button className="button button-primary" disabled={pending}>
-              {pending ? '변경 중입니다…' : '비밀번호 변경'}
-            </button>
-          </fieldset>
-        </form>
-      </section>
+            )}
+            <ErrorNotice
+              error={submitError}
+              message={
+                locked
+                  ? `${submitError.message} 제한이 끝날 때까지 비밀번호를 변경할 수 없습니다.`
+                  : undefined
+              }
+            />
+            <form className="stack-form account-form" onSubmit={submit} noValidate>
+              <fieldset className="form-fieldset" disabled={pending}>
+                {fields.map((field) => (
+                  <div className="bank-application-field" key={field}>
+                    <label htmlFor={`account-${field}`}>{passwordFieldLabels[field]}</label>
+                    <input
+                      id={`account-${field}`}
+                      type="password"
+                      value={form[field]}
+                      onChange={(event) => edit(field, event.target.value)}
+                      maxLength={72}
+                      autoComplete={
+                        field === 'currentPassword' ? 'current-password' : 'new-password'
+                      }
+                      required
+                      aria-invalid={!!errors[field]}
+                      aria-describedby={
+                        [
+                          field === 'newPassword' ? 'account-newPassword-help' : '',
+                          errors[field] ? `account-${field}-error` : '',
+                        ]
+                          .filter(Boolean)
+                          .join(' ') || undefined
+                      }
+                    />
+                    {field === 'newPassword' && (
+                      <p className="bank-application-help" id="account-newPassword-help">
+                        10자 이상, UTF-8 기준 72바이트 이하 · 현재 비밀번호와 달라야 합니다.
+                      </p>
+                    )}
+                    {errors[field] && (
+                      <p className="bank-application-error" id={`account-${field}-error`}>
+                        {errors[field]}
+                      </p>
+                    )}
+                  </div>
+                ))}
+                <button className="button button-primary" disabled={pending}>
+                  {pending ? '변경 중입니다…' : '비밀번호 변경'}
+                </button>
+              </fieldset>
+            </form>
+          </section>
+        </>
+      )}
 
       {account && <AccountWithdrawalSection role={account.role} />}
     </>
