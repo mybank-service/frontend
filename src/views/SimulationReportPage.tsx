@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { request } from '../lib/api'
 import { rate, won, wonText } from '../lib/format'
+import { brand } from '../lib/brand'
 import {
   accountKindLabel,
   accountStatus,
@@ -313,9 +314,9 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
           만기 후 경과 이율 비교 <small>교육용 가정값</small>
         </h2>
         <p className="sim-help">
-          OMB 모의 운용은 만기일에 원리금을 자동으로 파킹통장에 넣습니다. 실제 은행에서는 만기 후
-          찾지 않은 돈에 약정 금리보다 낮은 만기후이율을 주는 경우가 많습니다. 아래는 만기 지급액을
-          그대로 두었다고 가정한 비교이며 실제 원장에는 반영되지 않습니다.
+          {brand.name} 모의 운용은 만기일에 원리금을 자동으로 파킹통장에 넣습니다. 실제 은행에서는
+          만기 후 찾지 않은 돈에 약정 금리보다 낮은 만기후이율을 주는 경우가 많습니다. 아래는 만기
+          지급액을 그대로 두었다고 가정한 비교이며 실제 원장에는 반영되지 않습니다.
         </p>
         <div className="sim-report-tiers">
           <table className="sim-table">

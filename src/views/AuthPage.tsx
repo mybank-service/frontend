@@ -3,7 +3,9 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../stores/auth'
 import { ApiError } from '../lib/api'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
 import ErrorNotice from '../components/ErrorNotice'
+import { brand } from '../lib/brand'
 import { destinationAfterAuthentication } from '../lib/navigation'
 import SignupAgreements from '../components/SignupAgreements'
 import {
@@ -124,10 +126,14 @@ export default function AuthPage() {
   return (
     <>
       <header className="page-title">
-        <h1>{registering ? '회원가입' : '로그인'}</h1>
-        <p>
-          {registering ? '학습용 고객 계정을 등록합니다.' : 'Oh My Bank에 오신 것을 환영합니다.'}
-        </p>
+        <div>
+          <h1>{registering ? '회원가입' : '로그인'}</h1>
+          <p>
+            {registering
+              ? '학습용 고객 계정을 등록합니다.'
+              : `${brand.name}에 오신 것을 환영합니다.`}
+          </p>
+        </div>
       </header>
       <div className="auth-tabs" role="tablist" aria-label="회원 서비스">
         <button
@@ -287,17 +293,13 @@ export default function AuthPage() {
           </div>
         </div>
         <aside className="auth-information">
-          <span className="auth-shield">
-            <AppIcon name="shield" size={38} />
-          </span>
+          <BrandMascot pose="hello" size={104} className="auth-mascot" />
           <h2>
-            가상 자금으로 배우는
-            <br />
+            가상 자금으로 배우는 <br />
             은행 이용
           </h2>
           <p>
-            실제 자금 이동 없이
-            <br />
+            실제 자금 이동 없이 <br />
             예·적금 운용과 대출 업무를 경험해 보세요.
           </p>
           <ul>

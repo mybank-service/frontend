@@ -6,9 +6,16 @@
   gap: 16px;
   margin-top: 18px;
   padding: 18px 20px;
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--brand);
-  background: #f5faf8;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+.bank-lab-callout:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
 }
 .bank-lab-callout > svg {
   color: var(--brand);
@@ -44,10 +51,11 @@
   align-content: start;
   gap: 6px;
   min-width: 0;
-  padding: 16px;
+  padding: 18px;
   border: 1px solid var(--border);
-  border-top: 3px solid var(--brand);
-  background: #fff;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
 }
 .bank-lab-metric h3 {
   font-size: 14px;

@@ -27,6 +27,7 @@ import {
   type SimulationDraft,
 } from '../lib/simulation'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
 import ConfirmDialog from '../components/ConfirmDialog'
 import ErrorNotice from '../components/ErrorNotice'
 import SimField from '../components/sim/SimField'
@@ -208,6 +209,16 @@ function CreateSandbox({
 
   return (
     <div className="sim-create-layout">
+      <div className="sim-create-intro">
+        <BrandMascot pose="inspect" size={106} />
+        <div>
+          <h2>모의 운용을 시작하기 전에 조건을 확인하세요</h2>
+          <p>
+            초기 가상 자금·월 급여·급여일을 정하면 파킹통장이 열립니다. 날짜는 직접 진행하기 전까지
+            움직이지 않습니다.
+          </p>
+        </div>
+      </div>
       {closed && (
         <section className="sim-panel sim-closed" aria-labelledby="sim-closed-title">
           <h2 id="sim-closed-title">모의 운용을 종료했습니다</h2>

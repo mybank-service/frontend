@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ApiError } from '../lib/api'
 import { fetchLegalDocument, legalPaths, type LegalCode, type LegalDocument } from '../lib/legal'
+import { brand } from '../lib/brand'
 import ErrorNotice from '../components/ErrorNotice'
 import LegalMarkdown from '../components/LegalMarkdown'
 import OperatorInfo from '../components/OperatorInfo'
@@ -39,7 +40,7 @@ export default function LegalDocumentPage({ code }: { code: LegalCode }) {
     <>
       <header className="page-title">
         <h1>{doc?.title ?? title}</h1>
-        <p>Oh My Bank는 은행업을 배우는 교육용 모의 서비스입니다.</p>
+        <p>{brand.name}는 은행업을 배우는 교육용 모의 서비스입니다.</p>
       </header>
       <nav className="legal-tabs" aria-label="서비스 문서">
         {otherDocuments.map((item) => (

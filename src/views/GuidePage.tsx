@@ -1,12 +1,19 @@
 import { Link } from 'react-router-dom'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
 import ProgressSteps from '../components/ProgressSteps'
+import { brand } from '../lib/brand'
 export default function GuidePage() {
   return (
     <>
       <header className="page-title">
-        <h1>이용안내</h1>
-        <p>Oh My Bank를 이용하기 전에 확인해 주세요.</p>
+        <div className="page-title-mascot">
+          <BrandMascot pose="hello" size={96} />
+          <div>
+            <h1>이용안내</h1>
+            <p>{brand.name}를 이용하기 전에 확인해 주세요.</p>
+          </div>
+        </div>
       </header>
       <nav className="guide-index" aria-label="이용안내 목차">
         <a href="#service">서비스 구성</a>
@@ -139,8 +146,8 @@ export default function GuidePage() {
           <div>
             <strong>실제 금융거래가 발생하지 않습니다.</strong>
             <p>
-              OMB는 은행업 학습용 모의 서비스입니다. 금융상품을 판매·추천하거나 대출을 중개하지
-              않으며, 실제 금융기관·신용정보와 연결하지 않습니다.
+              {brand.name}는 은행업 학습용 모의 서비스입니다. 금융상품을 판매·추천하거나 대출을
+              중개하지 않으며, 실제 금융기관·신용정보와 연결하지 않습니다.
             </p>
           </div>
         </div>
