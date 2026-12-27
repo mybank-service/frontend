@@ -7,6 +7,9 @@
 /** Public, crawlable screens only; every entry must be a route declared in `pageTitle.ts`. */
 export const sitemapPaths = [
   '/',
+  '/spending',
+  '/cards',
+  '/academy',
   '/about',
   '/guide',
   '/terms',

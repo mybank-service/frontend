@@ -179,6 +179,8 @@ summary:focus-visible {
 }
 .brand-mark {
   display: block;
+  border-radius: 50%;
+  object-fit: cover;
 }
 .brand-wordmark {
   line-height: 1;
