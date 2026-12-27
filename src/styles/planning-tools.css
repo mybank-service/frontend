@@ -12,10 +12,9 @@
   flex-wrap: wrap;
   gap: 6px 12px;
   padding: 14px 16px;
-  border: 1px solid #efd4cb;
-  border-left: 4px solid #b04a3c;
-  border-radius: 5px;
-  background: #fff7f4;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
   color: #7d3f33;
   font-size: 14px;
   line-height: 1.7;
@@ -39,17 +38,15 @@
 .real-rate-message {
   margin: 0 0 18px;
   padding: 12px 14px;
-  border: 1px solid #d7e9de;
-  border-left: 4px solid var(--brand);
-  border-radius: 5px;
-  background: #f4faf6;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
   font-size: 14px;
   line-height: 1.7;
   word-break: keep-all;
 }
 .real-rate-message.negative {
-  border-color: #efd4cb;
-  border-left-color: #b04a3c;
-  background: #fff7f4;
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
   color: #7d3f33;
 }

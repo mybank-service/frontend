@@ -18,6 +18,7 @@ import {
   type ConceptProgress,
 } from '../lib/learningProgress'
 import { useLearningProgress } from '../lib/useLearningProgress'
+import { documentTitle } from '../lib/pageTitle'
 import { dateTime } from '../lib/format'
 import AppIcon from '../components/AppIcon'
 import ErrorNotice from '../components/ErrorNotice'
@@ -249,7 +250,7 @@ export default function ConceptPage() {
     fetchConcept(slug, controller.signal)
       .then((detail) => {
         setConcept(detail)
-        document.title = `${detail.title} | Oh My Bank`
+        document.title = documentTitle(detail.title)
       })
       .catch((cause) => {
         if (!controller.signal.aborted) setError(cause)

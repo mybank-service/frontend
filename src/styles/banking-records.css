@@ -74,12 +74,13 @@
   margin-top: 42px;
 }
 .bank-application-table-wrap {
-  border-top: 2px solid var(--brand-dark);
+  border-top: 1px solid var(--border-strong);
 }
 .bank-application-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
 .bank-application-table th {
   padding: 17px 16px;

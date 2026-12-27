@@ -1,7 +1,8 @@
 import { matchPath } from 'react-router-dom'
+import { brand } from './brand'
 import { calculatorInfo, isCalculatorKind } from './learning'
 
-export const siteName = 'Oh My Bank'
+export const siteName = brand.name
 export const notFoundTitle = '페이지를 찾을 수 없음'
 
 type TitleRule = readonly [pattern: string, title: string | ((params: Params) => string)]

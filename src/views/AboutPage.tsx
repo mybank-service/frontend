@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
+import { brand } from '../lib/brand'
 import { calculatorInfo, calculatorKinds } from '../lib/learning'
 import '../styles/launch.css'
 
@@ -105,11 +107,16 @@ export default function AboutPage() {
   return (
     <>
       <header className="page-title">
-        <h1>서비스 소개</h1>
-        <p>
-          Oh My Bank는 은행업을 배우고, 숫자로 확인하고, 내 전략을 세우고, 가상 시간으로 운용해 보는
-          교육용 모의 서비스입니다.
-        </p>
+        <div className="page-title-mascot">
+          <BrandMascot pose="hello" size={102} />
+          <div>
+            <h1>서비스 소개</h1>
+            <p>
+              {brand.name}는 은행업을 배우고, 숫자로 확인하고, 내 전략을 세우고, 가상 시간으로
+              운용해 보는 교육용 모의 서비스입니다.
+            </p>
+          </div>
+        </div>
       </header>
       <nav className="guide-index" aria-label="서비스 소개 목차">
         <a href="#purpose">목적</a>

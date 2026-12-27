@@ -109,26 +109,33 @@
 }
 .loan-tabs {
   display: flex;
+  gap: 6px;
   margin-top: 28px;
-  border-bottom: 2px solid var(--brand);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 .loan-tabs button {
-  min-height: 46px;
-  padding: 0 22px;
+  min-height: 44px;
+  padding: 0 20px;
   border: 1px solid var(--border);
-  border-bottom: 0;
-  border-radius: 7px 7px 0 0;
-  background: #f8faf8;
-  color: #6f7a73;
-  font-size: 15px;
-  font-weight: 500;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
 }
-.loan-tabs button + button {
-  border-left: 0;
+.loan-tabs button:hover:not([aria-selected='true']) {
+  border-color: var(--brand-border);
+  color: var(--brand-dark);
+  background: var(--surface-soft);
 }
 .loan-tabs button[aria-selected='true'] {
-  background: var(--brand);
-  border-color: var(--brand);
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
   color: white;
 }
 .loan-tab-panel {

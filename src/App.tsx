@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from './stores/auth'
-import BrandLogo from './components/BrandLogo'
+import BrandLogo, { BrandMark } from './components/BrandLogo'
+import { brand } from './lib/brand'
 import AppIcon from './components/AppIcon'
 import ErrorNotice from './components/ErrorNotice'
 import HomePage from './views/HomePage'
@@ -513,9 +514,15 @@ export default function App() {
           </nav>
           <div className="footer-bottom">
             <div>
-              <strong>Oh My Bank</strong>
-              <p>은행업을 배우고 계산하고 가상 시간으로 예·적금을 운용해 보는 교육용 모의 서비스</p>
-              <small>© {new Date().getFullYear()} Oh My Bank. All rights reserved.</small>
+              <span className="footer-brand-row">
+                <BrandMark size={20} />
+                <strong>{brand.name}</strong>
+                <span className="footer-temp-note">임시명</span>
+              </span>
+              <p>{brand.description}</p>
+              <small>
+                © {new Date().getFullYear()} {brand.name}. All rights reserved.
+              </small>
             </div>
             <p className="footer-disclaimer">
               실제 금융상품 판매·추천·대출 중개·자금 이동을 제공하지 않습니다.
