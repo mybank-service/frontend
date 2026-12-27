@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom'
 import { brand } from '../lib/brand'
 
 /**
- * Pure fill geometric MyBank symbol: two balanced pillars cradling a brass coin above a middle step.
- * Reads subtly as "M" (vault pillars + coin) with zero strokes for crisp rendering down to 16px.
+ * Pure fill geometric MyBank symbol: a brass coin settling into a layered teal passbook.
+ * Mirrors Haedam's passbook + coin motif with zero strokes for crisp rendering down to 16px.
  */
 export function BrandMark({ size = 24, mono = false }: { size?: number; mono?: boolean }) {
-  const pillar = mono ? 'currentColor' : '#153f38'
-  const middle = mono ? 'currentColor' : '#007c6e'
+  const cover = mono ? 'currentColor' : '#153f38'
+  const front = mono ? 'currentColor' : '#007c6e'
   const coin = mono ? 'currentColor' : '#e8ab3b'
+  const clasp = mono ? 'currentColor' : '#f4f8f6'
   return (
     <svg
       className="brand-mark"
@@ -18,10 +19,23 @@ export function BrandMark({ size = 24, mono = false }: { size?: number; mono?: b
       fill="none"
       aria-hidden="true"
     >
-      <rect x="3" y="6" width="5" height="15" rx="2.5" fill={pillar} />
-      <rect x="9.5" y="11.5" width="5" height="9.5" rx="2.5" fill={middle} />
-      <rect x="16" y="6" width="5" height="15" rx="2.5" fill={pillar} />
-      <circle cx="12" cy="6.6" r="2.6" fill={coin} />
+      {/* Back passbook cover */}
+      <rect x="3" y="7.5" width="16" height="12.5" rx="3" fill={cover} opacity={mono ? 0.45 : 1} />
+      {/* Brass coin tucked into the passbook pocket */}
+      <circle cx="13.5" cy="8.2" r="4.6" fill={coin} />
+      {/* Front wallet/passbook pocket */}
+      <rect x="4.5" y="10.2" width="16.5" height="10.8" rx="3" fill={front} />
+      {/* Subtle clasp pill on right edge */}
+      <rect
+        x="14.5"
+        y="14.1"
+        width="6.5"
+        height="3"
+        rx="1.5"
+        fill={cover}
+        opacity={mono ? 0.35 : 0.28}
+      />
+      <circle cx="16.2" cy="15.6" r="1.15" fill={clasp} />
     </svg>
   )
 }
@@ -29,13 +43,8 @@ export function BrandMark({ size = 24, mono = false }: { size?: number; mono?: b
 export default function BrandLogo({ to = '/' }: { to?: string }) {
   return (
     <Link to={to} className="brand" aria-label={`${brand.name} 홈`}>
-      <BrandMark size={26} />
-      <span className="brand-wordmark">
-        {brand.wordmark}
-        <span className="brand-dot" aria-hidden="true">
-          .
-        </span>
-      </span>
+      <BrandMark size={28} />
+      <span className="brand-wordmark">{brand.wordmark}</span>
     </Link>
   )
 }

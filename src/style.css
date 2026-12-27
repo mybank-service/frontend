@@ -183,9 +183,6 @@ summary:focus-visible {
 .brand-wordmark {
   line-height: 1;
 }
-.brand-dot {
-  color: var(--brand);
-}
 .bank-main-nav {
   display: flex;
   align-items: center;
