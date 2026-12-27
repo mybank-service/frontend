@@ -11,6 +11,16 @@ type MapArea = { icon: string; title: string; text: string; links: MapLink[] }
 /** Only routes the app actually serves; `note` says when an account is required. */
 const featureMap: MapArea[] = [
   {
+    icon: 'chart',
+    title: '내 소비',
+    text: '월별 지출과 카테고리별 비중을 확인하고 전월 실적에 따라 가상 카드의 월 순혜택을 비교합니다.',
+    links: [
+      { to: '/', label: '소비 리포트' },
+      { to: '/spending', label: '소비 분석' },
+      { to: '/cards', label: '카드 추천' },
+    ],
+  },
+  {
     icon: 'book',
     title: '배우기',
     text: '은행업 개념 카드(핵심 설명·계산 예시·흔한 오해·체크리스트·공식 출처)와 확인 문제, 용어 사전',
@@ -73,8 +83,8 @@ const featureMap: MapArea[] = [
 
 const principles: Array<[title: string, text: string]> = [
   [
-    '서버가 계산합니다',
-    '모든 금액은 원 단위 정수, 금리는 정밀 십진수로 서버가 계산하고 화면은 그 결과만 표시합니다. 결과에는 규칙 버전(예: BANK_RULES_V1, BANK_STRATEGY_V1)을 함께 붙입니다.',
+    '소비 내역은 브라우저에서 계산합니다',
+    '지출 내역과 카드 비교는 브라우저에서만 처리합니다. 금융 계산기와 전략은 서버가 계산합니다. 결과에는 규칙 버전(예: BANK_RULES_V1, BANK_STRATEGY_V1)을 함께 붙입니다.',
   ],
   [
     '공식 출처를 밝힙니다',
@@ -112,8 +122,7 @@ export default function AboutPage() {
           <div>
             <h1>서비스 소개</h1>
             <p>
-              {brand.name}는 은행업을 배우고, 숫자로 확인하고, 내 전략을 세우고, 가상 시간으로
-              운용해 보는 교육용 모의 서비스입니다.
+              {brand.name}는 {brand.description}입니다.
             </p>
           </div>
         </div>

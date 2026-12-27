@@ -14,6 +14,9 @@ type Params = Readonly<Record<string, string | undefined>>
  */
 const titleRules: readonly TitleRule[] = [
   ['/', '홈'],
+  ['/spending', '소비 분석'],
+  ['/cards', '카드 추천'],
+  ['/academy', '금융 학습'],
   ['/about', '서비스 소개'],
   ['/guide', '이용안내'],
   ['/terms', '이용약관'],

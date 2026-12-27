@@ -25,10 +25,21 @@ export default function GuidePage() {
         <div className="section-heading">
           <div>
             <h2>서비스 구성</h2>
-            <p>은행업을 배우고, 숫자로 확인하고, 내 전략을 세우고, 가상 시간으로 운용해 봅니다.</p>
+            <p>
+              월별 지출을 살펴보고 카드별 혜택을 비교해요. 금융 학습과 모의 운용도 이용할 수 있어요.
+            </p>
           </div>
         </div>
         <dl className="guide-scope">
+          <div>
+            <dt>
+              <Link to="/">소비 리포트</Link>
+            </dt>
+            <dd>
+              샘플, 직접 입력, CSV로 지출을 분석해요. 전월 실적과 연회비를 반영해 가상 카드별
+              순혜택을 비교해요. 입력한 내역은 브라우저에서만 처리하며 새로고침하면 사라져요.
+            </dd>
+          </div>
           <div>
             <dt>
               <Link to="/learn">배우기</Link>

@@ -5,7 +5,8 @@ import BrandLogo, { BrandMark } from './components/BrandLogo'
 import { brand } from './lib/brand'
 import AppIcon from './components/AppIcon'
 import ErrorNotice from './components/ErrorNotice'
-import HomePage from './views/HomePage'
+import Report, { useReport } from './views/insights/Report'
+const Academy = lazy(() => import('./views/HomePage'))
 import './styles/legal.css'
 import AdminAccessDenied from './components/AdminAccessDenied'
 import { anchorId, destinationAfterAuthentication, isAdminPath } from './lib/navigation'
@@ -79,6 +80,12 @@ function Protected({
 }
 const adminRoute = (page: ReactNode) => <Protected admin>{page}</Protected>
 export default function App() {
+  const { user } = useAuth()
+  return <Site key={user?.id ?? 'guest'} />
+}
+function Site() {
+  const report = useReport()
+  const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
   const { user, ready, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
@@ -92,6 +99,7 @@ export default function App() {
   const role = user
     ? { CUSTOMER: '고객', REVIEWER: '심사 담당자', ADMIN: '운영 관리자' }[user.role]
     : ''
+  const reporting = ['/', '/spending', '/cards'].includes(location.pathname)
   const knownTitle = routeTitle(location.pathname, location.search)
   // Other roles only see the access notice on an administrator path, so the title stays generic.
   const title = !knownTitle
@@ -143,69 +151,55 @@ export default function App() {
     menuButton.current?.focus()
   }
   return (
-    <div className="bank-site">
+    <div
+      className={
+        'bank-site modern' + (reporting ? ' reports' : '') + (dark && reporting ? ' night' : '')
+      }
+    >
       <a className="skip-link" href="#main">
         본문 바로가기
       </a>
       <header className="bank-header">
-        <div className="bank-utility content-width">
-          <span className="bank-simulation">은행업 학습·모의 서비스</span>
-          <div>
-            {user ? (
-              <>
-                <span className="utility-user">
-                  <strong>{user.name}</strong>님<span className="utility-role">{role}</span>
-                </span>
-                <button disabled={loggingOut} onClick={signOut}>
-                  {loggingOut ? '로그아웃 중' : '로그아웃'}
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/login">로그인</Link>
-                <Link to="/login?mode=register">회원가입</Link>
-              </>
-            )}
-            {user && (
-              <Link to="/account" className="utility-guide">
-                내 정보
-              </Link>
-            )}
-            {user && (
-              <Link to={staff ? '/staff' : '/my'} className="utility-guide">
-                {staff ? '직원업무' : '신청조회'}
-              </Link>
-            )}
-            {admin && (
-              <Link to="/admin/products" className="utility-guide">
-                상품관리
-              </Link>
-            )}
-            <Link to="/guide" className="utility-guide">
-              이용안내
-            </Link>
-          </div>
-        </div>
         <div className="bank-gnb content-width">
           <BrandLogo />
           <nav aria-label="주 메뉴" className="bank-main-nav">
-            <NavLink to="/learn">은행업 학습</NavLink>
-            <NavLink to="/tools">계산기</NavLink>
-            <NavLink to="/strategy">나의 전략</NavLink>
-            <NavLink to="/simulation">모의 운용</NavLink>
-            <NavLink to="/products">업무 체험</NavLink>
+            <NavLink to="/" end>
+              <AppIcon name="home" />홈
+            </NavLink>
+            <NavLink to="/spending">
+              <AppIcon name="chart" />
+              소비 분석
+            </NavLink>
+            <NavLink to="/cards">
+              <AppIcon name="card" />
+              카드 추천
+            </NavLink>
+            <NavLink to="/tools">
+              <AppIcon name="calculator" />
+              금융 계산기
+            </NavLink>
           </nav>
-          <button
-            className="all-menu-button"
-            ref={menuButton}
-            aria-label="전체메뉴"
-            aria-expanded={menuOpen}
-            aria-controls="all-menu"
-            onClick={() => setMenuOpen(true)}
-          >
-            <AppIcon name="menu" size={25} />
-            <span>전체메뉴</span>
-          </button>
+          <div className="user-tools">
+            {reporting && (
+              <button
+                aria-label={dark ? '라이트 모드' : '다크 모드'}
+                onClick={() => setDark(!dark)}
+              >
+                <AppIcon name={dark ? 'sun' : 'moon'} size={21} />
+              </button>
+            )}
+            <Link to={user ? '/account' : '/login'}>{user ? '내 정보' : '로그인'}</Link>
+            <button
+              className="all-menu-button"
+              ref={menuButton}
+              aria-label="전체메뉴"
+              aria-expanded={menuOpen}
+              aria-controls="all-menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <AppIcon name="menu" size={25} />
+            </button>
+          </div>
         </div>
       </header>
       <dialog
@@ -229,7 +223,33 @@ export default function App() {
           }}
         >
           <section>
-            <h3>배우기</h3>
+            <h3>내 소비</h3>
+            <Link to="/">소비 리포트</Link>
+            <Link to="/spending">소비 분석</Link>
+            <Link to="/cards">카드 추천</Link>
+            {user ? (
+              <>
+                <Link to="/account">
+                  {user.name}님 · {role}
+                </Link>
+                <button
+                  className="signout"
+                  disabled={loggingOut}
+                  onClick={() => {
+                    closeMenu()
+                    void signOut()
+                  }}
+                >
+                  로그아웃
+                </button>
+              </>
+            ) : (
+              <Link to="/login">로그인</Link>
+            )}
+          </section>
+          <section>
+            <h3>금융 학습</h3>
+            <Link to="/academy">학습 홈</Link>
             <Link to="/learn">은행업 개념 학습</Link>
             <Link to="/glossary">은행 용어 사전</Link>
           </section>
@@ -282,7 +302,7 @@ export default function App() {
         className={`bank-main content-width ${location.pathname === '/' ? 'home-main' : ''}`}
         tabIndex={-1}
       >
-        {location.pathname !== '/' && (
+        {!reporting && (
           <nav className="bank-breadcrumb" aria-label="현재 위치">
             <Link to="/" aria-label="홈">
               <AppIcon name="home" size={14} />
@@ -306,7 +326,13 @@ export default function App() {
               }
             >
               <Routes>
-                <Route path="/" element={<HomePage />} />
+                <Route path="/" element={<Report key="home" view="home" model={report} />} />
+                <Route
+                  path="/spending"
+                  element={<Report key="spending" view="spending" model={report} />}
+                />
+                <Route path="/cards" element={<Report key="cards" view="cards" model={report} />} />
+                <Route path="/academy" element={<Academy />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/guide" element={<GuidePage />} />
                 <Route path="/terms" element={<LegalDocumentPage code="TERMS" />} />
@@ -497,7 +523,7 @@ export default function App() {
           <nav className="footer-links" aria-label="하단 메뉴">
             <Link to="/about">서비스 소개</Link>
             <Link to="/guide#notice">시뮬레이션 안내</Link>
-            <Link to="/learn">은행업 학습</Link>
+            <Link to="/academy">금융 학습</Link>
             <Link to="/glossary">용어 사전</Link>
             <Link to="/tools">계산기</Link>
             <Link to="/strategy">나의 전략</Link>
@@ -517,7 +543,6 @@ export default function App() {
               <span className="footer-brand-row">
                 <BrandMark size={20} />
                 <strong>{brand.name}</strong>
-                <span className="footer-temp-note">임시명</span>
               </span>
               <p>{brand.description}</p>
               <small>
