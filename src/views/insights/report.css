@@ -144,8 +144,6 @@
 .report-tools,
 .report-tools > div,
 .mb-between,
-.criteria,
-.criteria > div:last-child,
 .card-info,
 .report-foot,
 .calculation div,
@@ -157,7 +155,6 @@
 }
 .report-tools,
 .mb-between,
-.criteria,
 .calculation div {
   justify-content: space-between;
 }
@@ -792,7 +789,63 @@
   font-weight: 700;
 }
 .criteria {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 48px;
   margin-bottom: 20px;
+}
+.criterion {
+  min-width: 0;
+}
+.criterion > .segmented,
+.criterion > select {
+  margin-top: 14px;
+}
+.criterion > .segmented {
+  width: fit-content;
+}
+.criterion > select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: var(--mist);
+  font-size: 15px;
+}
+.criterion-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  margin-top: 12px;
+}
+.criterion-input > span {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.criterion-input .mb-note {
+  flex-basis: 100%;
+}
+.verdict {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--tint);
+}
+.verdict strong {
+  font-size: 20px;
+  letter-spacing: -0.035em;
+}
+.verdict em {
+  color: var(--tone);
+  font-style: normal;
+}
+.verdict span {
+  font-size: 14px;
+  color: var(--secondary);
 }
 .criteria label {
   font-size: 16px;
@@ -812,7 +865,7 @@
   width: 100%;
   display: grid;
   align-items: center;
-  grid-template-columns: auto 1.2fr 1fr auto auto;
+  grid-template-columns: auto 1.2fr 1fr 130px auto;
   gap: 24px;
   text-align: left;
   padding: 24px 12px;
@@ -827,8 +880,15 @@
   font-size: 20px;
   text-align: right;
 }
-.match-row strong.muted {
+.match-row .net {
+  text-align: right;
+}
+.match-row .net.muted strong {
   color: var(--secondary);
+}
+.match-row small.using {
+  background: var(--mist);
+  color: var(--ink);
 }
 .insight {
   display: flex;
@@ -1080,8 +1140,7 @@
     font-size: 17px;
   }
   .criteria {
-    align-items: start;
-    flex-direction: column;
+    gap: 26px;
   }
   .report h2 {
     font-size: 18px;
@@ -1266,7 +1325,7 @@
     grid-column: 2;
     font-size: 13px;
   }
-  .match-row strong {
+  .match-row .net {
     grid-column: 2;
     grid-row: 3;
     text-align: left;
@@ -1275,12 +1334,18 @@
     grid-column: 3;
     grid-row: 1;
   }
-  .criteria > div:last-child {
-    max-width: 100%;
+  .criteria {
+    grid-template-columns: 100%;
   }
   .criteria input {
-    min-width: 0;
-    width: 100%;
+    width: 140px;
+  }
+  .verdict {
+    padding: 15px 16px;
+    margin-bottom: 20px;
+  }
+  .verdict strong {
+    font-size: 17px;
   }
   .match-row .plastic {
     width: 62px;

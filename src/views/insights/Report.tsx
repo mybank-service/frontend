@@ -6,15 +6,18 @@ import { Breakdown, Ledger } from './Breakdown'
 import { Cards, Pick } from './Recommendations'
 import DataSource, { type Data } from './DataSource'
 import Trend from './Trend'
-import { money } from './shared'
+import { money, monthTitles } from './shared'
 import { habits } from '../../lib/habits'
-import { periodDays } from '../../lib/period'
+import { monthLength, periodDays, shiftMonth } from '../../lib/period'
+import { averageCandidates, judge, monthCandidates, type Current } from '../../lib/recommend'
 
 const latest = (data: Data) => Object.keys(data).sort().at(-1)!
 export function useReport() {
   const [data, setData] = useState(samples)
   const [monthKey, setMonth] = useState(latest(samples))
   const [assumed, setAssumed] = useState<number>()
+  const [average, setAverage] = useState(true)
+  const [current, setCurrent] = useState<Current>()
   function select(key: string) {
     setMonth(key)
     setAssumed(undefined)
@@ -23,7 +26,18 @@ export function useReport() {
     setData(next)
     select(latest(next))
   }
-  return { data, monthKey, select, assumed, setAssumed, replace }
+  return {
+    data,
+    monthKey,
+    select,
+    assumed,
+    setAssumed,
+    replace,
+    average,
+    setAverage,
+    current,
+    setCurrent,
+  }
 }
 const monthTitle = (key: string) => key.slice(0, 4) + '년 ' + Number(key.slice(5)) + '월'
 
@@ -34,7 +48,7 @@ export default function Report({
   model: ReturnType<typeof useReport>
   view: 'home' | 'spending' | 'cards'
 }) {
-  const { data, monthKey, select, assumed, setAssumed, replace } = model
+  const { data, monthKey, select, assumed, setAssumed, replace, average, current } = model
   const [show, setShow] = useState(false)
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
@@ -44,22 +58,33 @@ export default function Report({
     if ((location.state as { notice?: string } | null)?.notice)
       void navigate(location.pathname, { replace: true, state: null })
   }, [location.state, navigate, location.pathname])
-  const [year, month] = monthKey.split('-').map(Number)
+  const month = Number(monthKey.slice(5))
   const rows = data[monthKey]
   const manual = rows[0].id.startsWith('manual-')
   const days =
     data === samples && month === 12
       ? 27
       : manual
-        ? new Date(year, month, 0).getDate()
+        ? monthLength(monthKey)
         : periodDays(monthKey, rows)
-  const lastKey = new Date(Date.UTC(year, month - 2, 1)).toISOString().slice(0, 7)
-  const previous = data[lastKey]
+  const previous = data[shiftMonth(monthKey, -1)]
   const actual = previous?.reduce((total, r) => total + r.amount, 0)
   const summary = summarize(rows, days)
   const before = previous && summarize(previous, days)
   const prior = assumed ?? actual ?? 0
   const matches = rankCards(rows, prior)
+  // 진행 중인 달은 지출이 덜 모였으므로 평균에서 뺀다.
+  const finished = days === monthLength(monthKey) ? monthKey : shiftMonth(monthKey, -1)
+  const averaged = averageCandidates(data, finished)
+  const used = average ? averaged : undefined
+  const items = used?.items ?? monthCandidates(rows, prior)
+  const comparison = {
+    months: used?.months ?? [],
+    assumed: used?.assumed ?? [],
+    items,
+    matches,
+    verdict: judge(items, current),
+  }
   const filter = categories.find((c) => c === params.get('category'))
   const main = view === 'home'
   const leader = summary.breakdown[0]
@@ -114,7 +139,18 @@ export default function Report({
         />
       )}
       {view === 'cards' ? (
-        <Cards key={monthKey} items={matches} prior={prior} actual={actual} onChange={setAssumed} />
+        <Cards
+          key={monthKey}
+          comparison={comparison}
+          averages={averaged?.months}
+          month={month}
+          prior={prior}
+          actual={actual}
+          current={current}
+          onBasis={model.setAverage}
+          onPrior={setAssumed}
+          onCurrent={model.setCurrent}
+        />
       ) : (
         <div
           className={'report-grid ' + (main ? '' : 'analysis') + (manual ? ' totals-only' : '')}
@@ -164,7 +200,7 @@ export default function Report({
               </Link>
             </section>
           )}
-          {main && <Pick first={matches[0]} month={month} />}
+          {main && <Pick comparison={comparison} month={month} />}
           <Breakdown
             summary={summary}
             home={main}
@@ -198,8 +234,12 @@ export default function Report({
             '일 ' +
             (data === samples ? '샘플' : '가져온 내역') +
             ' 기준 · '}
-        {assumed !== undefined ? '가정한 전월 실적 ' + money(prior) + ' 적용 · ' : ''}가상 카드
-        비교이며 실제 발급이나 계좌 연결은 제공하지 않아요.
+        {used
+          ? '카드 추천은 ' + monthTitles(used.months) + ' 평균 · '
+          : assumed !== undefined
+            ? '가정한 전월 실적 ' + money(prior) + ' 적용 · '
+            : ''}
+        가상 카드 비교이며 실제 발급이나 계좌 연결은 제공하지 않아요.
       </p>
     </div>
   )
