@@ -176,12 +176,16 @@ export default function Report({
   const usedMonths = used?.months ?? [monthKey]
   const sumOf = (source: Data) => usedMonths.reduce((sum, key) => sum + total(source[key] ?? []), 0)
   const cardTotal = sumOf(cards)
+  const unsorted = total(
+    usedMonths.flatMap((key) => cards[key] ?? []).filter((row) => row.unsorted),
+  )
   const comparison = {
     blocked,
     months: used?.months ?? [],
     assumed: used?.assumed ?? [],
     items,
     matches,
+    unsorted,
     verdict: blocked ? { kind: 'none' as const, best: items[0] } : judge(items, current),
   }
   const filter = categories.find((c) => c === params.get('category'))

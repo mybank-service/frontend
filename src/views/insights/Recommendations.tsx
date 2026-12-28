@@ -119,11 +119,13 @@ export type Comparison = {
   items: Candidate[]
   matches: Match[]
   verdict: Verdict
+  /** 계산에 쓴 카드 지출 중 분류하지 못해 기타로 둔 금액 */
+  unsorted: number
   /** 카드 내역이 없어 계산하지 않은 이유 */
   blocked?: string
 }
 /** 헤드라인 두 줄과 설명. 홈과 카드 추천이 같은 결론을 말하게 한다. */
-function pitch({ verdict, months, matches, blocked }: Comparison, month: number) {
+function pitch({ verdict, months, matches, unsorted, blocked }: Comparison, month: number) {
   if (blocked) return { line: '카드 내역이 없어', result: '추천하지 않았어요', note: blocked }
   const { kind, best } = verdict
   if (kind === 'keep') {
@@ -152,7 +154,11 @@ function pitch({ verdict, months, matches, blocked }: Comparison, month: number)
   return {
     line: met ? '이 소비에는' : '전월 실적을 채운',
     result: met ? '추천 카드가 없어요' : '카드가 없어요',
-    note: met ? '연회비를 빼면 혜택이 없어요' : '카드 추천에서 실적을 입력해 보세요',
+    note: !met
+      ? '카드 추천에서 실적을 입력해 보세요'
+      : unsorted
+        ? '분류하지 못한 지출이 있어 혜택이 적게 나왔을 수 있어요'
+        : '연회비를 빼면 혜택이 없어요',
   }
 }
 export function Pick({ comparison, month }: { comparison: Comparison; month: number }) {
@@ -236,6 +242,10 @@ function Amount({
     </label>
   )
 }
+function netRange(nets: number[]) {
+  const [low, high] = [Math.min(...nets), Math.max(...nets)]
+  return low === high ? money(low) : low.toLocaleString('ko-KR') + '~' + money(high)
+}
 export function Cards({
   comparison,
   averages,
@@ -265,7 +275,7 @@ export function Cards({
   used?: string
 }) {
   const [selected, setSelected] = useState<Candidate>()
-  const { items, matches, months, assumed, verdict, blocked } = comparison
+  const { items, matches, months, assumed, verdict, unsorted, blocked } = comparison
   const average = months.length > 0
   const monthBest = matches.find((m) => m.eligible && m.net > 0)
   const { line, amount, result, note } = pitch(comparison, month)
@@ -364,6 +374,13 @@ export function Cards({
             빠져요.
           </p>
         )}
+        {!blocked && unsorted > 0 && (
+          <p className="mb-note">
+            카드로 쓴 돈 중 {money(unsorted)}은 가게 이름만으로 분류하지 못해 기타로 계산했어요.{' '}
+            <Link to="/spending">소비 분석</Link>에서 {average ? monthTitles(months) : month + '월'}{' '}
+            내역의 분류를 고치면 추천이 달라질 수 있어요.
+          </p>
+        )}
         {!blocked && (
           <>
             <h2>가상 카드별 {average ? '월평균' : '예상'} 순혜택</h2>
@@ -392,10 +409,7 @@ export function Cards({
                 </span>
                 <span>
                   {history
-                    ? '달마다 ' +
-                      Math.min(...history.map((r) => r.net)).toLocaleString('ko-KR') +
-                      '~' +
-                      money(Math.max(...history.map((r) => r.net)))
+                    ? '달마다 ' + netRange(history.map((r) => r.net))
                     : '전월 ' + money(card.minimum) + ' 이상'}
                   <span>
                     {history && missed
