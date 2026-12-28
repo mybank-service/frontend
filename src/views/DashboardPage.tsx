@@ -9,9 +9,11 @@ import ErrorNotice from '../components/ErrorNotice'
 import ProductCard from '../components/ProductCard'
 import MyLearningSection from '../components/MyLearningSection'
 import MyLoansSection from '../components/MyLoansSection'
+import Accounts, { SimulationAccounts } from './insights/Accounts'
+import type { useReport } from './insights/Report'
 import '../styles/banking-records.css'
 
-export default function DashboardPage() {
+export default function DashboardPage({ report }: { report: ReturnType<typeof useReport> }) {
   const { user } = useAuth()
   const [applications, setApplications] = useState<LoanApplication[]>([])
   const [products, setProducts] = useState<Product[]>([])
@@ -51,9 +53,18 @@ export default function DashboardPage() {
     <>
       <section className="page-title bank-title-actions">
         <div>
-          <h1>나의 대출</h1>
-          <p>{user?.name}님의 대출 신청 내역과 진행 상태를 확인하세요.</p>
+          <h1>내 계좌</h1>
+          <p>{user?.name}님의 계좌와 모의 예·적금, 대출을 한곳에서 확인하세요.</p>
         </div>
+      </section>
+
+      <div className="report my-accounts">
+        <Accounts model={report} />
+        <SimulationAccounts />
+      </div>
+
+      <section className="section-heading my-loans" id="loans" aria-labelledby="my-loans-title">
+        <h2 id="my-loans-title">대출</h2>
         <Link to="/products/loans" className="button button-primary">
           대출상품 알아보기
           <AppIcon name="arrow" size={17} />

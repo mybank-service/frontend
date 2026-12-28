@@ -407,7 +407,7 @@ export default function ProductPage() {
                       </button>
                     </fieldset>
                     <p className="bank-application-bottom-note">
-                      접수 후 ‘나의 대출’에서 신청 조건과 진행 상태를 확인할 수 있습니다.
+                      접수 후 ‘내 계좌’에서 신청 조건과 진행 상태를 확인할 수 있습니다.
                     </p>
                   </form>
                 )}
@@ -418,7 +418,7 @@ export default function ProductPage() {
                 상품 목록
               </Link>
               <Link to="/my" className="text-button">
-                나의 대출 조회 <AppIcon name="chevron" size={15} />
+                내 계좌 보기 <AppIcon name="chevron" size={15} />
               </Link>
             </div>
           </>

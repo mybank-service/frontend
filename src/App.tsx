@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from './stores/auth'
 import BrandLogo, { BrandMark } from './components/BrandLogo'
@@ -15,6 +15,7 @@ import {
   isAdminPath,
   isProductsPath,
 } from './lib/navigation'
+import { saveFlow } from './lib/accounts'
 import { calculatorInfo, calculatorKinds } from './lib/learning'
 import { documentTitle, notFoundTitle, routeTitle } from './lib/pageTitle'
 import { scrollToElementWhenReady } from './lib/scroll'
@@ -96,6 +97,8 @@ export default function App() {
 }
 function Site() {
   const report = useReport()
+  const { data, bank, merged } = report
+  const flow = useMemo(() => saveFlow({ data, bank, merged }), [data, bank, merged])
   const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
   const { user, ready, logout } = useAuth()
   const location = useLocation()
@@ -253,8 +256,9 @@ function Site() {
             <Link to="/cards">카드 추천</Link>
           </section>
           <section>
-            <h3>소비</h3>
-            <Link to="/">소비 리포트</Link>
+            <h3>내 계좌와 소비</h3>
+            <Link to="/">홈</Link>
+            {!staff && <Link to="/my">내 계좌</Link>}
             <Link to="/spending">소비 분석</Link>
           </section>
           <section>
@@ -282,7 +286,9 @@ function Site() {
           <section>
             <h3>은행 업무 체험</h3>
             <Link to="/products/loans">대출상품 조회·신청</Link>
-            <Link to={staff ? '/staff' : '/my'}>{staff ? '직원 업무 범위' : '나의 신청 조회'}</Link>
+            <Link to={staff ? '/staff' : '/my#loans'}>
+              {staff ? '직원 업무 범위' : '대출 신청 내역'}
+            </Link>
             {staff && <Link to="/staff/reviews">대출 심사</Link>}
             {staff && <Link to="/staff/loans">대출 계정 조회</Link>}
             {admin && (
@@ -455,11 +461,11 @@ function Site() {
                   path="/my"
                   element={
                     <Protected>
-                      <DashboardPage />
+                      <DashboardPage report={report} />
                     </Protected>
                   }
                 />
-                <Route path="/save" element={<SavePage />} />
+                <Route path="/save" element={<SavePage flow={flow} />} />
                 <Route path="/products" element={<ProductHubPage />} />
                 <Route
                   path="/products/deposits"
@@ -582,7 +588,7 @@ function Site() {
             <Link to="/strategy">나의 전략</Link>
             <Link to="/simulation">모의 운용</Link>
             <Link to="/products/loans">대출 업무 체험</Link>
-            <Link to={staff ? '/staff' : '/my'}>{staff ? '직원업무' : '신청조회'}</Link>
+            <Link to={staff ? '/staff' : '/my'}>{staff ? '직원업무' : '내 계좌'}</Link>
           </nav>
           <nav className="footer-links footer-legal" aria-label="약관 및 정책">
             <Link to="/terms">이용약관</Link>

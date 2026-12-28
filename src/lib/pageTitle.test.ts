@@ -36,7 +36,7 @@ describe('route titles', () => {
       ['/products/loans', '대출상품'],
       ['/save', '저축 추천'],
       ['/cards', '카드 추천'],
-      ['/my', '나의 대출'],
+      ['/my', '내 계좌'],
     ])
       expect(routeTitle(path), path).toBe(title)
   })

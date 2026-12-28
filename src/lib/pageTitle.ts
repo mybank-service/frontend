@@ -40,7 +40,7 @@ const titleRules: readonly TitleRule[] = [
   ['/simulation/history', '지난 모의 운용'],
   ['/simulation/history/:id', '모의 운용 리포트'],
   ['/login', '로그인'],
-  ['/my', '나의 대출'],
+  ['/my', '내 계좌'],
   ['/save', '저축 추천'],
   ['/products', '상품'],
   ['/products/deposits', '예금'],

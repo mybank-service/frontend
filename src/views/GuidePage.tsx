@@ -33,7 +33,7 @@ export default function GuidePage() {
         <dl className="guide-scope">
           <div>
             <dt>
-              <Link to="/">소비 리포트</Link>
+              <Link to="/spending">소비 분석</Link>
             </dt>
             <dd>
               샘플, 직접 입력, CSV로 지출을 분석해요. 전월 실적과 연회비를 반영해 가상 카드별
@@ -113,8 +113,8 @@ export default function GuidePage() {
             <span>03</span>
             <h3>접수·심사 결과 확인</h3>
             <p>
-              접수 후 나의 대출에서 신청 조건과 진행 상태를, 모의 심사가 끝나면 승인 시 확정
-              조건이나 거절 안내를 조회합니다.
+              접수 후 내 계좌에서 신청 조건과 진행 상태를, 모의 심사가 끝나면 승인 시 확정 조건이나
+              거절 안내를 조회합니다.
             </p>
             <Link to="/my" className="text-button">
               신청 조회
@@ -179,7 +179,7 @@ export default function GuidePage() {
           </li>
           <li>모의 운용의 계좌·거래는 가상 원장이며 실제 자금이 이동하지 않습니다.</li>
           <li>
-            대출 접수 결과가 불분명하면 다시 신청하기 전에 나의 대출에서 신청 내역을 먼저 확인해
+            대출 접수 결과가 불분명하면 다시 신청하기 전에 내 계좌에서 신청 내역을 먼저 확인해
             주세요.
           </li>
           <li>다른 사람과 기기를 함께 사용하는 경우 이용 후 로그아웃해 주세요.</li>
