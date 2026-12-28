@@ -8,6 +8,7 @@ import {
   lastCoveredMonth,
   mergeBank,
   returnMessage,
+  shownMonths,
   type BankSpending,
 } from '../../lib/bankLink'
 import {
@@ -48,7 +49,10 @@ export function useReport() {
   const [added, setAdded] = useState<Data>()
   const [fixes, setFixes] = useState<ReadonlyMap<string, Category>>(new Map())
   const merged = useMemo(() => bank && mergeBank(bank, added, fixes), [bank, added, fixes])
-  const data = merged?.data ?? local
+  const data = useMemo(
+    () => (bank && merged ? shownMonths(bank, merged) : local),
+    [bank, merged, local],
+  )
   const [chosen, setMonth] = useState(latest(samples))
   const [assumed, setAssumed] = useState<number>()
   const [average, setAverage] = useState(true)
@@ -79,7 +83,8 @@ export function useReport() {
   function loadBank(spending: BankSpending) {
     setBank(spending)
     setLocal(samples)
-    select(firstMonth(mergeBank(spending, added)))
+    const next = mergeBank(spending, added)
+    select(firstMonth({ ...next, data: shownMonths(spending, next) }))
   }
   function forgetBank() {
     setBank(undefined)
@@ -149,6 +154,8 @@ export default function Report({
   }
   const month = Number(monthKey.slice(5))
   const rows = data[monthKey]
+  /** 은행을 불러왔는데 지출이 한 건도 없다. */
+  const nothing = !rows.length
   const manual = !bank && rows[0].id.startsWith('manual-')
   const days =
     data === samples && month === 12
@@ -408,7 +415,13 @@ export default function Report({
           className={'report-grid ' + (main ? '' : 'analysis') + (manual ? ' totals-only' : '')}
           key={monthKey + view}
         >
-          {main && !manual && (
+          {nothing && (
+            <section className="mb-panel">
+              <h2>{month}월 지출이 없어요</h2>
+              <p className="mb-note">불러온 은행 내역에 지출이 한 건도 없어요.</p>
+            </section>
+          )}
+          {main && !manual && !nothing && (
             <Trend
               current={summary.cumulative}
               previous={before?.cumulative}
@@ -416,7 +429,7 @@ export default function Report({
               month={month}
             />
           )}
-          {(!main || manual) && (
+          {(!main || manual) && !nothing && (
             <section className="mb-panel insight">
               <h2>
                 {month}월 총 지출 · {money(summary.total)}
@@ -459,19 +472,21 @@ export default function Report({
             </section>
           )}
           {main && <Pick comparison={comparison} month={month} />}
-          <Breakdown
-            summary={summary}
-            home={main}
-            filter={main ? undefined : filter}
-            onFilter={(c) =>
-              main
-                ? navigate(
-                    '/spending?category=' + encodeURIComponent(c) + (manual ? '' : '#ledger'),
-                  )
-                : setParams(c === filter ? {} : { category: c }, { state: { keepScroll: true } })
-            }
-          />
-          {!manual && (
+          {!nothing && (
+            <Breakdown
+              summary={summary}
+              home={main}
+              filter={main ? undefined : filter}
+              onFilter={(c) =>
+                main
+                  ? navigate(
+                      '/spending?category=' + encodeURIComponent(c) + (manual ? '' : '#ledger'),
+                    )
+                  : setParams(c === filter ? {} : { category: c }, { state: { keepScroll: true } })
+              }
+            />
+          )}
+          {!manual && !nothing && (
             <Ledger
               rows={rows}
               month={month}

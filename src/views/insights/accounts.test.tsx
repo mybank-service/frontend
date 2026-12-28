@@ -53,14 +53,20 @@ const bank: BankSpending = {
 
 type Model = ReturnType<typeof useReport>
 /** 단계마다 한 가지 일을 하고, 모두 끝난 뒤의 홈을 그린다. */
-function Home({ steps = [] }: { steps?: ((model: Model) => void)[] }) {
+function Home({
+  steps = [],
+  view = 'home',
+}: {
+  steps?: ((model: Model) => void)[]
+  view?: 'home' | 'spending' | 'cards'
+}) {
   const model = useReport()
   const [step, setStep] = useState(0)
   if (step < steps.length) {
     steps[step](model)
     setStep(step + 1)
   }
-  return <Report view="home" model={model} />
+  return <Report view={view} model={model} />
 }
 
 describe('home', () => {
@@ -106,6 +112,40 @@ describe('home', () => {
     const shown = text(render(<Home steps={steps} />))
     expect(shown).toContain('카드 내역이 11월 30일까지라 남은 돈이 실제보다 많아 보일 수 있어요')
     expect(shown).toContain('11월에 90만 원 남았어요')
+  })
+})
+
+describe('bank without any spending', () => {
+  const quiet = { ...bank, items: bank.items.filter((item) => !item.counted) }
+  const show = (spending: BankSpending, view: 'home' | 'spending' | 'cards') =>
+    text(render(<Home view={view} steps={[(model) => model.loadBank(spending)]} />))
+
+  it('still shows accounts, balances and income on the home screen', () => {
+    const shown = show(quiet, 'home')
+    expect(shown).toMatch(/계좌 1개의 잔액 합계 -120,000원/)
+    expect(shown).toMatch(/들어온 돈 2,800,000원 나간 돈 0원 남은 돈 2,800,000원/)
+    expect(shown).toContain('11월에 280만 원 남았어요')
+    expect(shown).toContain('11월 지출이 없어요')
+    expect(shown).not.toMatch(/샘플|NaN|카테고리별 지출/)
+  })
+  it('leaves spending and cards empty without sample numbers', () => {
+    const spending = show(quiet, 'spending')
+    expect(spending).toContain('11월 지출이 없어요')
+    expect(spending).toMatch(/지출에서 뺀 내역 입금/)
+    expect(spending).not.toMatch(/샘플|NaN|총 지출/)
+    const cards = show(quiet, 'cards')
+    expect(cards).toContain('11월에 카드로 쓴 내역이 없어요')
+    expect(cards).not.toMatch(/샘플|NaN|절약/)
+  })
+  it('works without any item or card', () => {
+    const empty = { ...bank, items: [], sources: bank.sources.slice(0, 2) }
+    expect(show(empty, 'home')).toMatch(/12월 돈 흐름.*들어온 돈 0원 나간 돈 0원/)
+    expect(show(empty, 'cards')).toContain('연결된 카드가 없어요')
+  })
+  it('lets own entries be added later', () => {
+    const own = { '2026-12': [{ ...samples['2026-12'][0], day: 5, amount: 50_000 }] }
+    const steps = [(m: Model) => m.loadBank(quiet), (m: Model) => void m.replace(own)]
+    expect(text(render(<Home steps={steps} />))).toMatch(/12월 돈 흐름.*나간 돈 50,000원/)
   })
 })
 
@@ -162,6 +202,19 @@ describe('simulation accounts', () => {
     expect(home).toContain('모의 운용 계좌 1개 더 보기')
     expect(home).not.toMatch(/모의 계좌 [14]/)
     expect(view(state, false)).toMatch(/모의 계좌 4 .*만기 2027.12.01/)
+  })
+  it('shows the same rate as the simulation screens', () => {
+    const base = { ...account(0), kind: 'INSTALLMENT_SAVINGS' as const, annualRate: '2.000' }
+    const housing = { ...base, kind: 'HOUSING_SUBSCRIPTION' as const, annualRate: '0.000' }
+    const shown = (item: SimAccount) => view(sandbox([item]), true)
+    const preferentials = [{ code: 'AUTO_TRANSFER' }] as SimAccount['preferentials']
+    expect(shown({ ...housing, appliedRate: '2.300', preferentials: [] })).toContain(
+      '청약통장 · 연 2.3% (지금 해지하면)',
+    )
+    expect(shown({ ...base, appliedRate: '4.000', preferentials })).toContain(
+      '적금 · 연 4.0% (기본 2.0%)',
+    )
+    expect(shown(base)).toMatch(/적금 · 연 2\.0% (?!\()/)
   })
   it('tells about a failure on both screens', () => {
     for (const home of [true, false])

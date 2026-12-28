@@ -5,7 +5,8 @@ import { balances, sampleAccounts, type Account } from '../../lib/accounts'
 import { ApiError, request } from '../../lib/api'
 import { isBankDisabled, type BankLink } from '../../lib/bankLink'
 import { rate } from '../../lib/format'
-import { accountKindLabel, simDate, type Sandbox } from '../../lib/simulation'
+import { accountRate } from '../../lib/simulationProducts'
+import { accountKindLabel, simDate, type Sandbox, type SimAccount } from '../../lib/simulation'
 import { samples } from '../../lib/spending'
 import { useAuth } from '../../stores/auth'
 import { BankDialog } from './BankLink'
@@ -172,6 +173,12 @@ export default function Accounts({
   )
 }
 
+/** 모의 운용 화면과 같은 금리와 설명 */
+function rateText(account: SimAccount) {
+  const { rate: shown, note } = accountRate(account)
+  return ' · 연 ' + rate(shown) + '%' + (note && ' (' + note + ')')
+}
+
 type Simulation = 'loading' | 'none' | 'error' | Sandbox
 
 /** 진행 중인 모의 운용의 계좌. 은행 잔액과 합치지 않는다. */
@@ -242,9 +249,7 @@ export function SimulationView({
               name={<Link to={'/simulation/accounts/' + account.id}>{account.name}</Link>}
               detail={
                 accountKindLabel(account.kind) +
-                ' · 연 ' +
-                rate(account.annualRate) +
-                '%' +
+                rateText(account) +
                 (account.maturityDate ? ' · 만기 ' + simDate(account.maturityDate) : '')
               }
               balance={account.balance}

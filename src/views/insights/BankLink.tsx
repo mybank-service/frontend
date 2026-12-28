@@ -69,8 +69,8 @@ export function useBankLink({
       { signal },
     )
     signal.throwIfAborted()
-    if (spending.items.some((item) => item.counted)) onLoad(spending)
-    else setNotice('불러온 기간에 지출 내역이 없어요. 보던 내역은 그대로예요.')
+    if (spending.sources.length) onLoad(spending)
+    else setNotice('연결된 계좌나 카드가 없어요. 보던 내역은 그대로예요.')
   }
   function check(load = false) {
     void run('check', async (signal) => {
