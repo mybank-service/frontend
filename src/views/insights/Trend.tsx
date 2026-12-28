@@ -11,10 +11,13 @@ function daily(values: number[]) {
 export default function Trend({
   current,
   previous,
+  skipped,
   month,
 }: {
   current: number[]
   previous?: number[]
+  /** 지난달 내역이 있어도 비교하지 않은 이유 */
+  skipped?: string
   month: number
 }) {
   const [bars, setBars] = useState(false)
@@ -108,7 +111,7 @@ export default function Trend({
               </b>
             </>
           ) : (
-            '지난달 내역이 없어 이번 달만 표시해요'
+            (skipped ?? '지난달 내역이 없어 이번 달만 표시해요')
           )}
         </p>
         <div className="plot-key">

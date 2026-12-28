@@ -1,20 +1,45 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { categories, samples, summarize, rankCards } from '../../lib/spending'
+import {
+  bankReturn,
+  excludedGroups,
+  firstMonth,
+  isCardComplete,
+  lastCoveredMonth,
+  mergeBank,
+  returnMessage,
+  type BankSpending,
+} from '../../lib/bankLink'
+import {
+  categories,
+  samples,
+  summarize,
+  rankCards,
+  type Category,
+  type Expense,
+} from '../../lib/spending'
+import { useAuth } from '../../stores/auth'
 import AppIcon from '../../components/AppIcon'
+import { Excluded } from './BankLink'
 import { Breakdown, Ledger } from './Breakdown'
 import { Cards, Pick } from './Recommendations'
 import DataSource, { type Data } from './DataSource'
 import Trend from './Trend'
-import { money, monthTitles } from './shared'
+import { dateTitle, money, monthTitles } from './shared'
 import { habits } from '../../lib/habits'
 import { monthLength, periodDays, shiftMonth } from '../../lib/period'
 import { averageCandidates, judge, monthCandidates, type Current } from '../../lib/recommend'
 
 const latest = (data: Data) => Object.keys(data).sort().at(-1)!
+const total = (rows: Expense[]) => rows.reduce((sum, row) => sum + row.amount, 0)
 export function useReport() {
-  const [data, setData] = useState(samples)
-  const [monthKey, setMonth] = useState(latest(samples))
+  const [local, setLocal] = useState(samples)
+  const [bank, setBank] = useState<BankSpending>()
+  const [added, setAdded] = useState<Data>()
+  const [fixes, setFixes] = useState<ReadonlyMap<string, Category>>(new Map())
+  const merged = useMemo(() => bank && mergeBank(bank, added, fixes), [bank, added, fixes])
+  const data = merged?.data ?? local
+  const [chosen, setMonth] = useState(latest(samples))
   const [assumed, setAssumed] = useState<number>()
   const [average, setAverage] = useState(true)
   const [current, setCurrent] = useState<Current>()
@@ -22,13 +47,46 @@ export function useReport() {
     setMonth(key)
     setAssumed(undefined)
   }
-  function replace(next: Data = samples) {
-    setData(next)
-    select(latest(next))
+  /** 은행 내역이 있으면 합치고, 없으면 교체한다. 더할 내역이 없으면 이유를 돌려준다. */
+  function replace(next?: Data): string | undefined {
+    if (bank && next) {
+      const { addedMonth, dropped, covered } = mergeBank(bank, next)
+      if (!addedMonth)
+        return (
+          dropped +
+          '건 모두 은행 카드 내역과 겹쳐요. ' +
+          dateTitle(covered!) +
+          ' 뒤에 쓴 내역 중 은행에 없는 것만 더할 수 있어요.'
+        )
+      setAdded(next)
+      select(addedMonth)
+      return
+    }
+    forgetBank()
+    setLocal(next ?? samples)
+    select(latest(next ?? samples))
+  }
+  function loadBank(spending: BankSpending) {
+    setBank(spending)
+    setLocal(samples)
+    select(firstMonth(mergeBank(spending, added)))
+  }
+  function forgetBank() {
+    setBank(undefined)
+    setAdded(undefined)
+    setFixes(new Map())
+    setAssumed(undefined)
   }
   return {
     data,
-    monthKey,
+    bank,
+    merged,
+    loadBank,
+    forgetBank,
+    fix: (merchant: string, category: Category) =>
+      setFixes((before) => new Map(before).set(merchant, category)),
+    // 내역이 바뀌어 고른 달이 없어지면 가장 최근 달을 본다.
+    monthKey: data[chosen] ? chosen : latest(data),
     select,
     assumed,
     setAssumed,
@@ -49,8 +107,12 @@ export default function Report({
   view: 'home' | 'spending' | 'cards'
 }) {
   const { data, monthKey, select, assumed, setAssumed, replace, average, current } = model
-  const [show, setShow] = useState(false)
+  const { bank, merged } = model
+  const { user } = useAuth()
+  const customer = user?.role === 'CUSTOMER'
   const [params, setParams] = useSearchParams()
+  const [returned, setReturned] = useState(() => bankReturn(params.get('bankLink')))
+  const [show, setShow] = useState(customer && !!returned)
   const navigate = useNavigate()
   const location = useLocation()
   const [notice] = useState(() => (location.state as { notice?: string } | null)?.notice)
@@ -58,9 +120,19 @@ export default function Report({
     if ((location.state as { notice?: string } | null)?.notice)
       void navigate(location.pathname, { replace: true, state: null })
   }, [location.state, navigate, location.pathname])
+  useEffect(() => {
+    if (!params.has('bankLink')) return
+    const rest = new URLSearchParams(params)
+    rest.delete('bankLink')
+    setParams(rest, { replace: true })
+  }, [params, setParams])
+  function close() {
+    setShow(false)
+    setReturned(undefined)
+  }
   const month = Number(monthKey.slice(5))
   const rows = data[monthKey]
-  const manual = rows[0].id.startsWith('manual-')
+  const manual = !bank && rows[0].id.startsWith('manual-')
   const days =
     data === samples && month === 12
       ? 27
@@ -68,36 +140,81 @@ export default function Report({
         ? monthLength(monthKey)
         : periodDays(monthKey, rows)
   const previous = data[shiftMonth(monthKey, -1)]
-  const actual = previous?.reduce((total, r) => total + r.amount, 0)
+  // 카드 혜택과 전월 실적은 카드로 쓴 돈만 센다. 은행 내역이 아니면 모두 카드로 본다.
+  const cards = merged?.cards ?? data
+  const cardRows = cards[monthKey] ?? []
+  const covered = merged?.covered
+  /** 보고 있는 달의 말일까지 카드 내역이 없으면 그 마지막 날짜 */
+  const complete = !merged || isCardComplete(merged, monthKey)
+  const uncovered = complete ? undefined : covered
+  const cardPrevious = cards[shiftMonth(monthKey, -1)]
+  const actual = cardPrevious && total(cardPrevious)
   const summary = summarize(rows, days)
-  const before = previous && summarize(previous, days)
+  // 카드 내역이 덜 들어온 달을 지난달과 비교하면 덜 쓴 것처럼 보인다.
+  const compared = complete ? previous : undefined
+  const skipped =
+    previous && !complete
+      ? '카드 내역이 다 들어온 달이 아니라서 지난달과 비교하지 않았어요'
+      : undefined
+  const before = compared && summarize(compared, days)
   const prior = assumed ?? actual ?? 0
-  const matches = rankCards(rows, prior)
+  const matches = rankCards(cardRows, prior)
   // 진행 중인 달은 지출이 덜 모였으므로 평균에서 뺀다.
   const finished = days === monthLength(monthKey) ? monthKey : shiftMonth(monthKey, -1)
-  const averaged = averageCandidates(data, finished)
+  const last = covered && lastCoveredMonth(covered)
+  const averaged = averageCandidates(cards, last && last < finished ? last : finished)
   const used = average ? averaged : undefined
-  const items = used?.items ?? monthCandidates(rows, prior)
+  const items = used?.items ?? monthCandidates(cardRows, prior)
+  const blocked =
+    bank && !covered
+      ? merged?.unbilled.length
+        ? '연결된 카드에 아직 청구 내역이 없어요'
+        : '연결된 카드가 없어요'
+      : bank && !used && !cardRows.length
+        ? month + '월에 카드로 쓴 내역이 없어요'
+        : undefined
+  const usedMonths = used?.months ?? [monthKey]
+  const sumOf = (source: Data) => usedMonths.reduce((sum, key) => sum + total(source[key] ?? []), 0)
+  const cardTotal = sumOf(cards)
+  const unsorted = total(
+    usedMonths.flatMap((key) => cards[key] ?? []).filter((row) => row.unsorted),
+  )
   const comparison = {
+    blocked,
     months: used?.months ?? [],
     assumed: used?.assumed ?? [],
     items,
     matches,
-    verdict: judge(items, current),
+    unsorted,
+    verdict: blocked ? { kind: 'none' as const, best: items[0] } : judge(items, current),
   }
   const filter = categories.find((c) => c === params.get('category'))
   const main = view === 'home'
   const leader = summary.breakdown[0]
-  const { frequent, change, activeDays, dailyAverage } = habits(rows, previous, days)
+  const { frequent, change, activeDays, dailyAverage } = habits(rows, compared, days)
   const months = Object.keys(data).sort().reverse()
   return (
     <div className="report">
       {notice && <div role="status">{notice}</div>}
+      {!user && returned && (
+        <div className="mb-panel report-notice" role="status">
+          <span>{returnMessage(returned) || returnMessage('login_required')}</span>
+          <Link className="mb-soft" to="/login?redirect=%2Fspending">
+            로그인
+          </Link>
+        </div>
+      )}
       <div className="report-tools">
         <div>
           <h1>{main ? '소비 리포트' : view === 'cards' ? '카드 추천' : '소비 분석'}</h1>
           <span className="source-tag">
-            {data === samples ? '샘플 데이터' : manual ? '직접 입력' : '로컬 CSV'}
+            {merged
+              ? '가짜 은행 내역' + (merged.added ? ' + 직접 더함' : '')
+              : data === samples
+                ? '샘플 데이터'
+                : manual
+                  ? '직접 입력'
+                  : '로컬 CSV'}
           </span>
         </div>
         <div>
@@ -129,14 +246,46 @@ export default function Report({
       {show && (
         <DataSource
           custom={data !== samples}
-          close={() => setShow(false)}
+          close={close}
           monthKey={monthKey}
+          customer={customer}
+          returned={returned}
+          bank={merged}
+          onUnlink={model.forgetBank}
+          onBank={(spending) => {
+            model.loadBank(spending)
+            close()
+            setParams({}, { replace: true })
+          }}
           replace={(next) => {
-            replace(next)
-            setShow(false)
+            const problem = replace(next)
+            if (problem) return problem
+            close()
             setParams({})
           }}
         />
+      )}
+      {merged && (uncovered || merged.unbilled.length > 0) && (
+        <div className="mb-panel report-notice" role="status">
+          <span>
+            {merged.unbilled.length > 0 &&
+              merged.unbilled.join(', ') + '는 아직 청구 내역이 없어요. '}
+            {uncovered && (
+              <>
+                카드 내역은 <b>{dateTitle(uncovered)}까지</b>예요.{' '}
+                {merged.added
+                  ? '그 뒤는 직접 더한 ' +
+                    merged.added +
+                    '건이에요.' +
+                    (merged.dropped ? ' 은행 내역과 겹치는 ' + merged.dropped + '건은 뺐어요.' : '')
+                  : '그 뒤에 카드로 쓴 돈은 CSV나 직접 입력으로 더해 주세요.'}
+              </>
+            )}
+          </span>
+          <button className="mb-soft" onClick={() => setShow(true)}>
+            카드 내역 더하기
+          </button>
+        </div>
       )}
       {view === 'cards' ? (
         <Cards
@@ -147,6 +296,12 @@ export default function Report({
           prior={prior}
           actual={actual}
           current={current}
+          bank={!!bank}
+          used={
+            !blocked && cardTotal !== sumOf(data)
+              ? (used ? monthTitles(usedMonths) : month + '월') + ' 카드로 쓴 ' + money(cardTotal)
+              : undefined
+          }
           onBasis={model.setAverage}
           onPrior={setAssumed}
           onCurrent={model.setCurrent}
@@ -157,7 +312,12 @@ export default function Report({
           key={monthKey + view}
         >
           {main && !manual && (
-            <Trend current={summary.cumulative} previous={before?.cumulative} month={month} />
+            <Trend
+              current={summary.cumulative}
+              previous={before?.cumulative}
+              skipped={skipped}
+              month={month}
+            />
           )}
           {(!main || manual) && (
             <section className="mb-panel insight">
@@ -195,6 +355,7 @@ export default function Report({
                   )}
                 </dl>
               )}
+              {skipped && <p className="mb-note">{skipped}</p>}
               <Link className="mb-more" to="/cards">
                 카드 혜택 비교 <AppIcon name="arrow" size={16} />
               </Link>
@@ -219,11 +380,13 @@ export default function Report({
               month={month}
               full={!main}
               filter={main ? undefined : filter}
+              onFix={bank && model.fix}
               onFilter={(c) => setParams(c ? { category: c } : {}, { state: { keepScroll: true } })}
             />
           )}
         </div>
       )}
+      {view === 'spending' && bank && <Excluded groups={excludedGroups(bank, monthKey)} />}
       <p className="report-foot">
         <AppIcon name="info" size={15} />
         {manual
@@ -232,14 +395,15 @@ export default function Report({
             '월 1일~' +
             days +
             '일 ' +
-            (data === samples ? '샘플' : '가져온 내역') +
+            (bank ? '가짜 은행 내역' : data === samples ? '샘플' : '가져온 내역') +
             ' 기준 · '}
-        {used
+        {used && !blocked
           ? '카드 추천은 ' + monthTitles(used.months) + ' 평균 · '
           : assumed !== undefined
             ? '가정한 전월 실적 ' + money(prior) + ' 적용 · '
             : ''}
-        가상 카드 비교이며 실제 발급이나 계좌 연결은 제공하지 않아요.
+        가상 카드 비교이며 실제 {bank && '은행 연결이나 카드 '}발급
+        {!bank && '이나 계좌 연결'}은 제공하지 않아요.
       </p>
     </div>
   )

@@ -1,7 +1,15 @@
 import { useState, useRef, useEffect } from 'react'
 import { exampleCsv, parseExpenses } from '../../lib/expenseCsv'
 import { categories, type Expense } from '../../lib/spending'
-import { Modal } from './shared'
+import {
+  cardsAlreadyIn,
+  type BankReturn,
+  type BankSpending,
+  type mergeBank,
+} from '../../lib/bankLink'
+import { monthLength, shiftMonth } from '../../lib/period'
+import { BankPanel, useBankLink } from './BankLink'
+import { dateTitle, Modal } from './shared'
 
 export type Data = Record<string, Expense[]>
 export default function DataSource({
@@ -9,13 +17,36 @@ export default function DataSource({
   replace,
   custom,
   monthKey,
+  customer,
+  returned,
+  bank,
+  onBank,
+  onUnlink,
 }: {
   close: () => void
-  replace: (data?: Data) => void
+  /** 넣지 못하면 이유를 돌려준다. */
+  replace: (data?: Data) => string | undefined
   custom: boolean
   monthKey: string
+  customer: boolean
+  /** 은행 동의 화면에서 돌아온 결과 */
+  returned?: BankReturn
+  /** 보고 있는 은행 내역 */
+  bank?: ReturnType<typeof mergeBank>
+  onBank: (spending: BankSpending) => void
+  onUnlink: () => void
 }) {
-  const [manual, setManual] = useState(false)
+  const [tab, setTab] = useState(returned ? 2 : 0)
+  const manual = tab === 1
+  const [month, setMonth] = useState(
+    bank?.covered && bank.covered >= monthKey + '-' + monthLength(monthKey)
+      ? shiftMonth(bank.covered.slice(0, 7), 1)
+      : monthKey,
+  )
+  const alreadyIn = bank ? cardsAlreadyIn(bank, month) : []
+  const link = useBankLink({ customer, returned, onLoad: onBank, onUnlink })
+  const tabs = ['CSV 가져오기', '금액 직접 입력']
+  if (customer && link.available) tabs.push('은행에서 불러오기')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const active = useRef(true)
@@ -33,7 +64,7 @@ export default function DataSource({
     setLoading(true)
     try {
       const text = await file.text()
-      if (active.current) replace(parseExpenses(text))
+      if (active.current) setError(replace(parseExpenses(text)) ?? '')
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : '파일을 열 수 없어요.')
     } finally {
@@ -42,18 +73,26 @@ export default function DataSource({
   }
   return (
     <Modal title="소비 데이터 설정" close={close}>
-      <p className="mb-note">
-        가상 내역으로 시도해 보세요. 이름이나 계좌번호 등 실제 금융정보는 넣지 마세요. 내역은
-        브라우저에서만 처리하고 새로고침하거나 로그인하면 지워져요. 새 내역은 기존 내역을 교체해요.
-      </p>
+      {tab < 2 && (
+        <p className="mb-note">
+          가상 내역으로 시도해 보세요. 이름이나 계좌번호 등 실제 금융정보는 넣지 마세요. 내역은
+          브라우저에서만 처리하고 새로고침하거나 로그인하면 지워져요.{' '}
+          {!bank
+            ? '새 내역은 기존 내역을 교체해요.'
+            : (bank.covered
+                ? '은행 내역에 ' + dateTitle(bank.covered) + ' 다음 날부터 카드로 쓴 돈만 더해요. '
+                : '은행 내역에 카드로 쓴 돈만 더해요. ') +
+              '계좌에서 나간 돈은 이미 들어 있어요. 앞서 더한 내역은 새 내역으로 바뀌어요.'}
+        </p>
+      )}
       <div className="segmented">
-        {['CSV 가져오기', '금액 직접 입력'].map((s, i) => (
+        {tabs.map((s, i) => (
           <button
             key={s}
-            disabled={loading}
-            aria-pressed={manual === !!i}
+            disabled={loading || !!link.busy}
+            aria-pressed={tab === i}
             onClick={() => {
-              setManual(!!i)
+              setTab(i)
               setError('')
             }}
           >
@@ -61,7 +100,9 @@ export default function DataSource({
           </button>
         ))}
       </div>
-      {manual ? (
+      {tab === 2 ? (
+        <BankPanel link={link} />
+      ) : manual ? (
         <form
           onSubmit={(e) => {
             e.preventDefault()
@@ -84,7 +125,7 @@ export default function DataSource({
               setError('2000년부터 2099년까지의 월을 선택해 주세요.')
               return
             }
-            replace({ [key]: rows })
+            setError(replace({ [key]: rows }) ?? '')
           }}
         >
           <label>
@@ -94,10 +135,17 @@ export default function DataSource({
               min="2000-01"
               max="2099-12"
               required
-              defaultValue={monthKey}
+              value={month}
+              onChange={(e) => setMonth(e.target.value)}
               name="month"
             />
           </label>
+          {alreadyIn.length > 0 && (
+            <p role="status">
+              <b>{alreadyIn.join(', ')}</b> 내역은 이 달에 이미 들어 있어요. 이 카드로 쓴 돈은 빼고
+              넣어 주세요.
+            </p>
+          )}
           {categories.map((c) => (
             <label key={c}>
               {c}
@@ -123,8 +171,12 @@ export default function DataSource({
           </p>
           <p className="mb-note">
             카테고리 · {categories.join(', ')}
-            <br />
-            지난달까지 포함하면 전월 실적도 계산해요.
+            {!bank && (
+              <>
+                <br />
+                지난달까지 포함하면 전월 실적도 계산해요.
+              </>
+            )}
           </p>
           <a
             className="mb-soft"
@@ -150,7 +202,7 @@ export default function DataSource({
       )}
       {error && <p role="alert">{error}</p>}
       {custom && (
-        <button className="mb-reset" onClick={() => replace()}>
+        <button className="mb-reset" disabled={!!link.busy} onClick={() => replace()}>
           내역 지우고 샘플로 돌아가기
         </button>
       )}
