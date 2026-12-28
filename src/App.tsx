@@ -9,7 +9,12 @@ import Report, { useReport } from './views/insights/Report'
 const Academy = lazy(() => import('./views/HomePage'))
 import './styles/legal.css'
 import AdminAccessDenied from './components/AdminAccessDenied'
-import { anchorId, destinationAfterAuthentication, isAdminPath } from './lib/navigation'
+import {
+  anchorId,
+  destinationAfterAuthentication,
+  isAdminPath,
+  isProductsPath,
+} from './lib/navigation'
 import { calculatorInfo, calculatorKinds } from './lib/learning'
 import { documentTitle, notFoundTitle, routeTitle } from './lib/pageTitle'
 import { scrollToElementWhenReady } from './lib/scroll'
@@ -20,6 +25,12 @@ const AuthPage = lazy(() => import('./views/AuthPage'))
 const DashboardPage = lazy(() => import('./views/DashboardPage'))
 const ProductsPage = lazy(() => import('./views/ProductsPage'))
 const ProductPage = lazy(() => import('./views/ProductPage'))
+const ProductHubPage = lazy(() => import('./views/products/ProductHubPage'))
+const SavingsListPage = lazy(() => import('./views/products/SavingsListPage'))
+const SavingsProductPage = lazy(() => import('./views/products/SavingsProductPage'))
+const HousingPage = lazy(() => import('./views/products/HousingPage'))
+const YouthPage = lazy(() => import('./views/products/YouthPage'))
+const SavePage = lazy(() => import('./views/save/SavePage'))
 const ApplicationPage = lazy(() => import('./views/ApplicationPage'))
 const LoanPage = lazy(() => import('./views/LoanPage'))
 const StaffPage = lazy(() => import('./views/StaffPage'))
@@ -100,6 +111,7 @@ function Site() {
     ? { CUSTOMER: '고객', REVIEWER: '심사 담당자', ADMIN: '운영 관리자' }[user.role]
     : ''
   const reporting = ['/', '/spending', '/cards'].includes(location.pathname)
+  const inProducts = isProductsPath(location.pathname)
   const knownTitle = routeTitle(location.pathname, location.search)
   // Other roles only see the access notice on an administrator path, so the title stays generic.
   const title = !knownTitle
@@ -170,13 +182,21 @@ function Site() {
               <AppIcon name="chart" />
               소비 분석
             </NavLink>
-            <NavLink to="/cards">
-              <AppIcon name="card" />
-              카드 추천
+            <Link
+              to="/products"
+              className={inProducts ? 'active' : undefined}
+              aria-current={inProducts ? 'page' : undefined}
+            >
+              <AppIcon name="layers" />
+              상품
+            </Link>
+            <NavLink to="/save">
+              <AppIcon name="target" />
+              저축 추천
             </NavLink>
             <NavLink to="/tools">
               <AppIcon name="calculator" />
-              금융 계산기
+              계산기
             </NavLink>
           </nav>
           <div className="user-tools">
@@ -223,35 +243,25 @@ function Site() {
           }}
         >
           <section>
-            <h3>내 소비</h3>
-            <Link to="/">소비 리포트</Link>
-            <Link to="/spending">소비 분석</Link>
+            <h3>상품</h3>
+            <Link to="/products">상품 홈</Link>
+            <Link to="/products/deposits">예금</Link>
+            <Link to="/products/savings">적금</Link>
+            <Link to="/products/housing">주택청약</Link>
+            <Link to="/products/youth">청년 상품</Link>
+            <Link to="/products/loans">대출</Link>
             <Link to="/cards">카드 추천</Link>
-            {user ? (
-              <>
-                <Link to="/account">
-                  {user.name}님 · {role}
-                </Link>
-                <button
-                  className="signout"
-                  disabled={loggingOut}
-                  onClick={() => {
-                    closeMenu()
-                    void signOut()
-                  }}
-                >
-                  로그아웃
-                </button>
-              </>
-            ) : (
-              <Link to="/login">로그인</Link>
-            )}
           </section>
           <section>
-            <h3>금융 학습</h3>
-            <Link to="/academy">학습 홈</Link>
-            <Link to="/learn">은행업 개념 학습</Link>
-            <Link to="/glossary">은행 용어 사전</Link>
+            <h3>소비</h3>
+            <Link to="/">소비 리포트</Link>
+            <Link to="/spending">소비 분석</Link>
+          </section>
+          <section>
+            <h3>저축</h3>
+            <Link to="/save">저축 추천</Link>
+            <Link to="/strategy">나의 전략 세우기</Link>
+            <Link to="/simulation">예·적금 모의 운용 (고객 로그인)</Link>
           </section>
           <section>
             <h3>계산기</h3>
@@ -264,13 +274,14 @@ function Site() {
             <Link to="/bank-lab">은행 경영 시뮬레이터</Link>
           </section>
           <section>
-            <h3>전략·운용</h3>
-            <Link to="/strategy">나의 전략 세우기</Link>
-            <Link to="/simulation">예·적금 모의 운용 (고객 로그인)</Link>
+            <h3>금융 학습</h3>
+            <Link to="/academy">학습 홈</Link>
+            <Link to="/learn">은행업 개념 학습</Link>
+            <Link to="/glossary">은행 용어 사전</Link>
           </section>
           <section>
             <h3>은행 업무 체험</h3>
-            <Link to="/products">대출상품 조회·신청</Link>
+            <Link to="/products/loans">대출상품 조회·신청</Link>
             <Link to={staff ? '/staff' : '/my'}>{staff ? '직원 업무 범위' : '나의 신청 조회'}</Link>
             {staff && <Link to="/staff/reviews">대출 심사</Link>}
             {staff && <Link to="/staff/loans">대출 계정 조회</Link>}
@@ -292,6 +303,28 @@ function Site() {
             <Link to="/notice">서비스 고지</Link>
             <Link to="/terms">이용약관</Link>
             <Link to="/privacy">개인정보 처리방침</Link>
+          </section>
+          <section>
+            <h3>내 계정</h3>
+            {user ? (
+              <>
+                <Link to="/account">
+                  {user.name}님 · {role}
+                </Link>
+                <button
+                  className="signout"
+                  disabled={loggingOut}
+                  onClick={() => {
+                    closeMenu()
+                    void signOut()
+                  }}
+                >
+                  로그아웃
+                </button>
+              </>
+            ) : (
+              <Link to="/login">로그인</Link>
+            )}
             {!user && <Link to="/login?mode=register">회원가입</Link>}
             {user && <Link to="/account">내 정보·비밀번호 변경</Link>}
           </section>
@@ -426,7 +459,27 @@ function Site() {
                     </Protected>
                   }
                 />
-                <Route path="/products" element={<ProductsPage />} />
+                <Route path="/save" element={<SavePage />} />
+                <Route path="/products" element={<ProductHubPage />} />
+                <Route
+                  path="/products/deposits"
+                  element={<SavingsListPage key="deposits" kind="deposits" />}
+                />
+                <Route
+                  path="/products/savings"
+                  element={<SavingsListPage key="savings" kind="savings" />}
+                />
+                <Route
+                  path="/products/deposits/:code"
+                  element={<SavingsProductPage key={location.pathname} kind="deposits" />}
+                />
+                <Route
+                  path="/products/savings/:code"
+                  element={<SavingsProductPage key={location.pathname} kind="savings" />}
+                />
+                <Route path="/products/housing" element={<HousingPage />} />
+                <Route path="/products/youth" element={<YouthPage />} />
+                <Route path="/products/loans" element={<ProductsPage />} />
                 <Route path="/products/:id" element={<ProductPage key={location.pathname} />} />
                 <Route
                   path="/applications/:id"
@@ -528,7 +581,7 @@ function Site() {
             <Link to="/tools">계산기</Link>
             <Link to="/strategy">나의 전략</Link>
             <Link to="/simulation">모의 운용</Link>
-            <Link to="/products">대출 업무 체험</Link>
+            <Link to="/products/loans">대출 업무 체험</Link>
             <Link to={staff ? '/staff' : '/my'}>{staff ? '직원업무' : '신청조회'}</Link>
           </nav>
           <nav className="footer-links footer-legal" aria-label="약관 및 정책">

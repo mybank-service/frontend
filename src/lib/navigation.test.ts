@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { anchorId, destinationAfterAuthentication } from './navigation'
+import { anchorId, destinationAfterAuthentication, isProductsPath } from './navigation'
+
+describe('main menu', () => {
+  it('selects 상품 for every product screen and card matching only', () => {
+    for (const path of ['/products', '/products/loans', '/products/deposits/a', '/cards'])
+      expect(isProductsPath(path), path).toBe(true)
+    for (const path of ['/', '/save', '/productsx', '/admin/products'])
+      expect(isProductsPath(path), path).toBe(false)
+  })
+})
 
 describe('authentication destinations', () => {
   it('returns every role to its own account page', () => {
@@ -10,6 +19,8 @@ describe('authentication destinations', () => {
     expect(destinationAfterAuthentication('/products/product-one', 'CUSTOMER')).toBe(
       '/products/product-one',
     )
+    for (const path of ['/products', '/products/loans', '/save'])
+      expect(destinationAfterAuthentication(path, 'CUSTOMER')).toBe(path)
     expect(destinationAfterAuthentication(null, 'CUSTOMER')).toBe('/my')
     expect(destinationAfterAuthentication('/', 'CUSTOMER')).toBe('/my')
   })

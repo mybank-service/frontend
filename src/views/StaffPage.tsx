@@ -60,7 +60,7 @@ export default function StaffPage() {
             <span className="bank-scope-state">이용 가능</span>
             <h3>대출상품 조회</h3>
             <p>등록된 상품의 금리·한도·기간과 상품 조건 버전을 확인할 수 있습니다.</p>
-            <Link to="/products" className="text-button">
+            <Link to="/products/loans" className="text-button">
               상품 조회하기
               <AppIcon name="arrow" size={16} />
             </Link>

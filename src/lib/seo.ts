@@ -29,7 +29,13 @@ export const sitemapPaths = [
   '/tools/real-rate',
   '/strategy',
   '/bank-lab',
+  '/save',
   '/products',
+  '/products/deposits',
+  '/products/savings',
+  '/products/housing',
+  '/products/youth',
+  '/products/loans',
 ] as const
 
 /** Account, staff and administrator screens; they need a session and carry no public content. */

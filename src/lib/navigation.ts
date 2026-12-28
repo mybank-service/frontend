@@ -24,6 +24,11 @@ export function destinationAfterAuthentication(
   return internal
 }
 
+/** Screens under the 상품 main menu item; card matching is one of the product kinds. */
+export function isProductsPath(path: string) {
+  return path === '/products' || path.startsWith('/products/') || path === '/cards'
+}
+
 export function isStaffPath(path: string) {
   return path === '/staff' || path.startsWith('/staff/')
 }

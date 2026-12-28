@@ -15,6 +15,9 @@ npm run dev
 
 ## 현재 제공 범위
 
+- 주 메뉴: 홈(`/`), 소비 분석(`/spending`), 상품(`/products`), 저축 추천(`/save`), 계산기(`/tools`). `/products/*`와 `/cards`에서는 상품이 선택된 것으로 표시
+- 상품 홈(`/products`): 예금, 적금, 주택청약, 청년, 대출, 카드로 이동. 대출 목록은 `/products/loans`, 대출 상세는 `/products/:id`
+- 준비 중 화면: `/products/deposits`, `/products/savings`와 각 `/:code`, `/products/housing`, `/products/youth`, `/save`
 - 소비 리포트(`/`): 이번 달 누적·일별 지출과 지난달 같은 기간 비교, 카테고리 비중, 최근 지출, 가상 카드 추천 1장
 - 소비 분석(`/spending`): 하루 평균·최다 결제·전월 대비 최대 변화, 카테고리 필터(`?category=`)와 항목 검색
 - 카드 추천(`/cards`): 끝난 달 최근 3개월 평균 또는 선택한 한 달 기준으로 가상 카드 4종의 월 순혜택 비교, 지금 쓰는 카드와의 차이, 카드별 계산 근거. 규칙은 `src/lib/recommend.ts`의 `CARD_MATCH_V2`

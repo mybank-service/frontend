@@ -399,7 +399,7 @@ export const relatedToolLinks: Record<RelatedTool, { to: string; label: string }
   'real-rate': { to: '/tools/real-rate', label: '실질금리 계산기' },
   strategy: { to: '/strategy', label: '나의 전략 세우기' },
   simulation: { to: '/simulation', label: '모의 운용' },
-  products: { to: '/products', label: '대출 업무 체험' },
+  products: { to: '/products/loans', label: '대출 업무 체험' },
 }
 
 export const interestTypeLabels: Record<InterestType, string> = {
