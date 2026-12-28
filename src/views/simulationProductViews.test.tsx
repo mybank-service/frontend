@@ -88,8 +88,8 @@ const view = (detail: AccountDetail) =>
 describe('housing account', () => {
   it('shows the money, the next rate and what is left until the first rank', () => {
     const shown = view(housingDetail)
-    expect(shown).toContain('지금까지 낸 돈 ₩3,000,000')
-    expect(shown).toContain('지금 해지하면 받는 돈 ₩3,026,765')
+    expect(shown).toContain('지금까지 낸 돈 3,000,000원')
+    expect(shown).toContain('지금 해지하면 받는 돈 3,026,765원')
     expect(shown).toContain('연 2.8% 12개월을 채우면 (1개월 남음)')
     expect(shown).toContain('규제지역 13개월 남음 / 24개월 12회 남음 / 24회 모으는 중')
     expect(shown).toContain('채움 / 6개월 채움 / 6회 채웠어요')
@@ -136,7 +136,7 @@ describe('account with preferential rates', () => {
       quote: { maturity: { interest: 74100, tax: 11400, payout: 3662700 }, earlyClose: null },
     })
     expect(shown).toContain('적용 금리 연 3.8%')
-    expect(shown).toContain('₩3,662,700')
+    expect(shown).toContain('3,662,700원')
   })
   it('renders an account from a server without the new fields', () => {
     const { appliedRate: _rate, preferentials: _preferentials, ...old } = short
