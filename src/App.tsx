@@ -638,6 +638,8 @@ function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
             <p className="footer-disclaimer">
               {brand.notice}
               <br />
+              카드 추천과 저축 추천에서 추천하는 상품은 모두 가상입니다.
+              <br />
               계산·전략 결과는 공개된 교육용 규칙의 결과입니다.
               <br />
               회원가입과 신청에는 실제 개인정보와 금융정보를 입력하지 마세요.
