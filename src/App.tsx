@@ -95,13 +95,19 @@ function Protected({
 const adminRoute = (page: ReactNode) => <Protected admin>{page}</Protected>
 export default function App() {
   const { user } = useAuth()
+  const { key } = useLocation()
   const id = user?.id
-  const [match, setMatch] = useState<{ id?: string; memory: MatchMemory }>({ id, memory: {} })
+  const [match, setMatch] = useState<{ id?: string; memory: MatchMemory; leftAt?: string }>({
+    id,
+    memory: {},
+  })
   // Signing in keeps what a guest typed; a sign-out or an expired session clears it.
-  if (match.id !== id) setMatch({ id, memory: match.id ? {} : match.memory })
-  return <Site key={id ?? 'guest'} memory={match.memory} />
+  if (match.id !== id)
+    setMatch(match.id ? { id, memory: {}, leftAt: key } : { id, memory: match.memory })
+  return <Site key={id ?? 'guest'} memory={match.memory} leftAt={match.leftAt} />
 }
-function Site({ memory }: { memory: MatchMemory }) {
+/** `leftAt` is the history entry that was open when the previous account was signed out. */
+function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
   const report = useReport(() => {
     memory.current = undefined
   })
@@ -111,6 +117,19 @@ function Site({ memory }: { memory: MatchMemory }) {
   const { user, ready, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
+  // That entry can carry the previous account's amounts for a form to start from. The address
+  // stays when nobody is signed in, because the same customer may sign in again and return to it.
+  const shown =
+    location.key === leftAt
+      ? { ...location, search: user ? '' : location.search, state: null }
+      : location
+  useEffect(() => {
+    // A sign-out that already moved on to another screen has replaced or left the entry. An entry
+    // opened from outside has no key of its own; the router calls it `default`.
+    if (location.key !== leftAt || (window.history.state?.key ?? 'default') !== leftAt) return
+    const { pathname, search, hash } = shown
+    void navigate({ pathname, search, hash }, { replace: true, state: null })
+  }, [])
   const [loggingOut, setLoggingOut] = useState(false)
   const [logoutError, setLogoutError] = useState<unknown>(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -372,7 +391,7 @@ function Site({ memory }: { memory: MatchMemory }) {
                 </div>
               }
             >
-              <Routes>
+              <Routes location={shown}>
                 <Route path="/" element={<Report key="home" view="home" model={report} />} />
                 <Route
                   path="/spending"
