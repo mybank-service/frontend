@@ -65,6 +65,29 @@ describe('authentication destinations', () => {
     expect(destinationAfterAuthentication('/simulation/accounts/old', 'CUSTOMER', true)).toBe('/my')
     expect(destinationAfterAuthentication('/simulationx', 'CUSTOMER', true)).toBe('/my')
   })
+  it('returns a new customer to the public screen they came from', () => {
+    for (const redirect of [
+      '/save',
+      '/spending?category=%EC%8B%9D%EB%B9%84#ledger',
+      '/cards',
+      '/products',
+      '/products/savings/SAV_BASIC',
+      '/products/housing?from=save',
+    ])
+      expect(destinationAfterAuthentication(redirect, 'CUSTOMER', true)).toBe(redirect)
+    for (const redirect of [
+      '/',
+      '/loans/old',
+      '/applications/old',
+      '/strategy/saves/old',
+      '/products/../loans/old',
+      '/products/%2e%2e/applications/old',
+      '/productsx',
+      '/savers',
+      '//products',
+    ])
+      expect(destinationAfterAuthentication(redirect, 'CUSTOMER', true)).toBe('/my')
+  })
   it('returns an administrator to product management after the session expired there', () => {
     expect(destinationAfterAuthentication('/admin/products/product-one', 'ADMIN')).toBe(
       '/admin/products/product-one',

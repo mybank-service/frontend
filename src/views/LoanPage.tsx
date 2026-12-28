@@ -145,7 +145,7 @@ export default function LoanPage() {
           <p>모의 대출의 남은 원금, 상환 일정과 거래원장을 확인하고 회차를 납부합니다.</p>
         </div>
         <Link to="/my" className="button button-outline">
-          나의 대출
+          내 계좌
           <AppIcon name="chevron" size={15} />
         </Link>
       </section>
@@ -170,7 +170,7 @@ export default function LoanPage() {
             error={error}
             message={
               error instanceof ApiError && error.status === 404
-                ? '대출 내역을 찾을 수 없습니다. 나의 대출에서 다시 선택해 주세요.'
+                ? '대출 내역을 찾을 수 없습니다. 내 계좌에서 다시 선택해 주세요.'
                 : undefined
             }
           />

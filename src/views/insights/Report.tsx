@@ -27,6 +27,8 @@ import DataSource, { type Data } from './DataSource'
 import MerchantSort from './MerchantSort'
 import Trend from './Trend'
 import { dateTitle, money, monthTitles } from './shared'
+import Accounts, { MoneyFlow } from './Accounts'
+import { monthIncome, sampleIncome, saveFlow, savePrompt } from '../../lib/accounts'
 import { habits } from '../../lib/habits'
 import { merchantGroups, verdictChange } from '../../lib/merchantSort'
 import { monthLength, periodDays, shiftMonth } from '../../lib/period'
@@ -220,6 +222,64 @@ export default function Report({
   const leader = summary.breakdown[0]
   const { frequent, change, activeDays, dailyAverage } = habits(rows, compared, days)
   const months = Object.keys(data).sort().reverse()
+  const income = bank ? monthIncome(bank, monthKey) : data === samples ? sampleIncome : null
+  const flowNote = [
+    !complete
+      ? (covered
+          ? '카드 내역이 ' + dateTitle(covered) + '까지라 '
+          : '카드 청구 내역이 아직 없어 ') + '남은 돈이 실제보다 많아 보일 수 있어요.'
+      : merged?.unbilled.length
+        ? merged.unbilled.join(', ') + ' 내역이 없어 남은 돈이 실제보다 많아 보일 수 있어요.'
+        : days < monthLength(monthKey) && month + '월 ' + days + '일까지의 금액이에요.',
+    income === null &&
+      (bank
+        ? '연결된 계좌가 없어 들어온 돈은 알 수 없어요.'
+        : '들어온 돈은 은행을 연결하면 볼 수 있어요.'),
+  ]
+    .filter(Boolean)
+    .join(' ')
+  const monthSelect = (
+    <label className="month-select">
+      <AppIcon name="calendar" size={17} />
+      {monthTitle(monthKey)}
+      <AppIcon name="down" size={16} />
+      <select
+        aria-label="조회 월"
+        value={monthKey}
+        onChange={(e) => {
+          select(e.target.value)
+          if (filter) setParams({})
+        }}
+      >
+        {months.map((m) => (
+          <option key={m} value={m}>
+            {monthTitle(m)}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+  const coverage = merged && (uncovered || merged.unbilled.length > 0) && (
+    <div className="mb-panel report-notice" role="status">
+      <span>
+        {merged.unbilled.length > 0 && merged.unbilled.join(', ') + '는 아직 청구 내역이 없어요. '}
+        {uncovered && (
+          <>
+            카드 내역은 <b>{dateTitle(uncovered)}까지</b>예요.{' '}
+            {merged.added
+              ? '그 뒤는 직접 더한 ' +
+                merged.added +
+                '건이에요.' +
+                (merged.dropped ? ' 은행 내역과 겹치는 ' + merged.dropped + '건은 뺐어요.' : '')
+              : '그 뒤에 카드로 쓴 돈은 CSV나 직접 입력으로 더해 주세요.'}
+          </>
+        )}
+      </span>
+      <button className="mb-soft" onClick={() => setShow(true)}>
+        카드 내역 더하기
+      </button>
+    </div>
+  )
   return (
     <div className="report">
       {notice && <div role="status">{notice}</div>}
@@ -233,7 +293,7 @@ export default function Report({
       )}
       <div className="report-tools">
         <div>
-          <h1>{main ? '소비 리포트' : view === 'cards' ? '카드 추천' : '소비 분석'}</h1>
+          <h1>{main ? '내 금융 한눈에' : view === 'cards' ? '카드 추천' : '소비 분석'}</h1>
           <span className="source-tag">
             {merged
               ? '가짜 은행 내역' + (merged.added ? ' + 직접 더함' : '')
@@ -245,25 +305,7 @@ export default function Report({
           </span>
         </div>
         <div>
-          <label className="month-select">
-            <AppIcon name="calendar" size={17} />
-            {monthTitle(monthKey)}
-            <AppIcon name="down" size={16} />
-            <select
-              aria-label="조회 월"
-              value={monthKey}
-              onChange={(e) => {
-                select(e.target.value)
-                if (filter) setParams({})
-              }}
-            >
-              {months.map((m) => (
-                <option key={m} value={m}>
-                  {monthTitle(m)}
-                </option>
-              ))}
-            </select>
-          </label>
+          {!main && monthSelect}
           <button className="mb-primary" onClick={() => setShow(true)}>
             <AppIcon name="upload" size={17} />
             {data === samples ? '내역 가져오기' : '데이터 변경'}
@@ -292,28 +334,25 @@ export default function Report({
           }}
         />
       )}
-      {merged && (uncovered || merged.unbilled.length > 0) && (
-        <div className="mb-panel report-notice" role="status">
-          <span>
-            {merged.unbilled.length > 0 &&
-              merged.unbilled.join(', ') + '는 아직 청구 내역이 없어요. '}
-            {uncovered && (
-              <>
-                카드 내역은 <b>{dateTitle(uncovered)}까지</b>예요.{' '}
-                {merged.added
-                  ? '그 뒤는 직접 더한 ' +
-                    merged.added +
-                    '건이에요.' +
-                    (merged.dropped ? ' 은행 내역과 겹치는 ' + merged.dropped + '건은 뺐어요.' : '')
-                  : '그 뒤에 카드로 쓴 돈은 CSV나 직접 입력으로 더해 주세요.'}
-              </>
-            )}
-          </span>
-          <button className="mb-soft" onClick={() => setShow(true)}>
-            카드 내역 더하기
-          </button>
-        </div>
+      {main && (
+        <>
+          <Accounts model={model} home />
+          <MoneyFlow
+            month={month}
+            income={income}
+            spend={summary.total}
+            note={flowNote}
+            sample={data === samples}
+          >
+            {monthSelect}
+          </MoneyFlow>
+          <Link className="mb-panel save-line" to="/save">
+            <span>{savePrompt(saveFlow(model))}</span>
+            <AppIcon name="arrow" size={18} />
+          </Link>
+        </>
       )}
+      {coverage}
       {sorting && bank && (
         <MerchantSort
           data={data}

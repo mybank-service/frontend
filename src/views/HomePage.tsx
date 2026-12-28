@@ -311,7 +311,7 @@ export default function HomePage() {
           <ul>
             <li>
               <Link to="/guide#notice">
-                <span>실제 개인정보와 금융정보를 입력하지 마세요.</span>
+                <span>회원가입과 신청에는 실제 개인정보와 금융정보를 입력하지 마세요.</span>
                 <AppIcon name="chevron" size={15} />
               </Link>
             </li>

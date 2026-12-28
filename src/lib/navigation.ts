@@ -2,7 +2,8 @@ import type { Role } from '../types'
 
 /**
  * Only return an internal destination; a new customer has no preexisting private records, so
- * registration continues only to the simulation start screen (with any plan prefill) or `/my`.
+ * registration continues only to the simulation start screen (with any plan prefill), a public
+ * spending, savings or product screen, or `/my`.
  * An administrator returns to the product management screen they were sent away from, and staff
  * to the review screen.
  */
@@ -18,10 +19,15 @@ export function destinationAfterAuthentication(
     return internal && (isAdminPath(internal) || isStaffPath(internal)) ? internal : '/staff'
   // Staff return to the review screen they were sent away from; customer pages are not theirs.
   if (role !== 'CUSTOMER') return internal && isStaffPath(internal) ? internal : '/staff'
-  if (registering)
-    return internal === '/simulation' || internal?.startsWith('/simulation?') ? internal : '/my'
+  if (registering) return internal && continuesAfterRegistration(internal) ? internal : '/my'
   if (!internal || internal === '/') return '/my'
   return internal
+}
+
+function continuesAfterRegistration(path: string) {
+  // The browser resolves `..`, so the check runs on the path it would really open.
+  const { pathname } = new URL(path, 'http://internal')
+  return ['/simulation', '/save', '/spending'].includes(pathname) || isProductsPath(pathname)
 }
 
 /** Screens under the 상품 main menu item; card matching is one of the product kinds. */

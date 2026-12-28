@@ -29,7 +29,7 @@ const featureMap: MapArea[] = [
     title: '소비',
     text: '월별 지출과 카테고리별 비중을 확인합니다.',
     links: [
-      { to: '/', label: '소비 리포트' },
+      { to: '/', label: '홈' },
       { to: '/spending', label: '소비 분석' },
     ],
   },
@@ -85,7 +85,7 @@ const featureMap: MapArea[] = [
     text: '가상 대출상품 조회·신청과 신청 내역 조회, 직원 계정의 모의 심사·대출 계정 조회, 운영 관리자의 상품·정책 관리',
     links: [
       { to: '/products/loans', label: '대출상품 조회·신청' },
-      { to: '/my', label: '나의 대출', note: '고객 로그인' },
+      { to: '/my', label: '내 계좌', note: '고객 로그인' },
       { to: '/staff', label: '직원 업무', note: '직원 계정' },
     ],
   },

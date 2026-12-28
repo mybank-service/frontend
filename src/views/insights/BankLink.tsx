@@ -202,6 +202,24 @@ export function BankPanel({ link: state }: { link: ReturnType<typeof useBankLink
   )
 }
 
+/** 은행 연결만 다루는 창 */
+export function BankDialog({
+  close,
+  onLoad,
+  onUnlink,
+}: {
+  close: () => void
+  onLoad: (spending: BankSpending) => void
+  onUnlink: () => void
+}) {
+  const link = useBankLink({ customer: true, onLoad, onUnlink })
+  return (
+    <Modal title="은행 연결" close={close}>
+      <BankPanel link={link} />
+    </Modal>
+  )
+}
+
 export function Excluded({ groups }: { groups: ReturnType<typeof excludedGroups> }) {
   if (!groups.length) return null
   return (

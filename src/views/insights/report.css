@@ -1167,6 +1167,141 @@
 .merchant-foot > div button {
   flex: 1;
 }
+.accounts,
+.money-flow,
+.save-line {
+  margin-bottom: 20px;
+}
+.accounts,
+.simulation-group {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.accounts > *,
+.simulation-group > * {
+  max-width: 100%;
+}
+.accounts > :is(.mb-between, [role='status'], ul, .simulation-group),
+.simulation-group > :is(.mb-between, ul) {
+  width: 100%;
+}
+.accounts .source-tag,
+.money-flow .source-tag {
+  display: inline-block;
+  margin-left: 8px;
+}
+.accounts [role='status'] > p:first-child {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.account-list,
+.card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.account-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hair);
+}
+.account-list li > div {
+  min-width: 0;
+}
+.account-list b {
+  font-size: 16px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.account-list a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.account-list small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.account-list strong {
+  margin-left: auto;
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.account-list li > span {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.card-list b {
+  font-weight: 650;
+  color: var(--ink);
+}
+.simulation-group {
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+.simulation-group h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.simulation-group .account-list strong {
+  font-size: 17px;
+}
+.money-flow dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 0;
+}
+.money-flow dt {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.money-flow dd {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.money-flow div:last-child > dd {
+  color: var(--tone);
+}
+.money-flow > .mb-note {
+  margin-top: 14px;
+}
+.save-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 18px;
+  font-size: 16px;
+  font-weight: 650;
+  word-break: keep-all;
+}
+.save-line:hover,
+.save-line svg {
+  color: var(--tone);
+}
+.save-line svg {
+  flex: none;
+}
+.my-loans {
+  margin-top: 42px;
+  scroll-margin-top: 110px;
+}
 @media (max-width: 1120px) {
   .modern .bank-gnb {
     gap: 24px;
@@ -1558,6 +1693,23 @@
   .expense-filter select {
     font-size: 13px;
     padding: 8px;
+  }
+  .money-flow dl {
+    grid-template-columns: 100%;
+    gap: 10px;
+  }
+  .money-flow dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .money-flow dd {
+    margin: 0;
+    font-size: 18px;
+  }
+  .account-list strong {
+    font-size: 19px;
   }
 }
 @media (max-width: 400px) {

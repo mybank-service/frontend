@@ -29,7 +29,11 @@ export type BankSpending = {
     id: string
     type: 'ACCOUNT' | 'CARD'
     label: string
+    institution?: string
+    maskedNumber?: string | null
     coveredThrough: string | null
+    /** 조회한 시점의 계좌 잔액. 카드이거나 받지 못했으면 null이고, 이전 서버는 보내지 않는다. */
+    balance?: number | null
   }[]
   items: BankItem[]
 }
