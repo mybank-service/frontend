@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { periodDays } from './period'
+import { monthLength, periodDays, shiftMonth } from './period'
 import type { Expense } from './spending'
 
 const on = (day: number): Expense => ({
@@ -28,5 +28,17 @@ describe('periodDays', () => {
 
   it('does not confuse the same month of another year', () => {
     expect(periodDays('2025-12', [on(3)], today)).toBe(31)
+  })
+})
+
+describe('month helpers', () => {
+  it('moves across years', () => {
+    expect(shiftMonth('2027-01', -1)).toBe('2026-12')
+    expect(shiftMonth('2026-11', 2)).toBe('2027-01')
+    expect(shiftMonth('2026-11', 0)).toBe('2026-11')
+  })
+
+  it('knows month lengths', () => {
+    expect(['2026-02', '2028-02', '2026-04', '2026-12'].map(monthLength)).toEqual([28, 29, 30, 31])
   })
 })
