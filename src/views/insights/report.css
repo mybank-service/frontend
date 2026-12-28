@@ -993,6 +993,7 @@
   border-color: var(--hair);
 }
 .report-notice {
+  word-break: keep-all;
   display: flex;
   align-items: center;
   justify-content: space-between;
