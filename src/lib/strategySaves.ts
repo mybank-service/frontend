@@ -103,7 +103,7 @@ export function deltaText(delta: number, unit: 'won' | 'count'): string {
 export const metricUnit = (key: string): 'won' | 'count' =>
   key === 'warningCount' ? 'count' : 'won'
 
-const pendingKey = 'omb:strategy-pending-input'
+const pendingKey = 'mybank:strategy-pending-input'
 /** Keeps the computed input across the login detour; storage can be unavailable, so failures are ignored. */
 export function stashPendingInput(input: StrategyRequest) {
   try {

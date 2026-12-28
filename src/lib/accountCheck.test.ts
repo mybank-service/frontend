@@ -41,7 +41,7 @@ describe('recheckAccount', () => {
 
   it('returns nobody and reports the ended session after a sign-out', async () => {
     const unauthorized = vi.fn()
-    window.addEventListener('omb:unauthorized', unauthorized)
+    window.addEventListener('mybank:unauthorized', unauthorized)
     answer(async () => Response.json({}, { status: 401 }))
     expect(await recheckAccount(() => a, signal())).toBeNull()
     expect(unauthorized).toHaveBeenCalledTimes(1)
@@ -59,7 +59,7 @@ describe('recheckAccount', () => {
     ['a 200 that is not JSON', async () => new Response('<html>')],
   ])('keeps the account after %s', async (_, response) => {
     const unauthorized = vi.fn()
-    window.addEventListener('omb:unauthorized', unauthorized)
+    window.addEventListener('mybank:unauthorized', unauthorized)
     answer(response)
     expect(await recheckAccount(() => a, signal())).toBe(a)
     expect(unauthorized).not.toHaveBeenCalled()
@@ -67,7 +67,7 @@ describe('recheckAccount', () => {
 
   it('does not end the session when a cancelled check comes back as 401', async () => {
     const unauthorized = vi.fn()
-    window.addEventListener('omb:unauthorized', unauthorized)
+    window.addEventListener('mybank:unauthorized', unauthorized)
     const controller = new AbortController()
     answer(async () => {
       controller.abort()

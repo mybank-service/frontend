@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { passwordChangeErrors, serverPasswordErrors } from './account'
 
 const valid = {
-  currentPassword: 'OmbDemo123!',
-  newPassword: 'OmbChanged456!',
-  confirmPassword: 'OmbChanged456!',
+  currentPassword: 'MyBankDemo123!',
+  newPassword: 'MyBankChanged456!',
+  confirmPassword: 'MyBankChanged456!',
 }
 
 describe('password change checks', () => {

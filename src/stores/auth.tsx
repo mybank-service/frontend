@@ -42,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(null)
       resetCsrf()
     }
-    window.addEventListener('omb:unauthorized', unauthorized)
+    window.addEventListener('mybank:unauthorized', unauthorized)
     void request<User>('/auth/me', { signal: controller.signal })
       .then((result) => {
         if (active) setUser(result)
@@ -61,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false
       controller.abort()
-      window.removeEventListener('omb:unauthorized', unauthorized)
+      window.removeEventListener('mybank:unauthorized', unauthorized)
     }
   }, [])
   // Another tab may have signed out or into another account while the reader was away.
