@@ -124,7 +124,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 8px;
-  margin: -8px 0 16px;
+  min-height: 40px;
+  margin: -20px 0 10px;
   font-size: 13px;
   color: var(--muted);
 }

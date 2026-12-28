@@ -74,18 +74,18 @@ function Save({ flow }: { flow?: MonthFlow }) {
     return () => controller.abort()
   }, [catalogTry])
 
+  const change = (fields: Partial<MatchForm>) => setForm((value) => ({ ...value, ...fields }))
   const input = (
     <MatchInputs
       key="input"
       form={form}
-      flow={flow}
       errors={{ ...serverErrors(state), ...errors }}
       suggested={
         state.status === 'done' && state.result.suggestedMonthly > 0
           ? state.result.suggestedMonthly
           : null
       }
-      onChange={(change) => setForm((value) => ({ ...value, ...change }))}
+      onChange={change}
     />
   )
   const answer = (
@@ -135,6 +135,7 @@ function Save({ flow }: { flow?: MonthFlow }) {
           <p>남는 돈으로 얼마를 모을 수 있는지 알아봅니다.</p>
         </div>
       </header>
+      {flow && <FlowSource flow={flow} form={form} onChange={change} />}
       {/* With numbers already filled in, the answer comes first in reading and focus order. */}
       <div className={'save-layout' + (flow ? ' answer-first' : '')}>
         {flow ? [answer, input] : [input, answer]}
@@ -166,25 +167,50 @@ function Save({ flow }: { flow?: MonthFlow }) {
 const serverErrors = (state: MatchState): Record<string, string> =>
   state.status === 'failed' && state.error instanceof ApiError ? state.error.fieldErrors : {}
 
+/** Says where the filled-in numbers came from, next to the answer they lead to. */
+function FlowSource({
+  flow,
+  form,
+  onChange,
+}: {
+  flow: MonthFlow
+  form: MatchForm
+  onChange: (change: Partial<MatchForm>) => void
+}) {
+  const { monthlyIncome, monthlySpend, cash } = startForm(flow)
+  const edited =
+    form.monthlyIncome !== monthlyIncome || form.monthlySpend !== monthlySpend || form.cash !== cash
+  return (
+    <p className="save-source">
+      {flow.sample && !edited && <span className="tool-assumption">샘플</span>}
+      {edited
+        ? '직접 고친 값으로 계산했어요.'
+        : `${Number(flow.month.slice(5))}월 ${flow.sample ? '가상' : '은행'} 내역 기준`}
+      {edited && (
+        <button
+          type="button"
+          className="text-button"
+          onClick={() => onChange({ monthlyIncome, monthlySpend, cash })}
+        >
+          처음 값으로
+        </button>
+      )}
+    </p>
+  )
+}
+
 function MatchInputs({
   form,
-  flow,
   errors,
   suggested,
   onChange,
 }: {
   form: MatchForm
-  flow?: MonthFlow
   errors: Record<string, string>
   suggested: number | null
   onChange: (change: Partial<MatchForm>) => void
 }) {
   const [open, setOpen] = useState(false)
-  const start = startForm(flow)
-  const edited =
-    form.monthlyIncome !== start.monthlyIncome ||
-    form.monthlySpend !== start.monthlySpend ||
-    form.cash !== start.cash
   const birthError = errors.birthDate ?? ''
   const birthId = fieldId('birthDate')
   const picked = form.conditions.length + (form.birthDate ? 1 : 0)
@@ -197,31 +223,6 @@ function MatchInputs({
       onSubmit={(event) => event.preventDefault()}
     >
       <h2 id="save-form-title">한 달 돈 흐름</h2>
-      {flow && (
-        <p className="save-source">
-          {flow.sample && <span className="tool-assumption">샘플</span>}
-          {edited ? (
-            <>
-              직접 고친 값이에요.
-              <button
-                type="button"
-                className="text-button"
-                onClick={() =>
-                  onChange({
-                    monthlyIncome: start.monthlyIncome,
-                    monthlySpend: start.monthlySpend,
-                    cash: start.cash,
-                  })
-                }
-              >
-                처음 값으로
-              </button>
-            </>
-          ) : (
-            `${Number(flow.month.slice(5))}월 ${flow.sample ? '가상' : '은행'} 내역 기준`
-          )}
-        </p>
-      )}
       <NumberField
         path="monthlyIncome"
         label="월 수입"
@@ -508,10 +509,12 @@ export function MatchAnswer({
           </button>
         </p>
       )}
-      <p className="save-note">
-        {simulatedProductNotice} 금리와 우대 조건은 가정값이에요.
-        {catalog && ` (${catalog.checkedOn} 기준)`}
-      </p>
+      {products.length > 0 && (
+        <p className="save-note">
+          {simulatedProductNotice} 금리(세전)와 우대 조건은 가정값이에요.
+          {catalog && ` ${catalog.checkedOn} 기준.`}
+        </p>
+      )}
     </>
   )
 }
