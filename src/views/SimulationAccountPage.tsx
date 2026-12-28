@@ -443,12 +443,16 @@ export function HousingProgress({
               <tr key={rank.region}>
                 <th scope="row">{regionLabel(rank.region)}</th>
                 <td data-label="가입 기간">
-                  {remaining(rank.months, housing.elapsedMonths, '개월')}
-                  <small className="sim-of"> / {rank.months}개월</small>
+                  <span>
+                    {remaining(rank.months, housing.elapsedMonths, '개월')}
+                    <small className="sim-of"> / {rank.months}개월</small>
+                  </span>
                 </td>
                 <td data-label="납입 횟수">
-                  {remaining(rank.payments, paid, '회')}
-                  <small className="sim-of"> / {rank.payments}회</small>
+                  <span>
+                    {remaining(rank.payments, paid, '회')}
+                    <small className="sim-of"> / {rank.payments}회</small>
+                  </span>
                 </td>
                 <td data-label="두 조건">
                   <span className={`sim-badge tone-${rank.met ? 'ok' : 'info'}`}>

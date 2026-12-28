@@ -46,7 +46,8 @@
   font-size: 20px;
   line-height: 1.4;
 }
-.sim-account-info {
+.sim-account-info,
+.sim-account-info ~ section {
   margin-bottom: 36px;
 }
 .sim-section-title small {
@@ -876,6 +877,10 @@
   margin: 4px 0 0;
   font-size: 13px;
 }
+/* Focus scrolls here after joining, below the fixed header. */
+.sim-opened-box {
+  scroll-margin-top: 100px;
+}
 .sim-opened-box:focus {
   outline: 0;
 }
@@ -885,6 +890,12 @@
 }
 .sim-opened .sim-preferentials {
   margin: 10px 0 0;
+}
+.sim-help + .sim-field {
+  margin-top: 18px;
+}
+.sim-cell-note {
+  word-break: keep-all;
 }
 .sim-of {
   color: var(--muted);
