@@ -21,13 +21,13 @@ const groups = [
     to: '/products/housing',
     icon: 'home',
     name: '주택청약',
-    text: '청약 제도와 가입 조건 안내',
+    text: '청약 1순위와 가점 확인, 납입 이자 계산',
   },
   {
     to: '/products/youth',
     icon: 'sparkle',
     name: '청년',
-    text: '청년을 위한 저축 제도와 자격 안내',
+    text: '청년미래적금 자격과 만기 금액 확인',
   },
   {
     to: '/products/loans',
