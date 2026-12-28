@@ -84,7 +84,7 @@ const featureMap: MapArea[] = [
 const principles: Array<[title: string, text: string]> = [
   [
     '소비 내역은 브라우저에서 계산합니다',
-    '지출 내역과 카드 비교는 브라우저에서만 처리합니다. 금융 계산기와 전략은 서버가 계산합니다. 결과에는 규칙 버전(예: BANK_RULES_V1, BANK_STRATEGY_V1)을 함께 붙입니다.',
+    '지출 내역과 카드 비교는 브라우저에서 처리합니다. 연습용 가짜 은행에서 불러온 내역만 서버를 지나가며 저장하지 않습니다. 금융 계산기와 전략은 서버가 계산합니다. 결과에는 규칙 버전(예: BANK_RULES_V1, BANK_STRATEGY_V1)을 함께 붙입니다.',
   ],
   [
     '공식 출처를 밝힙니다',

@@ -8,6 +8,10 @@ export type Expense = {
   category: Category
   merchant: string
   amount: number
+  /** 은행 내역 중 계좌에서 나간 돈. 없으면 카드로 쓴 돈으로 본다. */
+  account?: true
+  /** 가게 이름으로 분류하지 못해 기타로 둔 은행 내역 */
+  unsorted?: true
 }
 
 export type Card = {

@@ -4,6 +4,8 @@ import { shiftMonth } from '../../lib/period'
 import type { Category, rankCards } from '../../lib/spending'
 
 export type Match = ReturnType<typeof rankCards>[number]
+export const dateTitle = (date: string) =>
+  Number(date.slice(5, 7)) + '월 ' + Number(date.slice(8)) + '일'
 export const money = (v: number) => v.toLocaleString('ko-KR') + '원'
 /** 연속한 달이면 "9~11월", 아니면 "9·11월" */
 export const monthTitles = (months: string[]) => {

@@ -119,9 +119,12 @@ export type Comparison = {
   items: Candidate[]
   matches: Match[]
   verdict: Verdict
+  /** 카드 내역이 없어 계산하지 않은 이유 */
+  blocked?: string
 }
 /** 헤드라인 두 줄과 설명. 홈과 카드 추천이 같은 결론을 말하게 한다. */
-function pitch({ verdict, months, matches }: Comparison, month: number) {
+function pitch({ verdict, months, matches, blocked }: Comparison, month: number) {
+  if (blocked) return { line: '카드 내역이 없어', result: '추천하지 않았어요', note: blocked }
   const { kind, best } = verdict
   if (kind === 'keep') {
     return {
@@ -243,6 +246,8 @@ export function Cards({
   onBasis,
   onPrior,
   onCurrent,
+  bank = false,
+  used,
 }: {
   comparison: Comparison
   /** 평균 비교를 고를 수 있으면 그 달 목록 */
@@ -254,82 +259,91 @@ export function Cards({
   onBasis: (average: boolean) => void
   onPrior: (amount?: number) => void
   onCurrent: (current: Current) => void
+  /** 은행 내역이면 카드로 쓴 돈만 계산한다. */
+  bank?: boolean
+  /** 소비 총액과 다를 때 계산에 쓴 금액 */
+  used?: string
 }) {
   const [selected, setSelected] = useState<Candidate>()
-  const { items, matches, months, assumed, verdict } = comparison
+  const { items, matches, months, assumed, verdict, blocked } = comparison
   const average = months.length > 0
   const monthBest = matches.find((m) => m.eligible && m.net > 0)
   const { line, amount, result, note } = pitch(comparison, month)
   return (
     <>
-      <section className="mb-panel criteria">
-        <div className="criterion">
-          <h2>비교 기준</h2>
-          {averages ? (
-            <div className="segmented">
-              {[monthTitles(averages) + ' 평균', month + '월만'].map((label, i) => (
-                <button key={label} aria-pressed={average === !i} onClick={() => onBasis(!i)}>
-                  {label}
+      {(!blocked || averages) && (
+        <section className="mb-panel criteria">
+          <div className="criterion">
+            <h2>비교 기준</h2>
+            {averages ? (
+              <div className="segmented">
+                {[monthTitles(averages) + ' 평균', month + '월만'].map((label, i) => (
+                  <button key={label} aria-pressed={average === !i} onClick={() => onBasis(!i)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="mb-note">
+                {bank ? '카드 내역이 말일까지 있는 달이' : '끝난 달의 내역이'} 두 달 이상이면
+                평균으로 비교할 수 있어요.
+              </p>
+            )}
+            {average ? (
+              <p className="mb-note">
+                달마다 직전 달 {bank && '카드 '}지출로 실적을 따져요.
+                {assumed.length > 0 &&
+                  ' ' +
+                    assumed.map((m) => Number(m.slice(5)) + '월').join(', ') +
+                    '은 직전 달 내역이 없어 그 달 지출로 가정했어요.'}
+              </p>
+            ) : (
+              <div className="criterion-input">
+                <span>전월 실적</span>
+                <Amount label="전월 실적" value={prior} digits={12} onChange={onPrior} />
+                <button className="mb-soft" onClick={() => onPrior()}>
+                  초기화
                 </button>
+                <p className="mb-note">
+                  {actual === undefined
+                    ? '지난달 내역이 없어 0원부터 시작해요.'
+                    : '지난달 ' + (bank ? '카드' : '총') + ' 지출은 ' + money(actual) + '이에요.'}
+                </p>
+              </div>
+            )}
+          </div>
+          <div className="criterion">
+            <h2>지금 쓰는 카드</h2>
+            <select
+              aria-label="지금 쓰는 카드"
+              value={typeof current === 'number' ? 'custom' : (current ?? '')}
+              onChange={(e) => {
+                const v = e.target.value
+                onCurrent(v === 'custom' ? 0 : v || undefined)
+              }}
+            >
+              <option value="">선택 안 함</option>
+              <option value="custom">내 카드 혜택 직접 입력</option>
+              {cards.map((card) => (
+                <option key={card.id} value={card.id}>
+                  {card.name} (가상)
+                </option>
               ))}
-            </div>
-          ) : (
-            <p className="mb-note">끝난 달의 내역이 두 달 이상이면 평균으로 비교할 수 있어요.</p>
-          )}
-          {average ? (
-            <p className="mb-note">
-              달마다 직전 달 지출로 실적을 따져요.
-              {assumed.length > 0 &&
-                ' ' +
-                  assumed.map((m) => Number(m.slice(5)) + '월').join(', ') +
-                  '은 직전 달 내역이 없어 그 달 지출로 가정했어요.'}
-            </p>
-          ) : (
-            <div className="criterion-input">
-              <span>전월 실적</span>
-              <Amount label="전월 실적" value={prior} digits={12} onChange={onPrior} />
-              <button className="mb-soft" onClick={() => onPrior()}>
-                초기화
-              </button>
-              <p className="mb-note">
-                {actual === undefined
-                  ? '지난달 내역이 없어 0원부터 시작해요.'
-                  : '지난달 총 지출은 ' + money(actual) + '이에요.'}
-              </p>
-            </div>
-          )}
-        </div>
-        <div className="criterion">
-          <h2>지금 쓰는 카드</h2>
-          <select
-            aria-label="지금 쓰는 카드"
-            value={typeof current === 'number' ? 'custom' : (current ?? '')}
-            onChange={(e) => {
-              const v = e.target.value
-              onCurrent(v === 'custom' ? 0 : v || undefined)
-            }}
-          >
-            <option value="">선택 안 함</option>
-            <option value="custom">내 카드 혜택 직접 입력</option>
-            {cards.map((card) => (
-              <option key={card.id} value={card.id}>
-                {card.name} (가상)
-              </option>
-            ))}
-          </select>
-          {typeof current === 'number' ? (
-            <div className="criterion-input">
-              <span>월 혜택</span>
-              <Amount label="월 혜택" value={current} digits={7} onChange={onCurrent} />
-              <p className="mb-note">
-                한 달 평균 할인·적립액에서 연회비를 12로 나눈 금액을 빼세요.
-              </p>
-            </div>
-          ) : (
-            <p className="mb-note">고르면 바꿨을 때 매달 얼마나 달라지는지 알려드려요.</p>
-          )}
-        </div>
-      </section>
+            </select>
+            {typeof current === 'number' ? (
+              <div className="criterion-input">
+                <span>월 혜택</span>
+                <Amount label="월 혜택" value={current} digits={7} onChange={onCurrent} />
+                <p className="mb-note">
+                  한 달 평균 할인·적립액에서 연회비를 12로 나눈 금액을 빼세요.
+                </p>
+              </div>
+            ) : (
+              <p className="mb-note">고르면 바꿨을 때 매달 얼마나 달라지는지 알려드려요.</p>
+            )}
+          </div>
+        </section>
+      )}
       <section className="mb-panel compare-cards">
         <div className="verdict" aria-live="polite">
           <strong>
@@ -343,52 +357,65 @@ export function Cards({
               ' · ' + month + '월만 보면 ' + monthBest.card.name + '가 1위예요'}
           </span>
         </div>
-        <h2>가상 카드별 {average ? '월평균' : '예상'} 순혜택</h2>
-        <p className="mb-note">
-          모든 지출을 한 카드에 모았다고 가정하고, 월 할인액에서 연회비 월 환산액을 뺀 금액이에요.
-        </p>
-        {items.map((item) => {
-          const { card, net, history } = item
-          const missed = history
-            ? history.filter((row) => !row.eligible).length
-            : Number(!matches.find((m) => m.card === card)?.eligible)
-          const using = current === card.id
-          const gap = net - (verdict.now ?? 0)
-          return (
-            <button className="match-row" key={card.id} onClick={() => setSelected(item)}>
-              <Plastic id={card.id} />
-              <span>
-                <b>{card.name}</b>
-                {using && <small className="using">사용 중</small>}
-                {verdict.kind === 'switch' && verdict.best === item && <small>추천</small>}
-                <span>{rates(card)} 할인</span>
-              </span>
-              <span>
-                {history
-                  ? '달마다 ' +
-                    Math.min(...history.map((r) => r.net)).toLocaleString('ko-KR') +
-                    '~' +
-                    money(Math.max(...history.map((r) => r.net)))
-                  : '전월 ' + money(card.minimum) + ' 이상'}
+        {bank && (
+          <p className="mb-note">
+            {used && used + '으로 계산했어요. '}
+            계좌에서 나간 돈은 넣지 않아요. 체크카드로 쓴 돈도 계좌 출금으로 들어와 구분할 수 없어
+            빠져요.
+          </p>
+        )}
+        {!blocked && (
+          <>
+            <h2>가상 카드별 {average ? '월평균' : '예상'} 순혜택</h2>
+            <p className="mb-note">
+              모든 {bank && '카드 '}지출을 한 카드에 모았다고 가정하고, 월 할인액에서 연회비 월
+              환산액을 뺀 금액이에요.
+            </p>
+          </>
+        )}
+        {!blocked &&
+          items.map((item) => {
+            const { card, net, history } = item
+            const missed = history
+              ? history.filter((row) => !row.eligible).length
+              : Number(!matches.find((m) => m.card === card)?.eligible)
+            const using = current === card.id
+            const gap = net - (verdict.now ?? 0)
+            return (
+              <button className="match-row" key={card.id} onClick={() => setSelected(item)}>
+                <Plastic id={card.id} />
                 <span>
-                  {history && missed
-                    ? missed + '개월 실적 미달'
-                    : '월 최대 ' + money(card.cap) + ' 할인'}
+                  <b>{card.name}</b>
+                  {using && <small className="using">사용 중</small>}
+                  {verdict.kind === 'switch' && verdict.best === item && <small>추천</small>}
+                  <span>{rates(card)} 할인</span>
                 </span>
-              </span>
-              <span className={'net' + (net > 0 ? '' : ' muted')}>
-                <strong>{!history && missed ? '실적 미달' : money(net)}</strong>
-                {verdict.now !== undefined && !using && (
+                <span>
+                  {history
+                    ? '달마다 ' +
+                      Math.min(...history.map((r) => r.net)).toLocaleString('ko-KR') +
+                      '~' +
+                      money(Math.max(...history.map((r) => r.net)))
+                    : '전월 ' + money(card.minimum) + ' 이상'}
                   <span>
-                    지금보다 {gap > 0 ? '+' : gap < 0 ? '−' : ''}
-                    {money(Math.abs(gap))}
+                    {history && missed
+                      ? missed + '개월 실적 미달'
+                      : '월 최대 ' + money(card.cap) + ' 할인'}
                   </span>
-                )}
-              </span>
-              <AppIcon name="chevron" size={18} />
-            </button>
-          )
-        })}
+                </span>
+                <span className={'net' + (net > 0 ? '' : ' muted')}>
+                  <strong>{!history && missed ? '실적 미달' : money(net)}</strong>
+                  {verdict.now !== undefined && !using && (
+                    <span>
+                      지금보다 {gap > 0 ? '+' : gap < 0 ? '−' : ''}
+                      {money(Math.abs(gap))}
+                    </span>
+                  )}
+                </span>
+                <AppIcon name="chevron" size={18} />
+              </button>
+            )
+          })}
       </section>
       {selected && (
         <Details

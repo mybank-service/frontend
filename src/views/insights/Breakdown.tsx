@@ -104,12 +104,15 @@ export function Ledger({
   full,
   filter,
   onFilter,
+  onFix,
 }: {
   rows: Expense[]
   month: number
   full: boolean
   filter?: Category
   onFilter: (cat?: Category) => void
+  /** 은행 내역이면 가게 분류를 고칠 수 있다. */
+  onFix?: (merchant: string, category: Category) => void
 }) {
   const [query, setQuery] = useState('')
   const [shown, setShown] = useState(12)
@@ -120,6 +123,7 @@ export function Ledger({
         row.merchant.toLowerCase().includes(query.trim().toLowerCase()),
     )
     .sort((a, b) => b.day - a.day)
+  const unsorted = rows.filter((row) => row.unsorted)
   return (
     <section className="mb-panel ledger">
       <div className="mb-between">
@@ -161,6 +165,17 @@ export function Ledger({
           </select>
         </div>
       )}
+      {full && onFix && (
+        <p className="mb-note">
+          {unsorted.length > 0 &&
+            '분류하지 못한 ' +
+              unsorted.length +
+              '건(' +
+              money(unsorted.reduce((n, r) => n + r.amount, 0)) +
+              ')은 기타로 뒀어요. '}
+          분류를 고치면 이름이 같은 거래에 모두 적용돼요.
+        </p>
+      )}
       {visible.slice(0, full ? shown : 4).map((row) => (
         <div className="transaction" key={row.id}>
           <span
@@ -174,7 +189,22 @@ export function Ledger({
           <div>
             <b>{row.merchant}</b>
             <small>
-              {month}월 {row.day}일 · {row.category}
+              {month}월 {row.id.startsWith('manual-') ? '합계' : row.day + '일'}
+              {onFix && (row.account ? ' · 계좌' : ' · 카드')}
+              {full && onFix && !row.id.startsWith('manual-') ? (
+                <select
+                  className="fix-category"
+                  aria-label={row.merchant + ' 분류'}
+                  value={row.category}
+                  onChange={(e) => onFix(row.merchant, e.target.value as Category)}
+                >
+                  {categories.map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              ) : (
+                ' · ' + row.category
+              )}
             </small>
           </div>
           <strong>{money(row.amount)}</strong>

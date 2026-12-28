@@ -985,6 +985,73 @@
   color: var(--secondary);
   border-color: var(--hair);
 }
+.report-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 20px;
+  padding: 14px 20px;
+  font-size: 14px;
+}
+.bank-status:empty {
+  display: none;
+}
+.report .mb-dialog button:disabled {
+  opacity: 0.55;
+}
+.fix-category {
+  margin-left: 6px;
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: var(--mist);
+}
+.analysis .excluded {
+  grid-column: 1/-1;
+}
+.excluded details {
+  border-top: 1px solid var(--hair);
+}
+.excluded h2 {
+  margin-bottom: 12px;
+}
+.excluded summary {
+  min-height: 48px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-size: 15px;
+}
+.excluded summary span,
+.excluded small {
+  color: var(--secondary);
+  font-size: 13px;
+}
+.excluded summary b {
+  float: right;
+}
+.excluded ul {
+  margin: 0;
+  padding: 0 0 12px;
+  list-style: none;
+}
+.excluded li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.excluded li span {
+  overflow-wrap: anywhere;
+}
+.excluded li b {
+  white-space: nowrap;
+}
+.excluded small {
+  display: block;
+}
 @media (max-width: 1120px) {
   .modern .bank-gnb {
     gap: 24px;
@@ -1233,6 +1300,11 @@
   }
   .source-tag {
     font-size: 11px;
+  }
+  .report-notice {
+    flex-direction: column;
+    align-items: start;
+    padding: 14px 17px;
   }
   .grand-total {
     font-size: 34px;
