@@ -12,10 +12,20 @@ import {
   transactionTypeLabel,
   type AccountDetail,
   type Sandbox,
+  type SimAccount,
 } from '../lib/simulation'
+import {
+  accountRate,
+  fetchHousingTerms,
+  nextHousingRate,
+  regionLabel,
+  remaining,
+  type HousingTerms,
+} from '../lib/simulationProducts'
 import AppIcon from '../components/AppIcon'
 import ConfirmDialog from '../components/ConfirmDialog'
 import ErrorNotice from '../components/ErrorNotice'
+import { PreferentialResult } from '../components/sim/Preferentials'
 import { useSimCommand } from '../components/sim/useSimCommand'
 import '../styles/simulation.css'
 
@@ -32,7 +42,9 @@ export default function SimulationAccountPage() {
   const [reload, setReload] = useState(0)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [closeError, setCloseError] = useState<unknown>(null)
+  const [housingTerms, setHousingTerms] = useState<HousingTerms | null>(null)
   const { run, pending } = useSimCommand()
+  const housing = view.kind === 'ready' && view.detail.account.kind === 'HOUSING_SUBSCRIPTION'
 
   useEffect(() => {
     const controller = new AbortController()
@@ -53,6 +65,18 @@ export default function SimulationAccountPage() {
       })
     return () => controller.abort()
   }, [id, reload])
+  useEffect(() => {
+    if (!housing) return
+    const controller = new AbortController()
+    // Only the next rate depends on this, so the page works without it.
+    fetchHousingTerms(controller.signal).then(
+      (terms) => {
+        if (!controller.signal.aborted) setHousingTerms(terms)
+      },
+      () => undefined,
+    )
+    return () => controller.abort()
+  }, [housing])
 
   async function closeAccount(name: string) {
     setCloseError(null)
@@ -105,6 +129,7 @@ export default function SimulationAccountPage() {
       ) : (
         <AccountView
           detail={view.detail}
+          housingTerms={housingTerms}
           onClose={() => {
             setCloseError(null)
             setConfirmOpen(true)
@@ -114,8 +139,8 @@ export default function SimulationAccountPage() {
       {view.kind === 'ready' && view.detail.quote?.earlyClose && (
         <ConfirmDialog
           open={confirmOpen}
-          title="오늘 중도해지할까요?"
-          confirmLabel="중도해지"
+          title={housing ? '청약통장을 해지할까요?' : '오늘 중도해지할까요?'}
+          confirmLabel={housing ? '해지' : '중도해지'}
           pendingLabel="해지하는 중…"
           danger
           pending={pending === 'closeAccount'}
@@ -123,9 +148,7 @@ export default function SimulationAccountPage() {
           onClose={() => setConfirmOpen(false)}
         >
           <ErrorNotice error={closeError} message={simulationErrorMessage(closeError)} />
-          <p className="notice">
-            해지 금액은 파킹통장으로 입금되고 계좌는 중도해지 상태가 됩니다. 되돌릴 수 없습니다.
-          </p>
+          <CloseNotice account={view.detail.account} />
           <QuoteTable detail={view.detail} />
         </ConfirmDialog>
       )}
@@ -133,9 +156,32 @@ export default function SimulationAccountPage() {
   )
 }
 
-function AccountView({ detail, onClose }: { detail: AccountDetail; onClose: () => void }) {
+export function CloseNotice({ account }: { account: SimAccount }) {
+  return (
+    <p className="notice">
+      {account.kind === 'HOUSING_SUBSCRIPTION' ? (
+        <strong>다시 만들면 가입 기간과 납입 횟수를 처음부터 세요. </strong>
+      ) : (
+        !!account.preferentials?.length && <strong>중도해지하면 우대금리를 받지 못해요. </strong>
+      )}
+      해지한 돈은 파킹통장으로 들어오고 되돌릴 수 없어요.
+    </p>
+  )
+}
+
+export function AccountView({
+  detail,
+  housingTerms,
+  onClose,
+}: {
+  detail: AccountDetail
+  housingTerms: HousingTerms | null
+  onClose: () => void
+}) {
   const { account, installments, transactions, quote } = detail
   const status = accountStatus(account.status)
+  const shown = accountRate(account)
+  const housing = account.kind === 'HOUSING_SUBSCRIPTION'
   const closable = account.status === 'ACTIVE' && account.kind !== 'PARKING' && !!quote?.earlyClose
   return (
     <>
@@ -145,10 +191,15 @@ function AccountView({ detail, onClose }: { detail: AccountDetail; onClose: () =
           <h1>{account.name}</h1>
           <p>
             <span className={`sim-badge tone-${status.tone}`}>{status.label}</span> 연{' '}
-            {rate(account.annualRate)}% · 교육용 가정값
+            {rate(shown.rate)}%{shown.note && ` (${shown.note})`}
+            {!housing && ' · 가정값'}
           </p>
         </div>
       </section>
+
+      {housing && account.status === 'ACTIVE' && (
+        <HousingProgress detail={detail} terms={housingTerms} />
+      )}
 
       <section className="sim-account-info" aria-labelledby="sim-account-info-title">
         <h2 className="sim-section-title" id="sim-account-info-title">
@@ -165,16 +216,24 @@ function AccountView({ detail, onClose }: { detail: AccountDetail; onClose: () =
           </div>
           <div>
             <dt>기간</dt>
-            <dd>{account.termMonths === null ? '수시입출금' : `${account.termMonths}개월`}</dd>
+            <dd>
+              {housing
+                ? '만기 없음'
+                : account.termMonths === null
+                  ? '수시입출금'
+                  : `${account.termMonths}개월`}
+            </dd>
           </div>
           <div>
             <dt>가입일</dt>
             <dd>{simDate(account.openedOn)}</dd>
           </div>
-          <div>
-            <dt>만기일</dt>
-            <dd>{account.maturityDate ? simDate(account.maturityDate) : '-'}</dd>
-          </div>
+          {!housing && (
+            <div>
+              <dt>만기일</dt>
+              <dd>{account.maturityDate ? simDate(account.maturityDate) : '-'}</dd>
+            </div>
+          )}
           {account.monthlyAmount !== null && (
             <div>
               <dt>월 납입액</dt>
@@ -201,16 +260,25 @@ function AccountView({ detail, onClose }: { detail: AccountDetail; onClose: () =
         </dl>
       </section>
 
+      {!!account.preferentials?.length && (
+        <section className="sim-account-info" aria-labelledby="sim-preferential-title">
+          <h2 className="sim-section-title" id="sim-preferential-title">
+            우대 조건
+          </h2>
+          <PreferentialResult account={account} />
+        </section>
+      )}
+
       {quote && (quote.maturity || quote.earlyClose) && (
         <section aria-labelledby="sim-quote-title">
           <h2 className="sim-section-title" id="sim-quote-title">
-            만기까지 유지 vs 오늘 해지
+            {housing ? '오늘 해지하면' : '만기까지 유지 vs 오늘 해지'}
           </h2>
           <QuoteTable detail={detail} />
           {closable && (
             <div className="sim-form-actions">
               <button type="button" className="button button-danger-outline" onClick={onClose}>
-                오늘 중도해지
+                {housing ? '청약통장 해지' : '오늘 중도해지'}
               </button>
             </div>
           )}
@@ -220,11 +288,11 @@ function AccountView({ detail, onClose }: { detail: AccountDetail; onClose: () =
       {installments && (
         <section aria-labelledby="sim-installments-title">
           <h2 className="sim-section-title" id="sim-installments-title">
-            적금 회차
+            {housing ? '납입 회차' : '적금 회차'}
           </h2>
           <div className="sim-table-wrap">
             <table className="sim-table">
-              <caption className="sim-sr-only">적금 회차표</caption>
+              <caption className="sim-sr-only">{housing ? '납입' : '적금'} 회차표</caption>
               <thead>
                 <tr>
                   <th scope="col">회차</th>
@@ -313,12 +381,101 @@ function AccountView({ detail, onClose }: { detail: AccountDetail; onClose: () =
   )
 }
 
+/** Where the housing account stands: money first, then what is left until the first rank. */
+export function HousingProgress({
+  detail,
+  terms,
+}: {
+  detail: AccountDetail
+  terms: HousingTerms | null
+}) {
+  const { account, housing, quote } = detail
+  if (!housing) return null
+  const paid = account.paidCount ?? 0
+  const current = account.appliedRate ?? account.annualRate
+  const next = terms && nextHousingRate(terms.rates, current, housing.elapsedMonths)
+  return (
+    <section className="sim-account-info" aria-labelledby="sim-housing-title">
+      <h2 className="sim-section-title" id="sim-housing-title">
+        지금까지 모은 청약통장
+      </h2>
+      <dl className="sim-summary">
+        <div className="emphasis">
+          <dt>지금까지 낸 돈</dt>
+          <dd>{won(account.balance)}</dd>
+        </div>
+        {quote?.earlyClose && (
+          <div>
+            <dt>지금 해지하면 받는 돈</dt>
+            <dd>{won(quote.earlyClose.payout)}</dd>
+          </div>
+        )}
+        <div>
+          <dt>국민주택 인정 금액</dt>
+          <dd>{won(housing.nationalRecognized)}</dd>
+        </div>
+        {terms && (
+          <div>
+            <dt>다음 금리 구간</dt>
+            <dd>
+              {next ? `연 ${rate(next.rate)}%` : '가장 높은 금리예요'}
+              {next && <small className="sim-cell-note">{next.text}</small>}
+            </dd>
+          </div>
+        )}
+      </dl>
+      <h3 className="sim-subheading">1순위까지 남은 기간과 횟수</h3>
+      <div className="sim-table-wrap">
+        <table className="sim-table">
+          <caption className="sim-sr-only">
+            청약할 집이 있는 지역별 1순위 기간과 납입 횟수 조건
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">지역</th>
+              <th scope="col">가입 기간</th>
+              <th scope="col">납입 횟수</th>
+              <th scope="col">두 조건</th>
+            </tr>
+          </thead>
+          <tbody>
+            {housing.ranks.map((rank) => (
+              <tr key={rank.region}>
+                <th scope="row">{regionLabel(rank.region)}</th>
+                <td data-label="가입 기간">
+                  {remaining(rank.months, housing.elapsedMonths, '개월')}
+                  <small className="sim-of"> / {rank.months}개월</small>
+                </td>
+                <td data-label="납입 횟수">
+                  {remaining(rank.payments, paid, '회')}
+                  <small className="sim-of"> / {rank.payments}회</small>
+                </td>
+                <td data-label="두 조건">
+                  <span className={`sim-badge tone-${rank.met ? 'ok' : 'info'}`}>
+                    {rank.met ? '채웠어요' : '모으는 중'}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="sim-help">
+        기간과 횟수만 본 결과예요. 세대주, 무주택 같은 다른 조건은{' '}
+        <Link to="/products/housing">주택청약에서 확인</Link>해 주세요.
+        {terms && ` 금리와 조건 확인일 ${terms.checkedOn}`}
+      </p>
+    </section>
+  )
+}
+
 /** Maturity estimate next to today's early-close quote; both come from the server. */
 function QuoteTable({ detail }: { detail: AccountDetail }) {
   const { account, quote } = detail
   const maturity = quote?.maturity ?? null
   const early = quote?.earlyClose ?? null
   if (!maturity && !early) return null
+  const housing = account.kind === 'HOUSING_SUBSCRIPTION'
   const gap = maturity && early ? maturity.payout - early.payout : null
   return (
     <div className="sim-compare">
@@ -348,9 +505,15 @@ function QuoteTable({ detail }: { detail: AccountDetail }) {
             </tr>
             <tr>
               <th scope="row">적용 금리</th>
-              {maturity && <td data-label="만기까지 유지(예상)">연 {rate(account.annualRate)}%</td>}
+              {maturity && (
+                <td data-label="만기까지 유지(예상)">
+                  연 {rate(account.appliedRate ?? account.annualRate)}%
+                </td>
+              )}
               {early && (
-                <td data-label="오늘 해지하면">연 {rate(early.appliedRate)}% (중도해지이율)</td>
+                <td data-label="오늘 해지하면">
+                  연 {rate(early.appliedRate)}% ({housing ? '가입 기간 기준' : '중도해지이율'})
+                </td>
               )}
             </tr>
             <tr>

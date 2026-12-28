@@ -2,9 +2,15 @@ import { ApiError } from './api'
 import { won } from './format'
 import { parseWholeNumber, type ProductKind, type RuleProduct } from './learning'
 
+export type PreferentialStatus = 'MET' | 'NOT_MET' | 'PENDING'
+export interface SimPreferential {
+  code: string
+  rate: string
+  status: PreferentialStatus
+}
 export interface SimAccount {
   id: string
-  kind: ProductKind
+  kind: ProductKind | 'HOUSING_SUBSCRIPTION'
   productCode: string
   name: string
   annualRate: string
@@ -15,8 +21,12 @@ export interface SimAccount {
   paidCount: number | null
   missedCount: number | null
   balance: number
-  status: 'ACTIVE' | 'MATURED' | 'CLOSED_EARLY'
+  status: 'ACTIVE' | 'MATURED' | 'CLOSED_EARLY' | 'CLOSED'
   closedOn: string | null
+  /** Rate at maturity as things stand; for the housing account, the rate of a close today. */
+  appliedRate?: string
+  /** Missing from a server without the product catalog, like `appliedRate`. */
+  preferentials?: SimPreferential[]
 }
 export interface SimTransaction {
   id: string
@@ -101,6 +111,14 @@ export interface AccountDetail {
       payout: number
     } | null
   } | null
+  /** Progress of a housing subscription account; null for other accounts. */
+  housing?: SimHousing | null
+}
+export interface SimHousing {
+  elapsedMonths: number
+  nationalRecognized: number
+  /** `met` looks at the period and the number of payments only. */
+  ranks: { region: string; months: number; payments: number; met: boolean }[]
 }
 
 export interface CreateSandboxRequest {
@@ -115,6 +133,10 @@ export interface AdvanceRequest {
 export interface OpenAccountRequest {
   productCode: string
   amount: number
+  /** Only for products opened by their catalog code. */
+  termMonths?: number
+  /** The customer's word that they are within the product's age range. */
+  youth?: boolean
 }
 
 export type Tone = 'ok' | 'partial' | 'info' | 'warn' | 'done'
@@ -128,12 +150,21 @@ const pick = (labels: Record<string, string>, code: string | null | undefined) =
   code == null ? '' : (labels[code] ?? code)
 
 export const accountKindLabel = (kind: string) =>
-  pick({ PARKING: '파킹통장', TIME_DEPOSIT: '정기예금', INSTALLMENT_SAVINGS: '적금' }, kind)
+  pick(
+    {
+      PARKING: '파킹통장',
+      TIME_DEPOSIT: '정기예금',
+      INSTALLMENT_SAVINGS: '적금',
+      HOUSING_SUBSCRIPTION: '청약통장',
+    },
+    kind,
+  )
 
 const accountStatuses: Record<string, Labeled> = {
   ACTIVE: { label: '운용 중', tone: 'ok' },
   MATURED: { label: '만기 지급', tone: 'done' },
   CLOSED_EARLY: { label: '중도해지', tone: 'warn' },
+  CLOSED: { label: '해지', tone: 'done' },
 }
 export const accountStatus = (status: string): Labeled =>
   accountStatuses[status] ?? { label: status, tone: 'info' }
@@ -157,6 +188,7 @@ export const transactionTypeLabel = (type: string) =>
       TAX: '세금 출금',
       MATURITY_PAYOUT: '만기 지급',
       EARLY_CLOSE_PAYOUT: '중도해지 지급',
+      CLOSE_PAYOUT: '해지 지급',
       ACCOUNT_CLOSE: '계좌 해지',
     },
     type,
@@ -168,7 +200,8 @@ export const eventTypeLabel = (type: string) =>
       OPENED: '가입',
       MATURED: '만기',
       EARLY_CLOSED: '중도해지',
-      MISSED_TRANSFER: '적금 미납',
+      CLOSED: '해지',
+      MISSED_TRANSFER: '미납',
       INTEREST_SETTLED: '이자 결산',
       SANDBOX_CLOSED: '운용 종료',
     },
@@ -179,7 +212,7 @@ export const upcomingTypeLabel = (type: string) =>
   pick(
     {
       SALARY: '급여 입금',
-      INSTALLMENT_TRANSFER: '적금 자동이체',
+      INSTALLMENT_TRANSFER: '자동이체',
       MATURITY: '만기 지급',
       INTEREST_SETTLEMENT: '파킹 이자 결산',
     },
@@ -321,7 +354,9 @@ const guidance: Record<string, string> = {
     '파킹통장 잔액이 부족합니다. 금액을 줄이거나 시간을 진행해 급여를 받은 뒤 다시 가입해 주세요.',
   ACCOUNT_LIMIT_EXCEEDED: '운용 중인 정기예금·적금은 합계 20개까지 가입할 수 있습니다.',
   AMOUNT_OUT_OF_RANGE: '상품별 가입 금액 범위 안에서 입력해 주세요.',
-  UNKNOWN_PRODUCT: '모의 금리표에 없는 상품입니다. 상품을 다시 선택해 주세요.',
+  UNKNOWN_PRODUCT: '모의 운용에서 가입할 수 없는 상품입니다. 상품을 다시 선택해 주세요.',
+  AGE_NOT_CONFIRMED: '가입할 수 있는 나이인지 확인란에 표시해 주세요.',
+  HOUSING_ALREADY_OPEN: '청약통장은 한 사람이 하나만 가질 수 있습니다. 이미 연 통장이 있습니다.',
   ADVANCE_TOO_LONG: '한 번에 400일을 넘겨 진행할 수 없습니다. 더 짧은 단위로 진행해 주세요.',
   ACCOUNT_NOT_CLOSABLE: '파킹통장은 해지할 수 없습니다.',
   ACCOUNT_NOT_ACTIVE: '이미 만기 지급되었거나 해지된 계좌입니다.',

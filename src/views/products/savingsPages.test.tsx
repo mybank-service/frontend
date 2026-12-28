@@ -110,11 +110,28 @@ describe('product detail', () => {
     expect(text(page(basic, 6))).toContain('기본금리 (6개월) 연 2.8%')
     expect(text(page(basic, 99))).toContain('기본금리 (12개월) 연 3.0%')
   })
-  it('links to the simulation only when the term is offered there', () => {
-    expect(render(page(basic, 12))).toContain('href="/simulation"')
-    expect(text(page(basic, 12))).toContain('우대금리를 뺀 기본금리 연 3.0%')
-    expect(render(page(basic, 6))).not.toContain('href="/simulation"')
-    expect(text(page(basic, 6))).toContain('모의 운용에서는 아직 가입할 수 없어요')
+  it('hands the product and term over to the simulation', () => {
+    expect(render(page(basic, 12))).toContain('href="/simulation?product=TD_12&amp;term=12"')
+    expect(render(page(salary, 24))).toContain('href="/simulation?product=SAV_SALARY&amp;term=24"')
+    expect(text(page(salary, 24))).toContain('모의 운용에서 조건을 실제로 채운 만큼')
+    expect(render(page(parking))).toContain('href="/simulation"')
+  })
+  it('counts the youth rate from the start and does not let it be cleared', () => {
+    const youth: SavingsProduct = {
+      ...salary,
+      code: 'SAV_YOUTH',
+      preferentials: [
+        { code: 'YOUTH', rate: '0.500' },
+        { code: 'SALARY_TRANSFER', rate: '0.500' },
+      ],
+      age: { min: 19, max: 34 },
+    }
+    expect(text(page(youth))).toContain('적용 금리 연 3.5%')
+    const boxes = render(page(youth)).match(/<input type="checkbox"[^>]*>/g)
+    expect(boxes?.map((box) => /disabled=""/.test(box) && /checked=""/.test(box))).toEqual([
+      true,
+      false,
+    ])
   })
   it('explains conditions, limits, age and early termination', () => {
     const shown = text(page(short))
