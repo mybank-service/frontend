@@ -1,0 +1,14 @@
+.product-hub-save {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.product-hub a {
+  grid-template-rows: auto auto 1fr auto;
+}
+.product-hub .product-hub-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brand);
+  font-weight: 650;
+}

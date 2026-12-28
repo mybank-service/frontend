@@ -80,7 +80,7 @@ export default function GuidePage() {
           </div>
           <div>
             <dt>
-              <Link to="/products">은행 업무 체험</Link>
+              <Link to="/products/loans">은행 업무 체험</Link>
             </dt>
             <dd>
               가상 대출상품 조회·신청과 본인 신청 내역·모의 심사 결과 조회(고객), 모의 심사
@@ -99,7 +99,7 @@ export default function GuidePage() {
             <span>01</span>
             <h3>상품 조건 확인</h3>
             <p>대출상품에서 금리, 신청 가능한 금액과 기간, 상환방식을 확인합니다.</p>
-            <Link to="/products" className="text-button">
+            <Link to="/products/loans" className="text-button">
               상품 조회
               <AppIcon name="chevron" size={14} />
             </Link>

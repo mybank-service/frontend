@@ -158,7 +158,7 @@ export default function ProductPage() {
           <button className="button button-outline" onClick={() => setReload((value) => value + 1)}>
             다시 불러오기
           </button>
-          <Link to="/products" className="text-button">
+          <Link to="/products/loans" className="text-button">
             상품 목록으로 이동
           </Link>
         </div>
@@ -414,7 +414,7 @@ export default function ProductPage() {
               </section>
             </div>
             <div className="bank-product-bottom">
-              <Link to="/products" className="button button-outline">
+              <Link to="/products/loans" className="button button-outline">
                 상품 목록
               </Link>
               <Link to="/my" className="text-button">

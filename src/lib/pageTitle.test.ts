@@ -24,6 +24,22 @@ describe('route titles', () => {
     expect(routeTitle('/guide')).toBe('이용안내')
     expect(routeTitle('/products/abc')).toBe('대출 신청')
   })
+  it('names every product screen and keeps loan details at their old address', () => {
+    for (const [path, title] of [
+      ['/products', '상품'],
+      ['/products/deposits', '예금'],
+      ['/products/deposits/a', '예금 상품'],
+      ['/products/savings', '적금'],
+      ['/products/savings/a', '적금 상품'],
+      ['/products/housing', '주택청약'],
+      ['/products/youth', '청년 상품'],
+      ['/products/loans', '대출상품'],
+      ['/save', '저축 추천'],
+      ['/cards', '카드 추천'],
+      ['/my', '나의 대출'],
+    ])
+      expect(routeTitle(path), path).toBe(title)
+  })
   it('uses the calculator name and falls back for an unknown calculator', () => {
     for (const kind of calculatorKinds)
       expect(routeTitle(`/tools/${kind}`)).toBe(calculatorInfo[kind].title)

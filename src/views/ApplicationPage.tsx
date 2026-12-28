@@ -157,7 +157,7 @@ export default function ApplicationPage() {
             <Link to="/my" className="button button-primary">
               신청 내역 목록
             </Link>
-            <Link to="/products" className="button button-outline">
+            <Link to="/products/loans" className="button button-outline">
               다른 상품 보기
             </Link>
           </div>
