@@ -725,6 +725,8 @@
 .mb-dialog .segmented button {
   flex: 1;
   min-height: 38px;
+  padding-inline: 6px;
+  word-break: keep-all;
 }
 .mb-dialog form label,
 .criteria label {
@@ -1001,15 +1003,20 @@
   opacity: 0.55;
 }
 .fix-category {
+  width: auto;
   margin-left: 6px;
   min-height: 32px;
   padding: 4px 6px;
+  font-size: 13px;
   border: 1px solid var(--hair);
   border-radius: 8px;
   background: var(--mist);
 }
-.analysis .excluded {
-  grid-column: 1/-1;
+.transaction:has(.fix-category) {
+  padding-block: 9px;
+}
+.excluded {
+  margin-top: 22px;
 }
 .excluded details {
   border-top: 1px solid var(--hair);

@@ -157,8 +157,12 @@ export default function DataSource({
           </p>
           <p className="mb-note">
             카테고리 · {categories.join(', ')}
-            <br />
-            지난달까지 포함하면 전월 실적도 계산해요.
+            {!bank && (
+              <>
+                <br />
+                지난달까지 포함하면 전월 실적도 계산해요.
+              </>
+            )}
           </p>
           <a
             className="mb-soft"

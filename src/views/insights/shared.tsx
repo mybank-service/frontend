@@ -38,7 +38,8 @@ export function Modal({
     document.body.style.overflow = 'hidden'
     return () => {
       dialog.close()
-      document.body.style.overflow = previous
+      // 창 위에 연 창은 아래 창이 잠근 스크롤을 건드리지 않는다.
+      if (previous !== 'hidden') document.body.style.overflow = previous
     }
   }, [])
   return (
@@ -46,7 +47,9 @@ export function Modal({
       ref={ref}
       className="mb-dialog"
       aria-labelledby="mb-title"
-      onCancel={close}
+      onCancel={(e) => {
+        if (e.target === ref.current) close()
+      }}
       onClick={(e) => {
         if (e.target === ref.current) close()
       }}

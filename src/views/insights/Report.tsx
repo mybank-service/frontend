@@ -355,9 +355,9 @@ export default function Report({
               onFilter={(c) => setParams(c ? { category: c } : {}, { state: { keepScroll: true } })}
             />
           )}
-          {!main && bank && <Excluded groups={excludedGroups(bank, monthKey)} />}
         </div>
       )}
+      {view === 'spending' && bank && <Excluded groups={excludedGroups(bank, monthKey)} />}
       <p className="report-foot">
         <AppIcon name="info" size={15} />
         {manual
