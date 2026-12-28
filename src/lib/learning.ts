@@ -27,6 +27,9 @@ export type RelatedTool =
   | 'strategy'
   | 'simulation'
   | 'products'
+  | 'savings-match'
+  | 'housing'
+  | 'youth'
 
 export interface Category {
   code: CategoryCode
@@ -400,6 +403,9 @@ export const relatedToolLinks: Record<RelatedTool, { to: string; label: string }
   strategy: { to: '/strategy', label: '나의 전략 세우기' },
   simulation: { to: '/simulation', label: '모의 운용' },
   products: { to: '/products/loans', label: '대출 업무 체험' },
+  'savings-match': { to: '/save', label: '저축 추천' },
+  housing: { to: '/products/housing', label: '주택청약' },
+  youth: { to: '/products/youth', label: '청년 상품' },
 }
 
 export const interestTypeLabels: Record<InterestType, string> = {

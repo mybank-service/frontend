@@ -165,7 +165,7 @@ export function ProductDetail({
       </section>
 
       <MaturityPreview product={product} term={term} onTerm={setTerm} />
-      <SimulationLink term={term} />
+      <SimulationLink product={product} term={term} />
 
       <section className="savings-section" aria-labelledby="savings-preferential">
         <h2 id="savings-preferential">우대 조건</h2>
@@ -242,21 +242,25 @@ export function ProductDetail({
   )
 }
 
-export function SimulationLink({ term }: { term: SavingsTerm }) {
+export function SimulationLink({ product, term }: { product: SavingsProduct; term: SavingsTerm }) {
+  // The parking account comes with every sandbox, so there is nothing to choose.
+  const to =
+    term.months === null
+      ? '/simulation'
+      : `/simulation?product=${encodeURIComponent(term.simulationCode ?? product.code)}&term=${term.months}`
   return (
     <div className="savings-join">
-      {term.simulationCode ? (
-        <>
-          <Link to="/simulation" className="button button-primary">
-            모의 운용에서 가입해 보기
-          </Link>
-          <p>
-            우대금리를 뺀 기본금리 연 {rate(term.baseRate)}%로 운용해요. 고객 로그인이 필요해요.
-          </p>
-        </>
-      ) : (
-        <p>{term.months}개월 상품은 모의 운용에서는 아직 가입할 수 없어요.</p>
-      )}
+      <Link to={to} className="button button-primary">
+        {term.months === null ? '모의 운용에서 써 보기' : '모의 운용에서 가입해 보기'}
+      </Link>
+      <p>
+        {term.months === null
+          ? '모의 운용을 시작하면 파킹통장이 함께 열려요.'
+          : product.preferentials.length
+            ? '우대금리는 모의 운용에서 조건을 실제로 채운 만큼 받아요.'
+            : `연 ${rate(term.baseRate)}%로 운용해요.`}{' '}
+        고객 로그인이 필요해요.
+      </p>
     </div>
   )
 }
@@ -281,7 +285,10 @@ function MaturityPreview({
       limit?.max ?? Infinity,
     ).toLocaleString('ko-KR'),
   )
-  const [met, setMet] = useState<PreferentialCode[]>([])
+  const [met, setMet] = useState<PreferentialCode[]>(() =>
+    // Only people within the age range can join, and they always get this one.
+    product.preferentials.flatMap(({ code }) => (code === 'YOUTH' ? [code] : [])),
+  )
   const [attempt, setAttempt] = useState(0)
   const [outcome, setOutcome] = useState<{
     request: unknown
@@ -346,13 +353,17 @@ function MaturityPreview({
                   <input
                     type="checkbox"
                     checked={met.includes(code)}
+                    disabled={code === 'YOUTH'}
                     onChange={(event) =>
                       setMet(
                         event.target.checked ? [...met, code] : met.filter((one) => one !== code),
                       )
                     }
                   />
-                  <span>{preferentialInfo[code].name}</span>
+                  <span>
+                    {preferentialInfo[code].name}
+                    {code === 'YOUTH' && ' (가입하면 항상 받아요)'}
+                  </span>
                   <span>+{rate(extra)}%p</span>
                 </label>
               ))}
