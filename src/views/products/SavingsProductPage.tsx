@@ -95,6 +95,14 @@ export function ProductNotFound({ kind }: { kind: Kind }) {
   )
 }
 
+/** Starting amounts for the form only; the product's own limits still apply. */
+const exampleAmount = { TOTAL: 10000000, MONTHLY: 300000 }
+const startAmount = ({ amount: limit }: SavingsProduct) =>
+  Math.min(
+    Math.max(exampleAmount[limit?.basis ?? 'TOTAL'], limit?.min ?? 0),
+    limit?.max ?? Infinity,
+  ).toLocaleString('ko-KR')
+
 export function ProductDetail({
   kind,
   detail,
@@ -109,6 +117,7 @@ export function ProductDetail({
   const [term, setTerm] = useState<SavingsTerm>(
     () => product.terms.find((option) => option.months === months) ?? bestTerm(product),
   )
+  const [text, setText] = useState(() => startAmount(product))
   const suffix = term.months ? ` (${term.months}개월)` : ''
   return (
     <>
@@ -164,8 +173,14 @@ export function ProductDetail({
         )}
       </section>
 
-      <MaturityPreview product={product} term={term} onTerm={setTerm} />
-      <SimulationLink product={product} term={term} />
+      <MaturityPreview
+        product={product}
+        term={term}
+        text={text}
+        onTerm={setTerm}
+        onText={setText}
+      />
+      <SimulationLink product={product} term={term} amount={parseWholeNumber(text)} />
 
       <section className="savings-section" aria-labelledby="savings-preferential">
         <h2 id="savings-preferential">우대 조건</h2>
@@ -242,12 +257,21 @@ export function ProductDetail({
   )
 }
 
-export function SimulationLink({ product, term }: { product: SavingsProduct; term: SavingsTerm }) {
+export function SimulationLink({
+  product,
+  term,
+  amount,
+}: {
+  product: SavingsProduct
+  term: SavingsTerm
+  /** Left out of the address while the product cannot take it. */
+  amount: number | null
+}) {
   // The parking account comes with every sandbox, so there is nothing to choose.
   const to =
     term.months === null
       ? '/simulation'
-      : `/simulation?product=${encodeURIComponent(term.simulationCode ?? product.code)}&term=${term.months}`
+      : `/simulation?product=${encodeURIComponent(term.simulationCode ?? product.code)}&term=${term.months}${amountError(product, amount) ? '' : `&amount=${amount}`}`
   return (
     <div className="savings-join">
       <Link to={to} className="button button-primary">
@@ -265,26 +289,22 @@ export function SimulationLink({ product, term }: { product: SavingsProduct; ter
   )
 }
 
-/** Starting amounts for the form only; the product's own limits still apply. */
-const exampleAmount = { TOTAL: 10000000, MONTHLY: 300000 }
-
 function MaturityPreview({
   product,
   term,
+  text,
   onTerm,
+  onText,
 }: {
   product: SavingsProduct
   term: SavingsTerm
+  /** The amount as typed. */
+  text: string
   onTerm: (term: SavingsTerm) => void
+  onText: (text: string) => void
 }) {
   const limit = product.amount
   const path = product.category === 'SAVINGS' ? 'monthlyDeposit' : 'principal'
-  const [text, setText] = useState(() =>
-    Math.min(
-      Math.max(exampleAmount[limit?.basis ?? 'TOTAL'], limit?.min ?? 0),
-      limit?.max ?? Infinity,
-    ).toLocaleString('ko-KR'),
-  )
   const [met, setMet] = useState<PreferentialCode[]>(() =>
     // Only people within the age range can join, and they always get this one.
     product.preferentials.flatMap(({ code }) => (code === 'YOUTH' ? [code] : [])),
@@ -338,7 +358,7 @@ function MaturityPreview({
             label={path === 'monthlyDeposit' ? '매달 넣을 금액' : '맡길 금액'}
             unit="원"
             value={text}
-            onChange={setText}
+            onChange={onText}
             help={
               limit ? `${amountText(product)}, ${koreanWon(limit.unit)} 단위` : '원 단위로 입력'
             }

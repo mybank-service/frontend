@@ -58,7 +58,7 @@ export default function OpenAccountPanel({
   sandbox: Sandbox
   busy: boolean
   pending: boolean
-  /** `?product=&term=` from a product page; its join dialog opens once the products are here. */
+  /** `?product=&term=&amount=` from a product page; its join dialog opens once the products are here. */
   search: string
   onSearchUsed: () => void
   onOpen: (body: OpenAccountRequest, setError: (error: unknown) => void) => Promise<Sandbox | null>
@@ -88,10 +88,10 @@ export default function OpenAccountPanel({
     return () => controller.abort()
   }, [catalogServer, reload])
 
-  function choose(product: SavingsProduct, term = bestTerm(product)) {
+  function choose(product: SavingsProduct, term = bestTerm(product), amount = '') {
     setError(null)
     setOpened(null)
-    setDraft({ product, term, amount: '', youth: false, checked: false })
+    setDraft({ product, term, amount, youth: false, checked: false })
   }
 
   useEffect(() => {
@@ -103,7 +103,8 @@ export default function OpenAccountPanel({
     if (!wanted) return
     // Closing the dialog returns the focus here, next to the other products.
     document.getElementById(`sim-open-${wanted.product.code}`)?.focus()
-    if (wanted.product.code !== HOUSING || !housing) choose(wanted.product, wanted.term)
+    if (wanted.product.code !== HOUSING || !housing)
+      choose(wanted.product, wanted.term, wanted.amount)
   }, [catalog, search])
   useEffect(() => {
     if (error) errorBox.current?.scrollIntoView({ block: 'nearest' })
