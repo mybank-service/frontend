@@ -1,7 +1,12 @@
 import { useState, useRef, useEffect } from 'react'
 import { exampleCsv, parseExpenses } from '../../lib/expenseCsv'
 import { categories, type Expense } from '../../lib/spending'
-import type { BankReturn, BankSpending } from '../../lib/bankLink'
+import {
+  cardsAlreadyIn,
+  type BankReturn,
+  type BankSpending,
+  type mergeBank,
+} from '../../lib/bankLink'
 import { monthLength, shiftMonth } from '../../lib/period'
 import { BankPanel, useBankLink } from './BankLink'
 import { dateTitle, Modal } from './shared'
@@ -26,13 +31,19 @@ export default function DataSource({
   customer: boolean
   /** 은행 동의 화면에서 돌아온 결과 */
   returned?: BankReturn
-  /** 은행 내역을 보고 있으면 카드 내역의 마지막 날짜 */
-  bank?: { covered?: string }
+  /** 보고 있는 은행 내역 */
+  bank?: ReturnType<typeof mergeBank>
   onBank: (spending: BankSpending) => void
   onUnlink: () => void
 }) {
   const [tab, setTab] = useState(returned ? 2 : 0)
   const manual = tab === 1
+  const [month, setMonth] = useState(
+    bank?.covered && bank.covered >= monthKey + '-' + monthLength(monthKey)
+      ? shiftMonth(bank.covered.slice(0, 7), 1)
+      : monthKey,
+  )
+  const alreadyIn = bank ? cardsAlreadyIn(bank, month) : []
   const link = useBankLink({ customer, returned, onLoad: onBank, onUnlink })
   const tabs = ['CSV 가져오기', '금액 직접 입력']
   if (customer && link.available) tabs.push('은행에서 불러오기')
@@ -124,14 +135,17 @@ export default function DataSource({
               min="2000-01"
               max="2099-12"
               required
-              defaultValue={
-                bank?.covered && bank.covered >= monthKey + '-' + monthLength(monthKey)
-                  ? shiftMonth(bank.covered.slice(0, 7), 1)
-                  : monthKey
-              }
+              value={month}
+              onChange={(e) => setMonth(e.target.value)}
               name="month"
             />
           </label>
+          {alreadyIn.length > 0 && (
+            <p role="status">
+              <b>{alreadyIn.join(', ')}</b> 내역은 이 달에 이미 들어 있어요. 이 카드로 쓴 돈은 빼고
+              넣어 주세요.
+            </p>
+          )}
           {categories.map((c) => (
             <label key={c}>
               {c}

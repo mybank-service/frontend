@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import {
   bankReturn,
   excludedGroups,
+  firstMonth,
+  isCardComplete,
   lastCoveredMonth,
   mergeBank,
   returnMessage,
@@ -48,16 +50,16 @@ export function useReport() {
   /** 은행 내역이 있으면 합치고, 없으면 교체한다. 더할 내역이 없으면 이유를 돌려준다. */
   function replace(next?: Data): string | undefined {
     if (bank && next) {
-      const { data, added, dropped, covered } = mergeBank(bank, next)
-      if (!added)
+      const { addedMonth, dropped, covered } = mergeBank(bank, next)
+      if (!addedMonth)
         return (
           dropped +
-          '건 모두 은행 카드 내역과 날짜가 겹쳐요. ' +
+          '건 모두 은행 카드 내역과 겹쳐요. ' +
           dateTitle(covered!) +
-          ' 다음 날부터 더할 수 있어요.'
+          ' 뒤에 쓴 내역 중 은행에 없는 것만 더할 수 있어요.'
         )
       setAdded(next)
-      select(latest(data))
+      select(addedMonth)
       return
     }
     forgetBank()
@@ -67,7 +69,7 @@ export function useReport() {
   function loadBank(spending: BankSpending) {
     setBank(spending)
     setLocal(samples)
-    select(latest(mergeBank(spending, added).data))
+    select(firstMonth(mergeBank(spending, added)))
   }
   function forgetBank() {
     setBank(undefined)
@@ -143,12 +145,18 @@ export default function Report({
   const cardRows = cards[monthKey] ?? []
   const covered = merged?.covered
   /** 보고 있는 달의 말일까지 카드 내역이 없으면 그 마지막 날짜 */
-  const uncovered =
-    covered && covered < monthKey + '-' + monthLength(monthKey) ? covered : undefined
+  const complete = !merged || isCardComplete(merged, monthKey)
+  const uncovered = complete ? undefined : covered
   const cardPrevious = cards[shiftMonth(monthKey, -1)]
   const actual = cardPrevious && total(cardPrevious)
   const summary = summarize(rows, days)
-  const before = previous && summarize(previous, days)
+  // 카드 내역이 덜 들어온 달을 지난달과 비교하면 덜 쓴 것처럼 보인다.
+  const compared = complete ? previous : undefined
+  const skipped =
+    previous && !complete
+      ? '카드 내역이 다 들어온 달이 아니라서 지난달과 비교하지 않았어요'
+      : undefined
+  const before = compared && summarize(compared, days)
   const prior = assumed ?? actual ?? 0
   const matches = rankCards(cardRows, prior)
   // 진행 중인 달은 지출이 덜 모였으므로 평균에서 뺀다.
@@ -179,7 +187,7 @@ export default function Report({
   const filter = categories.find((c) => c === params.get('category'))
   const main = view === 'home'
   const leader = summary.breakdown[0]
-  const { frequent, change, activeDays, dailyAverage } = habits(rows, previous, days)
+  const { frequent, change, activeDays, dailyAverage } = habits(rows, compared, days)
   const months = Object.keys(data).sort().reverse()
   return (
     <div className="report">
@@ -265,7 +273,7 @@ export default function Report({
                   ? '그 뒤는 직접 더한 ' +
                     merged.added +
                     '건이에요.' +
-                    (merged.dropped ? ' 날짜가 겹치는 ' + merged.dropped + '건은 뺐어요.' : '')
+                    (merged.dropped ? ' 은행 내역과 겹치는 ' + merged.dropped + '건은 뺐어요.' : '')
                   : '그 뒤에 카드로 쓴 돈은 CSV나 직접 입력으로 더해 주세요.'}
               </>
             )}
@@ -300,7 +308,12 @@ export default function Report({
           key={monthKey + view}
         >
           {main && !manual && (
-            <Trend current={summary.cumulative} previous={before?.cumulative} month={month} />
+            <Trend
+              current={summary.cumulative}
+              previous={before?.cumulative}
+              skipped={skipped}
+              month={month}
+            />
           )}
           {(!main || manual) && (
             <section className="mb-panel insight">
@@ -338,6 +351,7 @@ export default function Report({
                   )}
                 </dl>
               )}
+              {skipped && <p className="mb-note">{skipped}</p>}
               <Link className="mb-more" to="/cards">
                 카드 혜택 비교 <AppIcon name="arrow" size={16} />
               </Link>

@@ -5,7 +5,10 @@ import {
   bankRange,
   bankReturn,
   cardCoverage,
+  cardsAlreadyIn,
   excludedGroups,
+  firstMonth,
+  isCardComplete,
   isWebUrl,
   lastCoveredMonth,
   mergeBank,
@@ -192,6 +195,77 @@ describe('adding spending to the bank items', () => {
     const sources = [...golden.sources, card('D', '2026-10-31')]
     const result = mergeBank({ ...golden, sources }, extra)
     expect([result.added, result.dropped]).toEqual([4, 0])
+  })
+})
+
+describe('cards that end on different days', () => {
+  const bank: BankSpending = {
+    from: '2026-08-01',
+    to: '2026-12-27',
+    sources: [account('A'), card('이른카드', '2026-10-31'), card('늦은카드', '2026-11-30')],
+    items: [
+      item('이른카드', '2026-10-05', '온마켓', 30_000),
+      item('늦은카드', '2026-11-05', '온마켓', 10_000),
+      item('늦은카드', '2026-11-06', '단기카드대출', 20_000, 'CASH_ADVANCE'),
+      item('A', '2026-11-07', '친구모임', 10_000),
+    ],
+  }
+  const merge = (...rows: Expense[]) => {
+    const { added, dropped } = mergeBank(bank, { '2026-11': rows })
+    return [added, dropped]
+  }
+
+  it('drops one added row for each bank card item with the same day and amount', () => {
+    expect(merge(added('가', 5))).toEqual([0, 1])
+    expect(merge(added('가', 5), added('나', 5))).toEqual([1, 1])
+    expect(merge(added('대출', 6, 20_000))).toEqual([0, 1])
+  })
+
+  it('keeps rows that differ in day or amount, or match only an account item', () => {
+    expect(merge(added('가', 4), added('나', 5, 10_001), added('다', 7))).toEqual([3, 0])
+  })
+
+  it('reports the latest month that took an added row', () => {
+    const month = (rows: Record<string, Expense[]>) => mergeBank(bank, rows).addedMonth
+    expect(month({ '2026-11': [added('가', 4)], '2026-10': [added('나', 4)] })).toBe('2026-11')
+    expect(month({ '2026-11': [added('가', 5)] })).toBeUndefined()
+  })
+
+  it('does not pair a monthly total', () => {
+    const items = [item('늦은카드', '2026-11-01', '온마켓', 10_000)]
+    const manual = { ...added('식비 합계', 1), id: 'manual-0' }
+    const result = mergeBank({ ...bank, items }, { '2026-11': [manual] })
+    expect([result.added, result.dropped]).toEqual([1, 0])
+  })
+
+  it('names the cards already in the month of a manual total', () => {
+    const merged = mergeBank(bank)
+    expect(cardsAlreadyIn(merged, '2026-10')).toEqual([])
+    expect(cardsAlreadyIn(merged, '2026-11')).toEqual(['늦은카드'])
+    expect(cardsAlreadyIn(merged, '2026-12')).toEqual([])
+    expect(cardsAlreadyIn(mergeBank(golden), '2026-12')).toEqual([])
+  })
+})
+
+describe('months with unfinished card spending', () => {
+  it('compares only months covered to the last day', () => {
+    const merged = mergeBank(golden, { '2026-12': [added('더함', 3)] })
+    expect(isCardComplete(merged, '2026-11')).toBe(true)
+    expect(isCardComplete(merged, '2026-12')).toBe(false)
+    expect(isCardComplete({ covered: '2026-11-29', unbilled: [] }, '2026-11')).toBe(false)
+  })
+
+  it('waits for a linked card without a bill, but not when there is no card', () => {
+    expect(isCardComplete({ unbilled: ['새 카드'] }, '2026-11')).toBe(false)
+    expect(isCardComplete({ unbilled: [] }, '2026-12')).toBe(true)
+  })
+
+  it('opens the latest covered month, or the latest month without one', () => {
+    expect(firstMonth(mergeBank(golden))).toBe('2026-11')
+    const sources = [account('A'), account('B'), account('C')]
+    expect(firstMonth(mergeBank({ ...golden, sources }))).toBe('2026-12')
+    const early = [account('A'), account('B'), card('C', '2026-09-30')]
+    expect(firstMonth(mergeBank({ ...golden, sources: early }))).toBe('2026-12')
   })
 })
 

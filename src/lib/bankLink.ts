@@ -59,6 +59,7 @@ export function lastCoveredMonth(covered: string): string {
 /**
  * 은행 내역에 직접 더한 내역(CSV, 직접 입력)을 합친다.
  * 직접 더한 내역은 카드로 쓴 것으로 보고, 은행의 카드 내역과 겹치는 날짜는 뺀다.
+ * 그 뒤에도 내역이 있는 카드가 있으면 날짜와 금액이 같은 항목끼리 한 건씩 짝지어 뺀다.
  */
 export function mergeBank(
   bank: BankSpending,
@@ -70,15 +71,28 @@ export function mergeBank(
   /** 카드로 쓴 돈만. 카드 내역이 있는 기간의 달은 비어 있어도 들어 있다. */
   cards: Months
   covered?: string
+  /** 청구 내역이 있는 카드와 그 마지막 날짜 */
+  billed: { label: string; through: string }[]
   /** 아직 청구 내역이 없는 카드 이름 */
   unbilled: string[]
   added: number
+  /** 더한 내역이 들어간 가장 최근 달 */
+  addedMonth?: string
   dropped: number
 } {
   const covered = cardCoverage(bank)
   const cardSources = bank.sources.filter((source) => source.type === 'CARD')
   const cardIds = new Set(cardSources.map((source) => source.id))
   const unbilled = cardSources.filter((s) => !s.coveredThrough).map((s) => s.label)
+  const billed = cardSources.flatMap(({ label, coveredThrough }) =>
+    coveredThrough ? { label, through: coveredThrough } : [],
+  )
+  const unmatched = new Map<string, number>()
+  for (const { sourceId, date, amount } of bank.items) {
+    if (!cardIds.has(sourceId)) continue
+    const key = date + ' ' + amount
+    unmatched.set(key, (unmatched.get(key) ?? 0) + 1)
+  }
   const data: Months = {}
   for (const item of bank.items) {
     if (!item.counted) continue
@@ -96,14 +110,21 @@ export function mergeBank(
   }
 
   let kept = 0
+  let addedMonth: string | undefined
   let dropped = 0
   for (const [month, rows] of Object.entries(added)) {
     for (const row of rows) {
-      if (covered && month + '-' + String(row.day).padStart(2, '0') <= covered) {
+      const date = month + '-' + String(row.day).padStart(2, '0')
+      const key = date + ' ' + row.amount
+      // 직접 입력은 월 합계라 거래와 짝지을 수 없다.
+      const same = row.id.startsWith('manual-') ? 0 : (unmatched.get(key) ?? 0)
+      if ((covered && date <= covered) || same) {
+        if (same) unmatched.set(key, same - 1)
         dropped += 1
         continue
       }
       kept += 1
+      if (!addedMonth || month > addedMonth) addedMonth = month
       ;(data[month] ??= []).push(row)
     }
   }
@@ -118,7 +139,33 @@ export function mergeBank(
       if (used.length) cards[month] = used
     }
   }
-  return { data, cards, covered, unbilled, added: kept, dropped }
+  return { data, cards, covered, billed, unbilled, added: kept, addedMonth, dropped }
+}
+
+type Merged = ReturnType<typeof mergeBank>
+
+/** 그 달의 카드 내역이 말일까지 있는지. 카드가 없는 연결은 기다릴 내역이 없으므로 다 있는 것으로 본다. */
+export function isCardComplete(
+  { covered, unbilled }: Pick<Merged, 'covered' | 'unbilled'>,
+  month: string,
+): boolean {
+  return covered ? month <= lastCoveredMonth(covered) : !unbilled.length
+}
+
+/** 불러온 뒤 처음 보여 줄 달. 카드 내역이 말일까지 있는 가장 최근 달이고, 없으면 가장 최근 달이다. */
+export function firstMonth(merged: Merged): string {
+  const months = Object.keys(merged.data).sort()
+  return (months.filter((month) => isCardComplete(merged, month)).at(-1) ?? months.at(-1))!
+}
+
+/** 직접 입력할 달에 이미 내역이 들어 있는 카드 이름. 이 카드로 쓴 돈은 빼고 넣어야 한다. */
+export function cardsAlreadyIn(
+  { covered, billed }: Pick<Merged, 'covered' | 'billed'>,
+  month: string,
+): string[] {
+  const start = month + '-01'
+  if (!covered || start <= covered) return []
+  return [...new Set(billed.filter((card) => card.through >= start).map((card) => card.label))]
 }
 
 const reasons: Record<string, { title: string; note: string }> = {
