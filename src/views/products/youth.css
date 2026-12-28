@@ -99,14 +99,14 @@
 .youth-details[open] {
   padding-bottom: 16px;
 }
-.youth-details .tool-table {
+.youth-page .youth-details .tool-table {
   margin-top: 0;
 }
 .youth-details > ol + p {
   margin-top: 12px;
 }
-.youth-median td,
-.youth-median thead th:not(:first-child) {
+.youth-page .youth-median td,
+.youth-page .youth-median thead th:not(:first-child) {
   text-align: right;
 }
 .youth-nowrap {
@@ -154,8 +154,8 @@
   .youth-median {
     font-size: 12px;
   }
-  .youth-median th,
-  .youth-median td {
+  .youth-page .youth-median th,
+  .youth-page .youth-median td {
     padding-inline: 3px;
   }
 }
