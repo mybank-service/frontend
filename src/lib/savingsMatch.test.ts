@@ -135,6 +135,12 @@ describe('입력을 모아 한 번만 계산하기', () => {
     await vi.advanceTimersByTimeAsync(1000)
     expect(calls).toHaveLength(1)
   })
+  it('돌아온 화면은 남겨 둔 결과를 보여 주며 다시 계산한다', () => {
+    const states: MatchState[] = []
+    const send = () => new Promise<MatchResult>(() => {})
+    createMatcher((state) => states.push(state), 400, send, answer(1)).update(body, true)
+    expect(states).toEqual([{ status: 'pending', result: answer(1) }])
+  })
   it('실패하면 오류를 알리고 다시 물을 수 있다', async () => {
     const { states, calls, matcher } = setup()
     const error = new ApiError('NETWORK_ERROR', '연결하지 못했습니다.')

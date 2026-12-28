@@ -98,7 +98,7 @@ export function deltaText(delta: number, unit: 'won' | 'count'): string {
   const amount = new Intl.NumberFormat('ko-KR').format(Math.abs(delta))
   const suffix = unit === 'won' ? '원' : '개'
   if (delta === 0) return `차이 없음`
-  return `${delta > 0 ? '+' : '−'}${amount}${suffix}`
+  return `${delta > 0 ? '+' : '-'}${amount}${suffix}`
 }
 export const metricUnit = (key: string): 'won' | 'count' =>
   key === 'warningCount' ? 'count' : 'won'

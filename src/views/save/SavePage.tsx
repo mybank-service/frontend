@@ -14,6 +14,7 @@ import {
   startForm,
   type MatchCondition,
   type MatchForm,
+  type MatchMemory,
   type MatchResult,
   type MatchState,
 } from '../../lib/savingsMatch'
@@ -44,20 +45,31 @@ const fields = [
 const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })
 
 /** A different month starts the screen over with that month's numbers. */
-export default function SavePage({ flow }: { flow?: MonthFlow }) {
+export default function SavePage({ flow, memory }: { flow?: MonthFlow; memory: MatchMemory }) {
   const key = flow
     ? [flow.month, flow.income, flow.spend, flow.cash, flow.sample].join('|')
     : 'empty'
-  return <Save key={key} flow={flow} />
+  return <Save key={key} flowKey={key} flow={flow} memory={memory} />
 }
 
-function Save({ flow }: { flow?: MonthFlow }) {
-  const [form, setForm] = useState(() => startForm(flow))
-  const [state, setState] = useState<MatchState>({ status: 'idle', result: null })
+function Save({
+  flow,
+  flowKey,
+  memory,
+}: {
+  flow?: MonthFlow
+  flowKey: string
+  memory: MatchMemory
+}) {
+  const [saved] = useState(() =>
+    memory.current?.flow === flowKey ? memory.current : { form: startForm(flow), result: null },
+  )
+  const [form, setForm] = useState(saved.form)
+  const [state, setState] = useState<MatchState>({ status: 'idle', result: saved.result })
   const [catalog, setCatalog] = useState<SavingsProductList | null>(null)
   const [catalogError, setCatalogError] = useState(false)
   const [catalogTry, setCatalogTry] = useState(0)
-  const [matcher] = useState(() => createMatcher(setState))
+  const [matcher] = useState(() => createMatcher(setState, undefined, undefined, saved.result))
   const first = useRef(true)
   const { body, errors } = useMemo(() => readForm(form, today()), [form])
   useEffect(() => {
@@ -65,6 +77,13 @@ function Save({ flow }: { flow?: MonthFlow }) {
     first.current = false
     return matcher.stop
   }, [matcher, body])
+  useEffect(() => {
+    memory.current = {
+      flow: flowKey,
+      form,
+      result: state.status === 'failed' ? null : state.result,
+    }
+  }, [memory, flowKey, form, state])
   useEffect(() => {
     const controller = new AbortController()
     setCatalogError(false)

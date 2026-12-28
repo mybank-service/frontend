@@ -1003,6 +1003,12 @@
   .sim-panel {
     padding: 20px 16px;
   }
+  .sim-summary > div {
+    padding: 14px 12px;
+  }
+  .sim-summary dd {
+    font-size: 17px;
+  }
   .sim-form-grid,
   .sim-form-grid.three,
   .sim-repeat-item {
@@ -1092,16 +1098,29 @@
   }
 }
 
-@media (max-width: 360px) {
+/* Name and amount share a row, so a long amount has the full width before it would break. */
+@media (max-width: 430px) {
   .sim-summary,
-  .sim-summary.compact,
+  .sim-summary.compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-summary > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+  }
+  .sim-summary dd {
+    margin: 0 0 0 auto;
+    text-align: right;
+  }
+}
+
+@media (max-width: 360px) {
   .sim-steps {
     grid-template-columns: minmax(0, 1fr);
   }
   .sim-advance {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .sim-summary dd {
-    font-size: 17px;
   }
 }

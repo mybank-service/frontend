@@ -114,9 +114,6 @@
 }
 
 /* Concept detail */
-.learn-article .back-link svg {
-  transform: rotate(180deg);
-}
 .learn-article-heading {
   padding-bottom: 26px;
   border-bottom: 1px solid var(--border);

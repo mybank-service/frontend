@@ -97,7 +97,7 @@ function MonthDetail({ match, fee }: { match: Match; fee: number }) {
         </div>
         <div>
           <dt>연회비 월 환산</dt>
-          <dd>−{money(fee)}</dd>
+          <dd>-{money(fee)}</dd>
         </div>
         <div>
           <dt>{eligible ? '예상 순혜택' : '조건 충족 시 순혜택'}</dt>
@@ -423,7 +423,7 @@ export function Cards({
                   <strong>{!history && missed ? '실적 미달' : money(net)}</strong>
                   {verdict.now !== undefined && !using && (
                     <span>
-                      지금보다 {gap > 0 ? '+' : gap < 0 ? '−' : ''}
+                      지금보다 {gap > 0 ? '+' : gap < 0 ? '-' : ''}
                       {money(Math.abs(gap))}
                     </span>
                   )}

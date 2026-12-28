@@ -43,7 +43,8 @@ import {
 
 const latest = (data: Data) => Object.keys(data).sort().at(-1)!
 const total = (rows: Expense[]) => rows.reduce((sum, row) => sum + row.amount, 0)
-export function useReport() {
+/** `onBankChange`는 은행 내역을 새로 불러오거나 지울 때 부른다. */
+export function useReport(onBankChange?: () => void) {
   const [local, setLocal] = useState(samples)
   const [bank, setBank] = useState<BankSpending>()
   const [added, setAdded] = useState<Data>()
@@ -81,12 +82,14 @@ export function useReport() {
     select(latest(next ?? samples))
   }
   function loadBank(spending: BankSpending) {
+    onBankChange?.()
     setBank(spending)
     setLocal(samples)
     const next = mergeBank(spending, added)
     select(firstMonth({ ...next, data: shownMonths(spending, next) }))
   }
   function forgetBank() {
+    onBankChange?.()
     setBank(undefined)
     setAdded(undefined)
     setFixes(new Map())

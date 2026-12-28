@@ -129,11 +129,11 @@ export function normalizeDelta(input: string): string | null {
   return `${match[1]}${whole}${fraction ? `.${fraction}` : ''}`
 }
 
-/** Signed won difference for comparisons, e.g. +423,000원, −56,797,902원 or 0원. */
+/** Signed won difference for comparisons, e.g. +423,000원, -56,797,902원 or 0원. */
 export function signedWon(value: number) {
   const amount = `${new Intl.NumberFormat('ko-KR').format(Math.abs(value))}원`
   if (value > 0) return `+${amount}`
-  if (value < 0) return `−${amount}`
+  if (value < 0) return `-${amount}`
   return amount
 }
 

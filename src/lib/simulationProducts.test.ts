@@ -100,12 +100,20 @@ describe('product chosen in the address', () => {
     expect(pick('?term=12')).toBeNull()
     expect(pick('?product=SAV_YOUTH&term=99')).toEqual(['SAV_YOUTH', 12])
   })
+  it('fills in only an amount the product can take', () => {
+    const amount = (value: string) =>
+      wantedProduct(products, `?product=IS_12&term=12&amount=${value}`)?.amount
+    expect(amount('300000')).toBe('300,000')
+    for (const value of ['', 'abc', '-300000', '1.5', '1e5', '305000', '9000', '10010000'])
+      expect(amount(value), value).toBe('')
+    expect(wantedProduct(products, '?product=IS_12&term=12')?.amount).toBe('')
+  })
   it('survives a sign-in and the start of a sandbox', () => {
-    const address = '/simulation?product=SAV_YOUTH&term=24'
+    const address = '/simulation?product=SAV_YOUTH&term=24&amount=300000'
     for (const registering of [false, true])
       expect(destinationAfterAuthentication(address, 'CUSTOMER', registering)).toBe(address)
-    expect(wantedSearch('?initialCash=1&product=SAV_YOUTH&term=24')).toBe(
-      '?product=SAV_YOUTH&term=24',
+    expect(wantedSearch('?initialCash=1&product=SAV_YOUTH&term=24&amount=300000')).toBe(
+      '?product=SAV_YOUTH&term=24&amount=300000',
     )
     expect(wantedSearch('?initialCash=1&term=24')).toBe('')
   })

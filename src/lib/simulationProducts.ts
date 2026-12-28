@@ -1,8 +1,8 @@
 import { ApiError } from './api'
 import { rate, won } from './format'
 import { fetchHousingPolicy, type HousingPolicy } from './housing'
-import { fetchRules, type RuleProduct } from './learning'
-import { bestTerm } from './savingsPreview'
+import { fetchRules, parseWholeNumber, type RuleProduct } from './learning'
+import { amountError, bestTerm } from './savingsPreview'
 import {
   fetchSavingsProducts,
   preferentialInfo,
@@ -134,26 +134,32 @@ export async function fetchOpenCatalog(
   }
 }
 
-/** Reads `?product=&term=` against the products on offer; null when nothing matches. */
+/**
+ * Reads `?product=&term=&amount=` against the products on offer; null when nothing matches. An
+ * amount the product cannot take comes back as an empty string.
+ */
 export function wantedProduct(products: SavingsProduct[], search: string) {
   const query = new URLSearchParams(search)
   const code = query.get('product')
   if (!code) return null
+  const value = parseWholeNumber(query.get('amount') ?? '')
+  const amountFor = (product: SavingsProduct) =>
+    value === null || amountError(product, value) ? '' : value.toLocaleString('ko-KR')
   for (const product of products) {
     const term = product.terms.find((option) => option.simulationCode === code)
-    if (term) return { product, term }
+    if (term) return { product, term, amount: amountFor(product) }
   }
   const product = products.find((item) => item.code === code)
   if (!product) return null
   const term = product.terms.find((option) => String(option.months) === query.get('term'))
-  return { product, term: term ?? bestTerm(product) }
+  return { product, term: term ?? bestTerm(product), amount: amountFor(product) }
 }
 
 /** The product part of the address alone, kept until the sandbox is there to open it. */
 export function wantedSearch(search: string) {
   const query = new URLSearchParams(search)
   const kept = new URLSearchParams()
-  for (const key of ['product', 'term']) {
+  for (const key of ['product', 'term', 'amount']) {
     const value = query.get(key)
     if (value) kept.set(key, value)
   }

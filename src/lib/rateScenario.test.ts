@@ -24,7 +24,7 @@ describe('rate change input', () => {
 describe('comparison text', () => {
   it('signs won differences so a rise and a fall read apart', () => {
     expect(signedWon(423000)).toBe('+423,000원')
-    expect(signedWon(-56797902)).toBe('−56,797,902원')
+    expect(signedWon(-56797902)).toBe('-56,797,902원')
     expect(signedWon(0)).toBe('0원')
   })
   it('describes a rate path by installment range', () => {

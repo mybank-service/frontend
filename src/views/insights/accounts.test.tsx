@@ -150,6 +150,48 @@ describe('bank without any spending', () => {
 })
 
 describe('account data stays in memory only', () => {
+  /** What the app shows as each user in turn, without a reload in between. */
+  function sites(users: (typeof auth.user)[]) {
+    const shown: ReturnType<typeof App>[] = []
+    function Visit() {
+      // Two passes for each user: the app may settle its state in the first one.
+      const [pass, setPass] = useState(0)
+      const index = pass >> 1
+      auth.user = users[index]
+      shown[index] = App()
+      if (pass + 1 < users.length * 2) setPass(pass + 1)
+      return null
+    }
+    render(<Visit />)
+    return shown
+  }
+  it('keeps savings inputs through a sign-in and forgets them after it ends', () => {
+    const user = { id: 'u1', role: 'CUSTOMER' }
+    const [guest, signedIn, still, out, other] = sites([null, user, { ...user }, null, user]).map(
+      (site) => site.props.memory,
+    )
+    expect(signedIn).toBe(guest)
+    expect(still).toBe(guest)
+    expect(out).not.toBe(guest)
+    expect(other).toBe(out)
+  })
+  it('forgets savings inputs when the bank is loaded again or unlinked', () => {
+    let cleared = 0
+    const counts: number[] = []
+    function Visit() {
+      const model = useReport(() => void cleared++)
+      const [step, setStep] = useState(0)
+      const act = [() => model.loadBank(bank), () => model.loadBank(bank), model.forgetBank][step]
+      if (act) {
+        act()
+        counts.push(cleared)
+        setStep(step + 1)
+      }
+      return null
+    }
+    render(<Visit />)
+    expect(counts).toEqual([1, 2, 3])
+  })
   it('disappears when the bank is unlinked', () => {
     const steps = [(m: Model) => m.loadBank(bank), (m: Model) => m.forgetBank()]
     const shown = text(render(<Home steps={steps} />))
@@ -157,11 +199,9 @@ describe('account data stays in memory only', () => {
     expect(shown).toMatch(/내 계좌 샘플/)
   })
   it('belongs to one user: signing out or switching accounts starts a new site', () => {
-    const keyFor = (user: typeof auth.user) => {
-      auth.user = user
-      return App().key
-    }
-    const keys = [null, { id: 'u1', role: 'CUSTOMER' }, { id: 'u2', role: 'CUSTOMER' }].map(keyFor)
+    const keys = sites([null, { id: 'u1', role: 'CUSTOMER' }, { id: 'u2', role: 'CUSTOMER' }]).map(
+      (site) => site.key,
+    )
     expect(new Set(keys).size).toBe(3)
   })
 })

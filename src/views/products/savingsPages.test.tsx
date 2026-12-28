@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import type { Preview } from '../../lib/savingsPreview'
 import type { SavingsProduct, SavingsProductDetail } from '../../lib/savingsProducts'
 import { SavingsProductCards } from './SavingsListPage'
-import { PreviewResult, ProductDetail, ProductNotFound } from './SavingsProductPage'
+import { PreviewResult, ProductDetail, ProductNotFound, SimulationLink } from './SavingsProductPage'
 
 const render = (node: ReactNode) => renderToStaticMarkup(<MemoryRouter>{node}</MemoryRouter>)
 /** Visible text only, so that markup between a label and its value does not matter. */
@@ -110,11 +110,21 @@ describe('product detail', () => {
     expect(text(page(basic, 6))).toContain('기본금리 (6개월) 연 2.8%')
     expect(text(page(basic, 99))).toContain('기본금리 (12개월) 연 3.0%')
   })
-  it('hands the product and term over to the simulation', () => {
-    expect(render(page(basic, 12))).toContain('href="/simulation?product=TD_12&amp;term=12"')
-    expect(render(page(salary, 24))).toContain('href="/simulation?product=SAV_SALARY&amp;term=24"')
+  it('hands the product, term and amount over to the simulation', () => {
+    expect(render(page(basic, 12))).toContain(
+      'href="/simulation?product=TD_12&amp;term=12&amp;amount=10000000"',
+    )
+    expect(render(page(salary, 24))).toContain(
+      'href="/simulation?product=SAV_SALARY&amp;term=24&amp;amount=300000"',
+    )
     expect(text(page(salary, 24))).toContain('모의 운용에서 조건을 실제로 채운 만큼')
     expect(render(page(parking))).toContain('href="/simulation"')
+  })
+  it('leaves out an amount the product cannot take', () => {
+    for (const amount of [null, 9000, 305000, 510000])
+      expect(
+        render(<SimulationLink product={salary} term={salary.terms[0]} amount={amount} />),
+      ).toContain('href="/simulation?product=SAV_SALARY&amp;term=12"')
   })
   it('counts the youth rate from the start and does not let it be cleared', () => {
     const youth: SavingsProduct = {

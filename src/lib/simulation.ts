@@ -251,9 +251,9 @@ export function advanceBody(step: string): AdvanceRequest | null {
   return option ? { unit: option.unit, count: option.count } : null
 }
 
-/** Ledger amounts carry their sign: `+₩1,000` for money in, `−₩1,000` for money out. */
+/** Ledger amounts carry their sign: `+1,000원` for money in, `-1,000원` for money out. */
 export const signedWon = (amount: number) =>
-  `${amount > 0 ? '+' : amount < 0 ? '−' : ''}${won(Math.abs(amount))}`
+  `${amount > 0 ? '+' : amount < 0 ? '-' : ''}${won(Math.abs(amount))}`
 
 /** `2026-01-05` → `2026.01.05`. */
 export const simDate = (value: string | null | undefined) => {
