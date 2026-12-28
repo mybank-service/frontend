@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import AppIcon from '../../components/AppIcon'
 import { shiftMonth } from '../../lib/period'
 import type { Category, rankCards } from '../../lib/spending'
@@ -31,7 +31,8 @@ export function Modal({
   children: ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  // 화면에서 사라지기 전에 닫아야 창을 연 버튼으로 초점이 돌아간다.
+  useLayoutEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
     const previous = document.body.style.overflow

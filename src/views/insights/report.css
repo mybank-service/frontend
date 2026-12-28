@@ -1070,7 +1070,10 @@
   padding-bottom: 14px;
   border-top: 1px solid var(--hair);
   /* 아래에 붙은 진행 표시에 가리지 않게 한다. */
-  scroll-margin-block: 12px 190px;
+  scroll-margin-block: 12px 230px;
+}
+.report-notice:focus {
+  outline: 2px solid var(--plot);
 }
 .merchant-list > div:focus {
   outline: 2px solid var(--plot);
@@ -1137,8 +1140,22 @@
 .merchant-foot progress {
   display: block;
   width: 100%;
+  height: 8px;
   margin-top: 6px;
-  accent-color: var(--plot);
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--hair);
+}
+.merchant-foot progress::-webkit-progress-bar {
+  background: var(--hair);
+}
+.merchant-foot progress::-webkit-progress-value {
+  background: var(--plot);
+}
+.merchant-foot progress::-moz-progress-bar {
+  background: var(--plot);
 }
 .merchant-foot p {
   overflow-wrap: anywhere;
