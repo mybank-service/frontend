@@ -1301,23 +1301,6 @@
 .my-loans {
   margin-top: 42px;
   scroll-margin-top: 110px;
-  .money-flow dl {
-    grid-template-columns: 100%;
-    gap: 10px;
-  }
-  .money-flow dl div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .money-flow dd {
-    margin: 0;
-    font-size: 18px;
-  }
-  .account-list strong {
-    font-size: 19px;
-  }
 }
 @media (max-width: 1120px) {
   .modern .bank-gnb {
@@ -1710,6 +1693,23 @@
   .expense-filter select {
     font-size: 13px;
     padding: 8px;
+  }
+  .money-flow dl {
+    grid-template-columns: 100%;
+    gap: 10px;
+  }
+  .money-flow dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .money-flow dd {
+    margin: 0;
+    font-size: 18px;
+  }
+  .account-list strong {
+    font-size: 19px;
   }
 }
 @media (max-width: 400px) {
