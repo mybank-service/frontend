@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   bankReturn,
@@ -24,11 +24,19 @@ import { Excluded } from './BankLink'
 import { Breakdown, Ledger } from './Breakdown'
 import { Cards, Pick } from './Recommendations'
 import DataSource, { type Data } from './DataSource'
+import MerchantSort from './MerchantSort'
 import Trend from './Trend'
 import { dateTitle, money, monthTitles } from './shared'
 import { habits } from '../../lib/habits'
+import { merchantGroups, verdictChange } from '../../lib/merchantSort'
 import { monthLength, periodDays, shiftMonth } from '../../lib/period'
-import { averageCandidates, judge, monthCandidates, type Current } from '../../lib/recommend'
+import {
+  averageCandidates,
+  judge,
+  monthCandidates,
+  type Current,
+  type Verdict,
+} from '../../lib/recommend'
 
 const latest = (data: Data) => Object.keys(data).sort().at(-1)!
 const total = (rows: Expense[]) => rows.reduce((sum, row) => sum + row.amount, 0)
@@ -83,8 +91,15 @@ export function useReport() {
     merged,
     loadBank,
     forgetBank,
-    fix: (merchant: string, category: Category) =>
-      setFixes((before) => new Map(before).set(merchant, category)),
+    fixes,
+    /** 분류가 없으면 고친 것을 지운다. */
+    fix: (merchant: string, category?: Category) =>
+      setFixes((before) => {
+        const next = new Map(before)
+        if (category) next.set(merchant, category)
+        else next.delete(merchant)
+        return next
+      }),
     // 내역이 바뀌어 고른 달이 없어지면 가장 최근 달을 본다.
     monthKey: data[chosen] ? chosen : latest(data),
     select,
@@ -188,6 +203,18 @@ export default function Report({
     unsorted,
     verdict: blocked ? { kind: 'none' as const, best: items[0] } : judge(items, current),
   }
+  const pending = bank ? merchantGroups(data, model.fixes).filter((g) => !g.category) : []
+  /** 분류 화면을 열 때의 상태. 열려 있는 동안만 있다. */
+  const [sorting, setSorting] = useState<{ fixes: typeof model.fixes; verdict: Verdict }>()
+  const [outcome, setOutcome] = useState<{ text: string; basis: unknown[] }>()
+  // 달이나 비교 기준을 바꾸면 앞서 알린 변화는 더 맞지 않는다.
+  const basis = [merged, monthKey, assumed, average, current]
+  const changed = outcome?.basis.every((value, i) => value === basis[i]) ? outcome.text : ''
+  const outcomeRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (outcome) outcomeRef.current?.focus()
+  }, [outcome])
+  const sort = () => setSorting({ fixes: model.fixes, verdict: comparison.verdict })
   const filter = categories.find((c) => c === params.get('category'))
   const main = view === 'home'
   const leader = summary.breakdown[0]
@@ -287,6 +314,36 @@ export default function Report({
           </button>
         </div>
       )}
+      {sorting && bank && (
+        <MerchantSort
+          data={data}
+          fixes={model.fixes}
+          onFix={model.fix}
+          outcome={verdictChange(sorting.verdict, comparison.verdict)}
+          close={() => {
+            setSorting(undefined)
+            if (sorting.fixes !== model.fixes)
+              setOutcome({ text: verdictChange(sorting.verdict, comparison.verdict), basis })
+          }}
+        />
+      )}
+      {changed && (
+        <div className="mb-panel report-notice" role="status" tabIndex={-1} ref={outcomeRef}>
+          {changed}
+        </div>
+      )}
+      {view === 'spending' && pending.length > 0 && (
+        <div className="mb-panel report-notice">
+          <span>
+            불러온 내역에 분류하지 못한 지출{' '}
+            <b>{money(pending.reduce((sum, group) => sum + group.total, 0))}</b>, 가게{' '}
+            <b>{pending.length}곳</b>이 있어요.
+          </span>
+          <button className="mb-soft" onClick={sort}>
+            가게별로 분류하기
+          </button>
+        </div>
+      )}
       {view === 'cards' ? (
         <Cards
           key={monthKey}
@@ -305,6 +362,7 @@ export default function Report({
           onBasis={model.setAverage}
           onPrior={setAssumed}
           onCurrent={model.setCurrent}
+          onSort={sort}
         />
       ) : (
         <div
