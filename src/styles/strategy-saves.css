@@ -170,3 +170,15 @@
     padding: 20px 18px;
   }
 }
+/* The label is the strategy name, up to 40 letters: it wraps so the amount stays whole. */
+@media (max-width: 760px) {
+  .strategy-compare-table td[data-label]::before {
+    flex: 0 1 auto;
+  }
+  .strategy-compare-table .sim-number {
+    white-space: nowrap;
+  }
+  .strategy-compare-table .sim-number::before {
+    white-space: normal;
+  }
+}

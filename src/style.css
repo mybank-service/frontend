@@ -60,6 +60,7 @@ p {
 /* Without this a line may end between an amount and its 원. */
 dd,
 .sim-table td,
+.tool-table td,
 .sim-upcoming li,
 .sim-events li {
   word-break: keep-all;
