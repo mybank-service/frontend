@@ -59,7 +59,7 @@ export async function request<T>(
     }
     options.signal?.throwIfAborted()
     if (response.status === 403) resetCsrf()
-    if (response.status === 401) window.dispatchEvent(new Event('omb:unauthorized'))
+    if (response.status === 401) window.dispatchEvent(new Event('mybank:unauthorized'))
     throw new ApiError(
       error.code ?? `HTTP_${response.status}`,
       error.message ??
