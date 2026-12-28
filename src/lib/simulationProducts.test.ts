@@ -20,7 +20,7 @@ import {
 const base: SavingsProduct = {
   code: 'SAV_BASIC',
   category: 'SAVINGS',
-  name: 'MyBank 정기적금',
+  name: '해담 정기적금',
   payment: 'FIXED',
   terms: [6, 12].map((months) => ({
     months,
@@ -67,7 +67,7 @@ const account: SimAccount = {
   id: 'a1',
   kind: 'INSTALLMENT_SAVINGS',
   productCode: 'SAV_SHORT',
-  name: 'MyBank 반년 적금 6개월',
+  name: '해담 반년 적금 6개월',
   annualRate: '2.000',
   appliedRate: '4.000',
   preferentials: [{ code: 'FULL_PAYMENT', rate: '2.000', status: 'PENDING' }],

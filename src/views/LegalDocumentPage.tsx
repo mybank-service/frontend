@@ -40,7 +40,7 @@ export default function LegalDocumentPage({ code }: { code: LegalCode }) {
     <>
       <header className="page-title">
         <h1>{doc?.title ?? title}</h1>
-        <p>{brand.name}는 은행업을 배우는 교육용 모의 서비스입니다.</p>
+        <p>{brand.name}은 은행업을 배우는 교육용 모의 서비스입니다.</p>
       </header>
       <nav className="legal-tabs" aria-label="서비스 문서">
         {otherDocuments.map((item) => (

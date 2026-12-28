@@ -3,6 +3,7 @@ import { useState } from 'react'
 import AppIcon from '../../components/AppIcon'
 import { monthTitles, Modal, money, type Match } from './shared'
 import type { Candidate, Current, Verdict } from '../../lib/recommend'
+import { brand } from '../../lib/brand'
 import { cards, type Card } from '../../lib/spending'
 
 function Plastic({ id }: { id: string }) {
@@ -13,7 +14,7 @@ function Plastic({ id }: { id: string }) {
         <circle cx="110" cy="77" r="47" fill="white" opacity=".17" />
         <circle cx="110" cy="77" r="32" fill="white" opacity=".17" />
         <text x="10" y="17" fontSize="9" fontWeight="750" fill="white">
-          MyBank
+          {brand.name}
         </text>
         <rect x="11" y="31" width="17" height="13" rx="3" fill="#f6d797" />
         <path d="M11 35h5v5h-5m17 0h-5v-5h5m-12 0v-4m7 9v4" stroke="#b7935b" strokeWidth=".7" />

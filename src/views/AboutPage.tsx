@@ -141,7 +141,7 @@ export default function AboutPage() {
           <div>
             <h1>서비스 소개</h1>
             <p>
-              {brand.name}는 {brand.description}입니다. 실제 금융거래는 일어나지 않습니다.
+              {brand.name}은 {brand.description}입니다. 실제 금융거래는 일어나지 않습니다.
             </p>
           </div>
         </div>

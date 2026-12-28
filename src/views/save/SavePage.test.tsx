@@ -56,11 +56,11 @@ const catalog: SavingsProductList = {
   checkedOn: '2026-12-28',
   earlyTermination: [],
   items: [
-    item('SAV_BASIC', 'MyBank 정기적금'),
-    item('SAV_SALARY', 'MyBank 월급 적금'),
-    item('SAV_YOUTH', 'MyBank 청년 첫 적금'),
-    item('SAV_SHORT', 'MyBank 반년 적금'),
-    item('PARKING', 'MyBank 파킹통장', 'PARKING'),
+    item('SAV_BASIC', '해담 정기적금'),
+    item('SAV_SALARY', '해담 월급 적금'),
+    item('SAV_YOUTH', '해담 청년 첫 적금'),
+    item('SAV_SHORT', '해담 반년 적금'),
+    item('PARKING', '해담 파킹통장', 'PARKING'),
   ],
 }
 const html = (node: React.ReactNode) => renderToStaticMarkup(<MemoryRouter>{node}</MemoryRouter>)
@@ -82,12 +82,12 @@ describe('저축 추천 결과', () => {
   })
   it('나눠 넣기, 파킹통장과의 차이, 순위, 못 채운 조건, 빠진 이유를 보여 준다', () => {
     const shown = text()
-    expect(shown).toContain('MyBank 청년 첫 적금매달 30만원 · 연 4.0%65,990원')
+    expect(shown).toContain('해담 청년 첫 적금매달 30만원 · 연 4.0%65,990원')
     expect(shown).toContain('나눠 넣으면 65,650원 더 받아요')
     expect(shown).toContain('세후 이자가 큰 순서')
     expect(shown).toContain('한도를 넘는 13만원은 파킹통장에 넣어 14,310원')
     expect(shown).toContain('카드 실적을 채우면 이자가 8,250원 늘어요')
-    expect(shown).toContain('MyBank 반년 적금 1년 동안 모으는 상품이 아니에요')
+    expect(shown).toContain('해담 반년 적금 1년 동안 모으는 상품이 아니에요')
   })
   it('상품 이름을 상세 화면으로 연결하고 파킹통장은 예금에서 찾는다', () => {
     const lines = [{ code: 'PARKING', monthly: 10000, rate: '2.000', netInterest: 1 }]

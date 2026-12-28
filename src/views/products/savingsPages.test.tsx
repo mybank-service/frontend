@@ -17,7 +17,7 @@ const text = (node: ReactNode) =>
 const salary: SavingsProduct = {
   code: 'SAV_SALARY',
   category: 'SAVINGS',
-  name: 'MyBank 월급 적금',
+  name: '해담 월급 적금',
   payment: 'FIXED',
   terms: [
     { months: 12, baseRate: '3.000', maxRate: '4.100', simulationCode: null },
@@ -34,7 +34,7 @@ const salary: SavingsProduct = {
 const short: SavingsProduct = {
   ...salary,
   code: 'SAV_SHORT',
-  name: 'MyBank 반년 적금',
+  name: '해담 반년 적금',
   terms: [{ months: 6, baseRate: '2.000', maxRate: '4.000', simulationCode: null }],
   preferentials: [{ code: 'FULL_PAYMENT', rate: '2.000' }],
   age: { min: 19, max: 34 },
@@ -43,7 +43,7 @@ const basic: SavingsProduct = {
   ...salary,
   code: 'DEP_BASIC',
   category: 'DEPOSIT',
-  name: 'MyBank 정기예금',
+  name: '해담 정기예금',
   payment: 'LUMP',
   terms: [
     { months: 6, baseRate: '2.800', maxRate: '2.800', simulationCode: null },
@@ -56,7 +56,7 @@ const parking: SavingsProduct = {
   ...basic,
   code: 'PARKING',
   category: 'PARKING',
-  name: 'MyBank 파킹통장',
+  name: '해담 파킹통장',
   payment: 'ANYTIME',
   terms: [{ months: null, baseRate: '2.000', maxRate: '2.000', simulationCode: 'PARKING' }],
   amount: null,

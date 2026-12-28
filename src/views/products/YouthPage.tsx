@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import AppIcon from '../../components/AppIcon'
 import ErrorNotice from '../../components/ErrorNotice'
 import SourceList from '../../components/SourceList'
+import { brand } from '../../lib/brand'
 import { koreanWon } from '../../lib/format'
 import {
   combinationLabels,
@@ -178,8 +179,8 @@ export function YouthGuide({ policy }: { policy: YouthPolicy }) {
         <Link to="/products/savings/SAV_YOUTH" className="bank-lab-callout">
           <AppIcon name="calendar" size={26} />
           <span>
-            <strong>MyBank 청년 첫 적금</strong>
-            <span>정부 제도와 다른 MyBank의 가상 상품이에요. 정부 기여금이 없어요.</span>
+            <strong>{brand.name} 청년 첫 적금</strong>
+            <span>정부 제도와 다른 {brand.name}의 가상 상품이에요. 정부 기여금이 없어요.</span>
           </span>
           <AppIcon name="chevron" size={18} />
         </Link>

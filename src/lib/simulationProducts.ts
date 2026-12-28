@@ -1,3 +1,4 @@
+import { brand } from './brand'
 import { ApiError } from './api'
 import { rate, won } from './format'
 import { fetchHousingPolicy, type HousingPolicy } from './housing'
@@ -61,7 +62,7 @@ export function housingProduct({ deposit, rates }: HousingTerms): SavingsProduct
   return {
     code: HOUSING,
     category: 'SAVINGS',
-    name: 'MyBank 청약통장',
+    name: `${brand.name} 청약통장`,
     payment: 'FIXED',
     terms: [
       {
@@ -92,7 +93,7 @@ export function productsFromRules(rules: RuleProduct[]): SavingsProduct[] {
     return {
       code: deposit ? 'DEP_BASIC' : 'SAV_BASIC',
       category: deposit ? 'DEPOSIT' : 'SAVINGS',
-      name: deposit ? 'MyBank 정기예금' : 'MyBank 정기적금',
+      name: `${brand.name} ${deposit ? '정기예금' : '정기적금'}`,
       payment: deposit ? 'LUMP' : 'FIXED',
       terms: terms.map((row) => ({
         months: row.termMonths,

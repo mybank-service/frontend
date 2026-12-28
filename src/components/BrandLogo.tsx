@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { brand } from '../lib/brand'
 
 /**
- * Official MyBank brand emblem: Haedam (해담) holding the teal passbook and brass coin.
+ * Official brand emblem: the mascot Haedam (해담) holding the teal passbook and brass coin.
  */
 export function BrandMark({ size = 36 }: { size?: number }) {
   return (
