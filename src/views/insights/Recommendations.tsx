@@ -256,6 +256,7 @@ export function Cards({
   onBasis,
   onPrior,
   onCurrent,
+  onSort,
   bank = false,
   used,
 }: {
@@ -269,6 +270,8 @@ export function Cards({
   onBasis: (average: boolean) => void
   onPrior: (amount?: number) => void
   onCurrent: (current: Current) => void
+  /** 가게별 분류 화면을 연다. */
+  onSort: () => void
   /** 은행 내역이면 카드로 쓴 돈만 계산한다. */
   bank?: boolean
   /** 소비 총액과 다를 때 계산에 쓴 금액 */
@@ -377,8 +380,7 @@ export function Cards({
         {!blocked && unsorted > 0 && (
           <p className="mb-note">
             카드로 쓴 돈 중 {money(unsorted)}은 가게 이름만으로 분류하지 못해 기타로 계산했어요.{' '}
-            <Link to="/spending">소비 분석</Link>에서 {average ? monthTitles(months) : month + '월'}{' '}
-            내역의 분류를 고치면 추천이 달라질 수 있어요.
+            <button onClick={onSort}>가게별로 분류하기</button>에서 고치면 추천이 달라질 수 있어요.
           </p>
         )}
         {!blocked && (

@@ -863,7 +863,8 @@
 .compare-cards .mb-note {
   margin-bottom: 16px;
 }
-.compare-cards .mb-note a {
+.compare-cards .mb-note button {
+  padding: 4px 0;
   color: var(--secondary);
   font-weight: 550;
   text-decoration: underline;
@@ -1064,6 +1065,90 @@
 }
 .excluded small {
   display: block;
+}
+.merchant-list > div {
+  padding-bottom: 14px;
+  border-top: 1px solid var(--hair);
+  /* 아래에 붙은 진행 표시에 가리지 않게 한다. */
+  scroll-margin-block: 12px 190px;
+}
+.merchant-list > div:focus {
+  outline: 2px solid var(--plot);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.merchant-list summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.merchant-list summary span {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 450;
+}
+.merchant-list summary b {
+  float: right;
+}
+.merchant-list ul {
+  margin: 0;
+  padding: 0 0 10px;
+  list-style: none;
+}
+.merchant-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 14px;
+}
+.merchant-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.merchant-choices button {
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: 10px;
+  background: var(--mist);
+  font-size: 13px;
+  font-weight: 600;
+}
+.merchant-choices button[aria-pressed='true'] {
+  background: var(--action);
+  color: white;
+}
+.merchant-foot {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hair);
+  background: var(--paper);
+  font-size: 14px;
+}
+.merchant-foot label {
+  font-weight: 650;
+}
+.merchant-foot progress {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  accent-color: var(--plot);
+}
+.merchant-foot p {
+  overflow-wrap: anywhere;
+}
+.merchant-foot > div {
+  display: flex;
+  gap: 10px;
+}
+.merchant-foot > div button {
+  flex: 1;
 }
 @media (max-width: 1120px) {
   .modern .bank-gnb {
