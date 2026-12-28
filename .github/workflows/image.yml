@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
       - name: Build
         run: |
-          docker build --platform linux/amd64 \
+          docker build --platform linux/amd64 --provenance=false \
             --build-arg VITE_SITE_URL="$SITE_URL" \
             --label org.opencontainers.image.revision="$(git rev-parse HEAD)" \
             --label org.opencontainers.image.version="$RELEASE" \
