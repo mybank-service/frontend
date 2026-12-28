@@ -124,3 +124,12 @@
 .housing input[type='date'][aria-invalid='true'] {
   border-color: var(--danger);
 }
+.housing-table td {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .housing-table th,
+  .housing-table td {
+    padding-inline: 4px;
+  }
+}
