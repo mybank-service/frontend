@@ -13,7 +13,7 @@ function declaredRoutes() {
 
 describe('route titles', () => {
   it('formats the document title with the service name', () => {
-    expect(documentTitle('은행업 학습')).toBe('은행업 학습 | MyBank')
+    expect(documentTitle('은행업 학습')).toBe('은행업 학습 | 해담')
   })
   it('names the main public screens', () => {
     expect(routeTitle('/')).toBe('홈')

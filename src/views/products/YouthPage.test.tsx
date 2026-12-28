@@ -50,7 +50,7 @@ describe('청년 상품 첫 화면', () => {
     expect(page).toContain('2025년 12월 31일에 신규 가입이 끝났고')
     expect(page).toContain('href="/products/housing"')
     expect(page).toContain('href="/products/savings/SAV_YOUTH"')
-    expect(page).toContain('정부 제도와 다른 MyBank의 가상 상품')
+    expect(page).toContain('정부 제도와 다른 해담의 가상 상품')
     expect(page).toContain('서민금융진흥원과 취급 은행에서')
   })
   it('함께 가입할 수 있는지를 응답 그대로 적는다', () => {
@@ -127,7 +127,7 @@ describe('만기 금액 결과', () => {
     payout: 22269000,
     effectiveRate: '18.18',
     comparison: {
-      name: 'MyBank 정기적금 36개월',
+      name: '해담 정기적금 36개월',
       rate: '3.200',
       payout: 18751250,
       difference: 3517750,

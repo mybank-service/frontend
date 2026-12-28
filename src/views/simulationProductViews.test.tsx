@@ -28,7 +28,7 @@ const short: SimAccount = {
   id: 'a1',
   kind: 'INSTALLMENT_SAVINGS',
   productCode: 'SAV_SHORT',
-  name: 'MyBank 반년 적금 6개월',
+  name: '해담 반년 적금 6개월',
   annualRate: '2.000',
   appliedRate: '2.000',
   preferentials: [{ code: 'FULL_PAYMENT', rate: '2.000', status: 'NOT_MET' }],
@@ -47,7 +47,7 @@ const housing: SimAccount = {
   ...short,
   kind: 'HOUSING_SUBSCRIPTION',
   productCode: 'HOUSING',
-  name: 'MyBank 청약통장',
+  name: '해담 청약통장',
   annualRate: '0.000',
   appliedRate: '2.300',
   preferentials: [],
@@ -163,7 +163,7 @@ describe('joining', () => {
         product={{
           code: 'SAV_SALARY',
           category: 'SAVINGS',
-          name: 'MyBank 월급 적금',
+          name: '해담 월급 적금',
           payment: 'FIXED',
           terms: [term],
           preferentials: [

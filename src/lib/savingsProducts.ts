@@ -1,4 +1,5 @@
 import { request } from './api'
+import { brand } from './brand'
 import type { EarlyTerminationRule } from './learning'
 
 /** Contract: docs/api/bank-products.md 3장. Rates are annual percent strings such as `"3.100"`. */
@@ -59,7 +60,7 @@ export const preferentialInfo: Record<PreferentialCode, { name: string; descript
   SALARY_TRANSFER: { name: '급여이체', description: '급여를 매달 50만 원 이상 받아요.' },
   CARD_SPEND: { name: '카드 실적', description: '카드를 매달 30만 원 이상 써요.' },
   AUTO_TRANSFER: { name: '자동이체', description: '자동이체로 납입해요.' },
-  FIRST_DEAL: { name: '첫 거래', description: 'MyBank와 처음 거래해요.' },
+  FIRST_DEAL: { name: '첫 거래', description: `${brand.name}과 처음 거래해요.` },
   FULL_PAYMENT: { name: '빠짐없이 납입', description: '한 번도 빠지지 않고 납입해요.' },
   YOUTH: { name: '청년', description: '만 19~34세예요.' },
   HOUSING_ACCOUNT: { name: '청약통장 보유', description: '청약통장을 가지고 있어요.' },

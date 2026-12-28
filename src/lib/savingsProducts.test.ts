@@ -10,7 +10,7 @@ const { items, ...info } = {
     {
       code: 'SAV_SALARY',
       category: 'SAVINGS',
-      name: 'MyBank 월급 적금',
+      name: '해담 월급 적금',
       payment: 'FIXED',
       terms: [{ months: 12, baseRate: '3.000', maxRate: '4.100', simulationCode: null }],
       preferentials: [{ code: 'SALARY_TRANSFER', rate: '0.600' }],
@@ -46,7 +46,7 @@ describe('savings products', () => {
   it('reads one product and escapes the code taken from the address', async () => {
     const fetch = respond({ ...info, item: items[0] })
     const { signal } = new AbortController()
-    expect((await fetchSavingsProduct('SAV_SALARY', signal)).item.name).toBe('MyBank 월급 적금')
+    expect((await fetchSavingsProduct('SAV_SALARY', signal)).item.name).toBe('해담 월급 적금')
     expect(fetch).toHaveBeenCalledWith(
       '/api/v1/savings-products/SAV_SALARY',
       expect.objectContaining({ signal }),

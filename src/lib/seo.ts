@@ -1,6 +1,6 @@
 /**
  * Search engine files generated at build time. A sitemap and the robots `Sitemap:` line need
- * absolute URLs, and the public address is not decided yet, so both come from `VITE_SITE_URL`.
+ * absolute URLs, so both come from `VITE_SITE_URL`, the public address of the deployment.
  * Without it the build still ships a robots.txt but no sitemap.xml (see the README).
  */
 

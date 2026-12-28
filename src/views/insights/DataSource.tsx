@@ -180,7 +180,7 @@ export default function DataSource({
           </p>
           <a
             className="mb-soft"
-            download="mybank-sample.csv"
+            download="haedam-sample.csv"
             href={'data:text/csv;charset=utf-8,' + encodeURIComponent(exampleCsv)}
           >
             예시 파일 내려받기
