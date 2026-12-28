@@ -24,6 +24,22 @@ export function destinationAfterAuthentication(
   return internal
 }
 
+/** Sign-in address that comes back to the screen it was opened from. */
+export function loginPath({
+  pathname,
+  search,
+  hash,
+}: {
+  pathname: string
+  search: string
+  hash: string
+}) {
+  // The sign-in screen itself keeps the destination it already has.
+  const from =
+    pathname === '/login' ? new URLSearchParams(search).get('redirect') : pathname + search + hash
+  return from && from !== '/' ? `/login?redirect=${encodeURIComponent(from)}` : '/login'
+}
+
 function continuesAfterRegistration(path: string) {
   // The browser resolves `..`, so the check runs on the path it would really open.
   const { pathname } = new URL(path, 'http://internal')

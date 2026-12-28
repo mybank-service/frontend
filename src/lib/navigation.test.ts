@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { anchorId, destinationAfterAuthentication, isProductsPath } from './navigation'
+import { anchorId, destinationAfterAuthentication, isProductsPath, loginPath } from './navigation'
 
 describe('main menu', () => {
   it('selects 상품 for every product screen and card matching only', () => {
@@ -7,6 +7,37 @@ describe('main menu', () => {
       expect(isProductsPath(path), path).toBe(true)
     for (const path of ['/', '/save', '/productsx', '/admin/products'])
       expect(isProductsPath(path), path).toBe(false)
+  })
+})
+
+describe('sign-in link', () => {
+  const link = (address: string) => {
+    const { pathname, search, hash } = new URL(address, 'http://localhost')
+    return loginPath({ pathname, search, hash })
+  }
+  const back = (address: string) =>
+    destinationAfterAuthentication(
+      new URLSearchParams(link(address).split('?')[1]).get('redirect'),
+      'CUSTOMER',
+    )
+  it('comes back to the public screen it was opened from', () => {
+    for (const path of [
+      '/products/savings/SAV_SALARY?months=24',
+      '/products/housing',
+      '/products/youth',
+      '/save',
+      '/spending?category=%EC%8B%9D%EB%B9%84#ledger',
+      '/cards',
+      '/learn/deposit',
+      '/tools/savings',
+    ])
+      expect(back(path)).toBe(path)
+  })
+  it('leaves the home screen as before and does not nest the sign-in screen', () => {
+    expect(link('/')).toBe('/login')
+    expect(link('/login')).toBe('/login')
+    expect(link('/login?mode=register&redirect=%2Fsave')).toBe('/login?redirect=%2Fsave')
+    expect(back('/login?redirect=https%3A%2F%2Fexample.com')).toBe('/my')
   })
 })
 

@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
-import type { MatchResult } from '../../lib/savingsMatch'
+import { startForm, type MatchResult } from '../../lib/savingsMatch'
 import type { SavingsProduct, SavingsProductList } from '../../lib/savingsProducts'
 import SavePage, { MatchAnswer, answerText } from './SavePage'
 
@@ -132,18 +132,29 @@ describe('저축 추천 결과', () => {
 describe('저축 추천 화면', () => {
   const flow = { month: '2026-11', income: 2800000, spend: 1900000, cash: null, sample: false }
   it('넘어온 값이 없으면 빈 입력으로 시작한다', () => {
-    const shown = html(<SavePage />)
+    const shown = html(<SavePage memory={{}} />)
     expect(shown).toContain('월 수입과 월 지출을 넣으면')
     expect(shown).toContain('href="/products/youth"')
     expect(shown).toContain('href="/products/housing"')
     expect(shown.indexOf('save-answer')).toBeGreaterThan(shown.indexOf('tool-form'))
   })
   it('넘어온 값이 있으면 채우고 출처를 밝히며 결과를 앞에 둔다', () => {
-    const shown = html(<SavePage flow={flow} />)
+    const shown = html(<SavePage flow={flow} memory={{}} />)
     expect(shown).toContain('value="2,800,000"')
     expect(shown).toContain('11월 은행 내역 기준')
     expect(shown).not.toContain('샘플')
     expect(shown.indexOf('save-answer')).toBeLessThan(shown.indexOf('tool-form'))
-    expect(html(<SavePage flow={{ ...flow, sample: true }} />)).toContain('샘플')
+    expect(html(<SavePage flow={{ ...flow, sample: true }} memory={{}} />)).toContain('샘플')
+  })
+  it('돌아오면 고친 값과 결과를 보여 주고, 은행 값이 달라졌으면 새로 시작한다', () => {
+    const form = { ...startForm(flow), monthlyIncome: '3,100,000', months: '24' as const }
+    const memory = { current: { flow: '2026-11|2800000|1900000||false', form, result } }
+    const shown = html(<SavePage flow={flow} memory={memory} />)
+    expect(shown).toContain('value="3,100,000"')
+    expect(shown).toContain('직접 고친 값으로 계산했어요')
+    expect(shown).toContain('134,950원')
+    const fresh = html(<SavePage flow={{ ...flow, spend: 1800000 }} memory={memory} />)
+    expect(fresh).toContain('value="2,800,000"')
+    expect(fresh).not.toContain('134,950원')
   })
 })

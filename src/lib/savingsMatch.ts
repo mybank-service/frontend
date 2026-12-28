@@ -68,6 +68,17 @@ export interface MatchForm {
   birthDate: string
   conditions: MatchCondition[]
 }
+/** What was left on the screen, for coming back to it during the same visit. */
+export interface SavedMatch {
+  /** The bank numbers it started from; other numbers start the screen over. */
+  flow: string
+  form: MatchForm
+  result: MatchResult | null
+}
+/** Lives in the app's memory only: never in the address, the history state or browser storage. */
+export interface MatchMemory {
+  current?: SavedMatch
+}
 const typed = (amount: number) => Math.max(0, amount).toLocaleString('ko-KR')
 export const startForm = (flow?: MonthFlow): MatchForm => ({
   monthlyIncome: flow ? typed(flow.income) : '',
@@ -134,10 +145,10 @@ export function createMatcher(
   onChange: (state: MatchState) => void,
   delay = 400,
   send: typeof fetchMatch = fetchMatch,
+  last: MatchResult | null = null,
 ) {
   let timer: ReturnType<typeof setTimeout> | undefined
   let controller: AbortController | undefined
-  let last: MatchResult | null = null
   function stop() {
     clearTimeout(timer)
     controller?.abort()

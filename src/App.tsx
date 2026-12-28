@@ -14,9 +14,11 @@ import {
   destinationAfterAuthentication,
   isAdminPath,
   isProductsPath,
+  loginPath,
 } from './lib/navigation'
 import { saveFlow } from './lib/accounts'
 import { calculatorInfo, calculatorKinds } from './lib/learning'
+import type { MatchMemory } from './lib/savingsMatch'
 import { documentTitle, notFoundTitle, routeTitle } from './lib/pageTitle'
 import { scrollToElementWhenReady } from './lib/scroll'
 import RouteErrorBoundary from './components/RouteErrorBoundary'
@@ -93,10 +95,16 @@ function Protected({
 const adminRoute = (page: ReactNode) => <Protected admin>{page}</Protected>
 export default function App() {
   const { user } = useAuth()
-  return <Site key={user?.id ?? 'guest'} />
+  const id = user?.id
+  const [match, setMatch] = useState<{ id?: string; memory: MatchMemory }>({ id, memory: {} })
+  // Signing in keeps what a guest typed; a sign-out or an expired session clears it.
+  if (match.id !== id) setMatch({ id, memory: match.id ? {} : match.memory })
+  return <Site key={id ?? 'guest'} memory={match.memory} />
 }
-function Site() {
-  const report = useReport()
+function Site({ memory }: { memory: MatchMemory }) {
+  const report = useReport(() => {
+    memory.current = undefined
+  })
   const { data, bank, merged } = report
   const flow = useMemo(() => saveFlow({ data, bank, merged }), [data, bank, merged])
   const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
@@ -211,7 +219,7 @@ function Site() {
                 <AppIcon name={dark ? 'sun' : 'moon'} size={21} />
               </button>
             )}
-            <Link to={user ? '/account' : '/login'}>{user ? '내 정보' : '로그인'}</Link>
+            <Link to={user ? '/account' : loginPath(location)}>{user ? '내 정보' : '로그인'}</Link>
             <button
               className="all-menu-button"
               ref={menuButton}
@@ -329,7 +337,7 @@ function Site() {
                 </button>
               </>
             ) : (
-              <Link to="/login">로그인</Link>
+              <Link to={loginPath(location)}>로그인</Link>
             )}
             {!user && <Link to="/login?mode=register">회원가입</Link>}
             {user && <Link to="/account">내 정보·비밀번호 변경</Link>}
@@ -465,7 +473,7 @@ function Site() {
                     </Protected>
                   }
                 />
-                <Route path="/save" element={<SavePage flow={flow} />} />
+                <Route path="/save" element={<SavePage flow={flow} memory={memory} />} />
                 <Route path="/products" element={<ProductHubPage />} />
                 <Route
                   path="/products/deposits"
