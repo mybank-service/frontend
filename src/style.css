@@ -407,6 +407,10 @@ summary:focus-visible {
   font-size: 13px;
   color: var(--muted);
 }
+/* The chevron icon points forward. */
+.back-link svg {
+  transform: rotate(180deg);
+}
 .count-tag {
   margin-left: 8px;
   color: var(--brand);

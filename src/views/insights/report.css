@@ -452,6 +452,8 @@
   font-style: normal;
 }
 .pick > p {
+  /* Keeps a long note clear of the picture, which takes up to 46% on the right. */
+  max-width: 54%;
   margin: 8px 0 29px;
   font-size: 14px;
   color: var(--secondary);

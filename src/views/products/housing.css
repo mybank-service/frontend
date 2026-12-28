@@ -99,8 +99,8 @@
 .housing-table th {
   word-break: keep-all;
 }
-.housing-table td,
-.housing-table thead th:not(:first-child) {
+.tool-table.housing-table td,
+.tool-table.housing-table thead th:not(:first-child) {
   text-align: right;
 }
 .housing-table tr.emphasis th,
