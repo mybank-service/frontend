@@ -52,8 +52,8 @@ export default function CalculatorPage() {
       </nav>
       <p className="tool-disclaimer">
         <AppIcon name="info" size={16} />
-        결과는 OMB 교육용 규칙으로 서버가 계산한 값입니다. 실제 은행의 이자·상환액과 원 단위로 다를
-        수 있으며 금융 자문이 아닙니다.
+        결과는 MyBank 교육용 규칙으로 서버가 계산한 값입니다. 실제 은행의 이자·상환액과 원 단위로
+        다를 수 있으며 금융 자문이 아닙니다.
       </p>
       <Tool />
       <ConceptLinks concepts={info.concepts} />
