@@ -121,3 +121,6 @@
 .housing-guide > .button {
   margin: 12px 0;
 }
+.housing input[type='date'][aria-invalid='true'] {
+  border-color: var(--danger);
+}
