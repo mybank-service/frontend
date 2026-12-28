@@ -125,6 +125,10 @@ describe('flow for the savings screen', () => {
     const sources = [account('A'), account('B', null), card('C', '2026-11-30')]
     expect(flowOf({ ...golden, sources })?.cash).toBeNull()
   })
+  it('has no money to use when the balances add up to a debt', () => {
+    const sources = [account('A', -500_000), account('B', 200_000), card('C', '2026-11-30')]
+    expect(flowOf({ ...golden, sources })?.cash).toBe(0)
+  })
   it('is not handed over when the income is unknown', () => {
     const items = golden.items.filter((row) => row.excludedReason !== 'INCOME')
     expect(flowOf({ ...golden, items })).toBeUndefined()

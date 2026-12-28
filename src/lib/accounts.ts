@@ -81,11 +81,13 @@ export function saveFlow({
   // 들어온 돈이 한 푼도 없으면 연결하지 않은 계좌로 받는 것일 수 있어 모르는 것으로 본다.
   const income = month && monthIncome(bank, month)
   if (!month || !income) return undefined
+  const { total } = balances(accountsOf(bank))
   return {
     month,
     income,
     spend: spend(month),
-    cash: balances(accountsOf(bank)).total,
+    // 지금 쓸 수 있는 돈이라 마이너스면 0이다. 계산 API도 음수를 받지 않는다.
+    cash: total === null ? null : Math.max(total, 0),
     sample: false,
   }
 }
