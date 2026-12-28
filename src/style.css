@@ -57,6 +57,11 @@ p {
   line-height: 1.7;
   word-break: keep-all;
 }
+/* Without this a line may end between an amount and its 원. */
+dd,
+.sim-table td {
+  word-break: keep-all;
+}
 svg {
   flex-shrink: 0;
 }
