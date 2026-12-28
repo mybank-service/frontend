@@ -1057,6 +1057,10 @@
   .sim-table tr {
     display: block;
   }
+  /* Left as a table caption it shrinks to its narrowest wrap, one letter wide. */
+  .sim-table caption {
+    display: block;
+  }
   .sim-table thead {
     position: absolute;
     width: 1px;
