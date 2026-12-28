@@ -863,6 +863,11 @@
 .compare-cards .mb-note {
   margin-bottom: 16px;
 }
+.compare-cards .mb-note a {
+  color: var(--secondary);
+  font-weight: 550;
+  text-decoration: underline;
+}
 .match-row {
   width: 100%;
   display: grid;
