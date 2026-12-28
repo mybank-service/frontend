@@ -1,1 +1,170 @@
 /* 청년 상품 */
+.youth-page {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.youth-page > section + section {
+  margin-top: 44px;
+}
+.youth-page > section > h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 650;
+}
+.youth-page > section[id] {
+  scroll-margin-top: 90px;
+}
+.youth-status {
+  display: grid;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.youth-status strong {
+  font-size: 22px;
+  color: var(--brand-dark);
+}
+.youth-side {
+  min-width: 0;
+}
+.youth-answer {
+  scroll-margin: 90px 0 16px;
+}
+.youth-answer .tool-headline {
+  margin-top: 0;
+  line-height: 1.5;
+}
+.youth-answer .tool-headline b {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+.youth-stale {
+  margin-bottom: 10px;
+  color: var(--accent-dark);
+  font-size: 13px;
+}
+.youth-note {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+.youth-reasons,
+.youth-points,
+.youth-details ul:not(.learn-sources),
+.youth-details ol {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.youth-preview {
+  margin-top: 16px;
+}
+.youth-next {
+  margin-top: 16px;
+}
+.youth-page .tool-check {
+  margin: 0 0 16px;
+}
+.youth-household {
+  margin-top: 24px;
+}
+.youth-page .bank-application-field > input[type='date'] {
+  width: 100%;
+  min-width: 0;
+}
+.youth-page .bank-application-field > input[aria-invalid='true'] {
+  border-color: #b15a4d;
+}
+.youth-submit {
+  margin-top: 8px;
+}
+.youth-details {
+  margin-top: 18px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.youth-details > summary {
+  padding: 13px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.youth-details[open] {
+  padding-bottom: 16px;
+}
+.youth-page .youth-details .tool-table {
+  margin-top: 0;
+}
+.youth-details > ol + p {
+  margin-top: 12px;
+}
+.youth-page .youth-median td,
+.youth-page .youth-median thead th:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+.youth-nowrap {
+  white-space: nowrap;
+}
+.youth-others {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.youth-others > li {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.youth-other-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.youth-other-title h3 {
+  font-size: 15px;
+  font-weight: 650;
+}
+.youth-others ul {
+  margin: 10px 0;
+  padding-left: 18px;
+}
+@media (max-width: 900px) {
+  .youth-others {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 400px) {
+  .youth-details {
+    padding-inline: 12px;
+  }
+  .youth-page .youth-median {
+    font-size: 12px;
+  }
+  .youth-page .youth-median th,
+  .youth-page .youth-median td {
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 340px) {
+  .youth-page .youth-median {
+    font-size: 11px;
+  }
+}
