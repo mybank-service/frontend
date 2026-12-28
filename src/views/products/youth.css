@@ -80,6 +80,9 @@
   width: 100%;
   min-width: 0;
 }
+.youth-page .bank-application-field > input[aria-invalid='true'] {
+  border-color: #b15a4d;
+}
 .youth-submit {
   margin-top: 8px;
 }
@@ -108,6 +111,7 @@
 .youth-page .youth-median td,
 .youth-page .youth-median thead th:not(:first-child) {
   text-align: right;
+  white-space: nowrap;
 }
 .youth-nowrap {
   white-space: nowrap;
@@ -151,11 +155,16 @@
   .youth-details {
     padding-inline: 12px;
   }
-  .youth-median {
+  .youth-page .youth-median {
     font-size: 12px;
   }
   .youth-page .youth-median th,
   .youth-page .youth-median td {
     padding-inline: 3px;
+  }
+}
+@media (max-width: 340px) {
+  .youth-page .youth-median {
+    font-size: 11px;
   }
 }
