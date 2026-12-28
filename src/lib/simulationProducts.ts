@@ -1,5 +1,6 @@
-import { ApiError, request } from './api'
+import { ApiError } from './api'
 import { rate, won } from './format'
+import { fetchHousingPolicy, type HousingPolicy } from './housing'
 import { fetchRules, type RuleProduct } from './learning'
 import { bestTerm } from './savingsPreview'
 import {
@@ -24,14 +25,12 @@ const HOUSING_UNIT = 10000
 /** Monthly pay from which the simulation counts the salary transfer (bank-products.md 6.2). */
 const SALARY_TRANSFER_MIN = 500000
 
-/** The parts of `GET /policy-products/housing-subscription` the simulation shows. */
+/** The parts of the housing policy the simulation shows. */
 export interface HousingTerms {
   checkedOn: string
-  deposit: { minMonthly: number; maxMonthly: number; nationalMonthlyCap: number }
-  rates: { overMonths: number; general: string }[]
+  deposit: Pick<HousingPolicy['deposit'], 'minMonthly' | 'maxMonthly' | 'nationalMonthlyCap'>
+  rates: Pick<HousingPolicy['rates'][number], 'overMonths' | 'general'>[]
 }
-export const fetchHousingTerms = (signal?: AbortSignal) =>
-  request<HousingTerms>('/policy-products/housing-subscription', { signal })
 
 export interface OpenCatalog {
   products: SavingsProduct[]
@@ -126,7 +125,7 @@ export async function fetchOpenCatalog(
         return productsFromRules((await fetchRules(signal)).products)
       },
     ),
-    catalog ? fetchHousingTerms(signal).catch(() => null) : null,
+    catalog ? fetchHousingPolicy(signal).catch(() => null) : null,
   ])
   return {
     products: housing ? [...products, housingProduct(housing)] : products,

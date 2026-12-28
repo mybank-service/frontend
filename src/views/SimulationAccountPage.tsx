@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ApiError, request } from '../lib/api'
 import { rate, won } from '../lib/format'
+import { fetchHousingPolicy } from '../lib/housing'
 import {
   accountKindLabel,
   accountStatus,
@@ -16,7 +17,6 @@ import {
 } from '../lib/simulation'
 import {
   accountRate,
-  fetchHousingTerms,
   nextHousingRate,
   regionLabel,
   remaining,
@@ -69,7 +69,7 @@ export default function SimulationAccountPage() {
     if (!housing) return
     const controller = new AbortController()
     // Only the next rate depends on this, so the page works without it.
-    fetchHousingTerms(controller.signal).then(
+    fetchHousingPolicy(controller.signal).then(
       (terms) => {
         if (!controller.signal.aborted) setHousingTerms(terms)
       },
