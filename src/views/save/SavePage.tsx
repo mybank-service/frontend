@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
+import type { MonthFlow } from '../../lib/monthFlow'
 import './save.css'
 
-export default function SavePage() {
+export default function SavePage(_: { flow?: MonthFlow }) {
   return (
     <>
       <header className="page-title">
