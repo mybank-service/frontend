@@ -27,6 +27,9 @@ export type RelatedTool =
   | 'strategy'
   | 'simulation'
   | 'products'
+  | 'savings-match'
+  | 'housing'
+  | 'youth'
 
 export interface Category {
   code: CategoryCode
@@ -399,8 +402,15 @@ export const relatedToolLinks: Record<RelatedTool, { to: string; label: string }
   'real-rate': { to: '/tools/real-rate', label: '실질금리 계산기' },
   strategy: { to: '/strategy', label: '나의 전략 세우기' },
   simulation: { to: '/simulation', label: '모의 운용' },
-  products: { to: '/products', label: '대출 업무 체험' },
+  products: { to: '/products/loans', label: '대출 업무 체험' },
+  'savings-match': { to: '/save', label: '저축 추천' },
+  housing: { to: '/products/housing', label: '주택청약' },
+  youth: { to: '/products/youth', label: '청년 상품' },
 }
+
+/** Drops tool codes this build does not know; a newer server may send them before the screens ship. */
+export const knownTools = (tools: readonly string[]) =>
+  tools.filter((tool): tool is RelatedTool => Object.hasOwn(relatedToolLinks, tool))
 
 export const interestTypeLabels: Record<InterestType, string> = {
   SIMPLE: '단리',

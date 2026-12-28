@@ -11,14 +11,33 @@ type MapArea = { icon: string; title: string; text: string; links: MapLink[] }
 /** Only routes the app actually serves; `note` says when an account is required. */
 const featureMap: MapArea[] = [
   {
-    icon: 'chart',
-    title: '내 소비',
-    text: '월별 지출과 카테고리별 비중을 확인하고 전월 실적에 따라 가상 카드의 월 순혜택을 비교합니다.',
+    icon: 'layers',
+    title: '상품',
+    text: '가상 예금·적금·대출·카드와 주택청약·청년 제도를 종류별로 살펴봅니다.',
     links: [
-      { to: '/', label: '소비 리포트' },
-      { to: '/spending', label: '소비 분석' },
+      { to: '/products', label: '상품 홈' },
+      { to: '/products/deposits', label: '예금' },
+      { to: '/products/savings', label: '적금' },
+      { to: '/products/housing', label: '주택청약' },
+      { to: '/products/youth', label: '청년 상품' },
+      { to: '/products/loans', label: '대출' },
       { to: '/cards', label: '카드 추천' },
     ],
+  },
+  {
+    icon: 'chart',
+    title: '소비',
+    text: '월별 지출과 카테고리별 비중을 확인합니다.',
+    links: [
+      { to: '/', label: '홈' },
+      { to: '/spending', label: '소비 분석' },
+    ],
+  },
+  {
+    icon: 'target',
+    title: '저축',
+    text: '남는 돈으로 얼마를 모을 수 있는지 알아봅니다.',
+    links: [{ to: '/save', label: '저축 추천' }],
   },
   {
     icon: 'book',
@@ -65,8 +84,8 @@ const featureMap: MapArea[] = [
     title: '은행 업무 체험',
     text: '가상 대출상품 조회·신청과 신청 내역 조회, 직원 계정의 모의 심사·대출 계정 조회, 운영 관리자의 상품·정책 관리',
     links: [
-      { to: '/products', label: '대출상품 조회·신청' },
-      { to: '/my', label: '나의 대출', note: '고객 로그인' },
+      { to: '/products/loans', label: '대출상품 조회·신청' },
+      { to: '/my', label: '내 계좌', note: '고객 로그인' },
       { to: '/staff', label: '직원 업무', note: '직원 계정' },
     ],
   },
@@ -122,7 +141,7 @@ export default function AboutPage() {
           <div>
             <h1>서비스 소개</h1>
             <p>
-              {brand.name}는 {brand.description}입니다.
+              {brand.name}는 {brand.description}입니다. 실제 금융거래는 일어나지 않습니다.
             </p>
           </div>
         </div>

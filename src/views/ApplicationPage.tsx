@@ -56,7 +56,7 @@ export default function ApplicationPage() {
           <p>접수한 신청의 조건과 현재 진행 상태를 확인하세요.</p>
         </div>
         <Link to="/my" className="button button-outline">
-          나의 대출
+          내 계좌
           <AppIcon name="chevron" size={15} />
         </Link>
       </section>
@@ -157,7 +157,7 @@ export default function ApplicationPage() {
             <Link to="/my" className="button button-primary">
               신청 내역 목록
             </Link>
-            <Link to="/products" className="button button-outline">
+            <Link to="/products/loans" className="button button-outline">
               다른 상품 보기
             </Link>
           </div>

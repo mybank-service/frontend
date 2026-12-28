@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   fetchConcepts,
+  knownTools,
   levelLabel,
   relatedToolLinks,
   type Category,
@@ -225,9 +226,9 @@ function LearningPathSection({ path }: { path: LearningPath }) {
                 </li>
               ))}
             </ol>
-            {stage.practice.length > 0 && (
+            {knownTools(stage.practice).length > 0 && (
               <ul className="learn-path-practice" aria-label={`${stage.title} 직접 해 보기`}>
-                {stage.practice.map((tool) => (
+                {knownTools(stage.practice).map((tool) => (
                   <li key={tool}>
                     <Link to={relatedToolLinks[tool].to}>
                       {relatedToolLinks[tool].label}

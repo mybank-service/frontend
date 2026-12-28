@@ -1,0 +1,192 @@
+/* 저축 추천 */
+.save-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.save-layout.answer-first {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+}
+.save-answer {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.save-answer h2 {
+  margin: 32px 0 6px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.save-headline {
+  margin: 4px 0 14px;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.save-headline strong {
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.save-note {
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.save-note b {
+  color: var(--text);
+  font-weight: 650;
+}
+.save-notice {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.save-notice strong {
+  color: var(--accent-dark);
+}
+.save-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.save-lines li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.save-lines li > div {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+.save-lines li > strong {
+  margin-left: auto;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.save-lines div > span {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.save-lines div > .save-extra {
+  color: var(--brand);
+}
+.save-lines a,
+.save-details a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.save-lines a:hover,
+.save-details a:hover {
+  color: var(--brand);
+}
+.save-lines .save-total {
+  border-bottom: 0;
+}
+.save-total strong {
+  color: var(--brand);
+}
+.save-rank {
+  min-width: 14px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.save-details {
+  margin-top: 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.save-details summary,
+.save-conditions summary {
+  padding: 12px 0;
+  font-weight: 650;
+  cursor: pointer;
+}
+.save-details ul {
+  margin: 0;
+  padding: 0 0 14px 18px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.save-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 40px;
+  margin: -20px 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tool-form .save-suggested {
+  margin: -14px 0 12px;
+}
+.save-conditions {
+  border-top: 1px solid var(--border);
+}
+.save-conditions summary {
+  font-size: 14px;
+}
+.save-conditions summary span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.save-conditions fieldset {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+.save-conditions legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.save-conditions .checkbox-label {
+  min-height: 32px;
+  word-break: keep-all;
+}
+.save-aside {
+  margin-top: 40px;
+}
+.save-aside h2 {
+  font-size: 18px;
+  font-weight: 650;
+}
+.save-aside > p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.save-aside .bank-lab-callout {
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .save-layout,
+  .save-layout.answer-first {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .save-headline {
+    font-size: 20px;
+  }
+  .save-lines li {
+    gap: 10px;
+  }
+}

@@ -182,7 +182,7 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
               <tr>
                 <th scope="col">계좌</th>
                 <th scope="col">상태</th>
-                <th scope="col">연 금리</th>
+                <th scope="col">기본금리</th>
                 <th scope="col" className="sim-number">
                   넣은 원금
                 </th>
@@ -214,7 +214,11 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
                     <td data-label="상태">
                       <span className={`sim-badge tone-${status.tone}`}>{status.label}</span>
                     </td>
-                    <td data-label="연 금리">{rate(item.annualRate)}%</td>
+                    <td data-label="기본금리">
+                      {item.kind === 'HOUSING_SUBSCRIPTION'
+                        ? '기간별로 다름'
+                        : `${rate(item.annualRate)}%`}
+                    </td>
                     <td data-label="넣은 원금" className="sim-number">
                       {item.principal === null ? '수시입출금' : won(item.principal)}
                     </td>
@@ -237,7 +241,8 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
           </table>
         </div>
         <p className="sim-help">
-          비중은 계좌마다 소수 둘째 자리에서 반올림해 합이 100%와 조금 다를 수 있습니다.
+          비중은 계좌마다 소수 둘째 자리에서 반올림해 합이 100%와 조금 다를 수 있습니다. 기본금리는
+          우대금리를 뺀 약정 금리이고, 이자에는 만기에 받은 우대금리가 들어 있습니다.
         </p>
       </section>
 

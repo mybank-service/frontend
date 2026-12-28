@@ -69,8 +69,8 @@ export function useBankLink({
       { signal },
     )
     signal.throwIfAborted()
-    if (spending.items.some((item) => item.counted)) onLoad(spending)
-    else setNotice('불러온 기간에 지출 내역이 없어요. 보던 내역은 그대로예요.')
+    if (spending.sources.length) onLoad(spending)
+    else setNotice('연결된 계좌나 카드가 없어요. 보던 내역은 그대로예요.')
   }
   function check(load = false) {
     void run('check', async (signal) => {
@@ -199,6 +199,24 @@ export function BankPanel({ link: state }: { link: ReturnType<typeof useBankLink
         </Modal>
       )}
     </>
+  )
+}
+
+/** 은행 연결만 다루는 창 */
+export function BankDialog({
+  close,
+  onLoad,
+  onUnlink,
+}: {
+  close: () => void
+  onLoad: (spending: BankSpending) => void
+  onUnlink: () => void
+}) {
+  const link = useBankLink({ customer: true, onLoad, onUnlink })
+  return (
+    <Modal title="은행 연결" close={close}>
+      <BankPanel link={link} />
+    </Modal>
   )
 }
 

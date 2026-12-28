@@ -1,5 +1,45 @@
 import { describe, expect, it } from 'vitest'
-import { anchorId, destinationAfterAuthentication } from './navigation'
+import { anchorId, destinationAfterAuthentication, isProductsPath, loginPath } from './navigation'
+
+describe('main menu', () => {
+  it('selects 상품 for every product screen and card matching only', () => {
+    for (const path of ['/products', '/products/loans', '/products/deposits/a', '/cards'])
+      expect(isProductsPath(path), path).toBe(true)
+    for (const path of ['/', '/save', '/productsx', '/admin/products'])
+      expect(isProductsPath(path), path).toBe(false)
+  })
+})
+
+describe('sign-in link', () => {
+  const link = (address: string) => {
+    const { pathname, search, hash } = new URL(address, 'http://localhost')
+    return loginPath({ pathname, search, hash })
+  }
+  const back = (address: string) =>
+    destinationAfterAuthentication(
+      new URLSearchParams(link(address).split('?')[1]).get('redirect'),
+      'CUSTOMER',
+    )
+  it('comes back to the public screen it was opened from', () => {
+    for (const path of [
+      '/products/savings/SAV_SALARY?months=24',
+      '/products/housing',
+      '/products/youth',
+      '/save',
+      '/spending?category=%EC%8B%9D%EB%B9%84#ledger',
+      '/cards',
+      '/learn/deposit',
+      '/tools/savings',
+    ])
+      expect(back(path)).toBe(path)
+  })
+  it('leaves the home screen as before and does not nest the sign-in screen', () => {
+    expect(link('/')).toBe('/login')
+    expect(link('/login')).toBe('/login')
+    expect(link('/login?mode=register&redirect=%2Fsave')).toBe('/login?redirect=%2Fsave')
+    expect(back('/login?redirect=https%3A%2F%2Fexample.com')).toBe('/my')
+  })
+})
 
 describe('authentication destinations', () => {
   it('returns every role to its own account page', () => {
@@ -10,6 +50,8 @@ describe('authentication destinations', () => {
     expect(destinationAfterAuthentication('/products/product-one', 'CUSTOMER')).toBe(
       '/products/product-one',
     )
+    for (const path of ['/products', '/products/loans', '/save'])
+      expect(destinationAfterAuthentication(path, 'CUSTOMER')).toBe(path)
     expect(destinationAfterAuthentication(null, 'CUSTOMER')).toBe('/my')
     expect(destinationAfterAuthentication('/', 'CUSTOMER')).toBe('/my')
   })
@@ -53,6 +95,29 @@ describe('authentication destinations', () => {
     expect(destinationAfterAuthentication('/simulation', 'CUSTOMER', true)).toBe('/simulation')
     expect(destinationAfterAuthentication('/simulation/accounts/old', 'CUSTOMER', true)).toBe('/my')
     expect(destinationAfterAuthentication('/simulationx', 'CUSTOMER', true)).toBe('/my')
+  })
+  it('returns a new customer to the public screen they came from', () => {
+    for (const redirect of [
+      '/save',
+      '/spending?category=%EC%8B%9D%EB%B9%84#ledger',
+      '/cards',
+      '/products',
+      '/products/savings/SAV_BASIC',
+      '/products/housing?from=save',
+    ])
+      expect(destinationAfterAuthentication(redirect, 'CUSTOMER', true)).toBe(redirect)
+    for (const redirect of [
+      '/',
+      '/loans/old',
+      '/applications/old',
+      '/strategy/saves/old',
+      '/products/../loans/old',
+      '/products/%2e%2e/applications/old',
+      '/productsx',
+      '/savers',
+      '//products',
+    ])
+      expect(destinationAfterAuthentication(redirect, 'CUSTOMER', true)).toBe('/my')
   })
   it('returns an administrator to product management after the session expired there', () => {
     expect(destinationAfterAuthentication('/admin/products/product-one', 'ADMIN')).toBe(

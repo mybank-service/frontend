@@ -158,7 +158,7 @@ export default function ProductPage() {
           <button className="button button-outline" onClick={() => setReload((value) => value + 1)}>
             다시 불러오기
           </button>
-          <Link to="/products" className="text-button">
+          <Link to="/products/loans" className="text-button">
             상품 목록으로 이동
           </Link>
         </div>
@@ -407,18 +407,18 @@ export default function ProductPage() {
                       </button>
                     </fieldset>
                     <p className="bank-application-bottom-note">
-                      접수 후 ‘나의 대출’에서 신청 조건과 진행 상태를 확인할 수 있습니다.
+                      접수 후 ‘내 계좌’에서 신청 조건과 진행 상태를 확인할 수 있습니다.
                     </p>
                   </form>
                 )}
               </section>
             </div>
             <div className="bank-product-bottom">
-              <Link to="/products" className="button button-outline">
+              <Link to="/products/loans" className="button button-outline">
                 상품 목록
               </Link>
               <Link to="/my" className="text-button">
-                나의 대출 조회 <AppIcon name="chevron" size={15} />
+                내 계좌 보기 <AppIcon name="chevron" size={15} />
               </Link>
             </div>
           </>

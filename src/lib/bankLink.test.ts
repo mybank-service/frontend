@@ -12,6 +12,7 @@ import {
   isWebUrl,
   lastCoveredMonth,
   mergeBank,
+  shownMonths,
   type BankItem,
   type BankSpending,
 } from './bankLink'
@@ -266,6 +267,21 @@ describe('months with unfinished card spending', () => {
     expect(firstMonth(mergeBank({ ...golden, sources }))).toBe('2026-12')
     const early = [account('A'), account('B'), card('C', '2026-09-30')]
     expect(firstMonth(mergeBank({ ...golden, sources: early }))).toBe('2026-12')
+  })
+})
+
+describe('months to show', () => {
+  it('keeps the months with spending', () => {
+    const merged = mergeBank(golden)
+    expect(shownMonths(golden, merged)).toBe(merged.data)
+  })
+  it('offers every loaded month, across a year end, when nothing was spent', () => {
+    const quiet = { ...golden, to: '2027-01-05', items: [] }
+    expect(shownMonths(quiet, mergeBank(quiet))).toEqual({
+      '2026-11': [],
+      '2026-12': [],
+      '2027-01': [],
+    })
   })
 })
 

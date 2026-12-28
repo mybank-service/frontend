@@ -276,7 +276,7 @@ export default function HomePage() {
             <span className="section-caption">가상 대출상품 조회·신청과 신청 내역 조회</span>
             <h2 id="home-products-title">은행 업무 체험 · 대출 창구</h2>
           </div>
-          <Link to="/products" className="text-button">
+          <Link to="/products/loans" className="text-button">
             전체 상품 보기
             <AppIcon name="plus" size={17} />
           </Link>
@@ -287,7 +287,8 @@ export default function HomePage() {
           </div>
         ) : failed ? (
           <div className="notice">
-            상품 정보를 불러오지 못했습니다. <Link to="/products">상품 조회에서 다시 확인하기</Link>
+            상품 정보를 불러오지 못했습니다.{' '}
+            <Link to="/products/loans">상품 조회에서 다시 확인하기</Link>
           </div>
         ) : products.length ? (
           <div className="product-grid">
@@ -310,7 +311,7 @@ export default function HomePage() {
           <ul>
             <li>
               <Link to="/guide#notice">
-                <span>실제 개인정보와 금융정보를 입력하지 마세요.</span>
+                <span>회원가입과 신청에는 실제 개인정보와 금융정보를 입력하지 마세요.</span>
                 <AppIcon name="chevron" size={15} />
               </Link>
             </li>

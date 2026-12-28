@@ -57,6 +57,13 @@ p {
   line-height: 1.7;
   word-break: keep-all;
 }
+/* Without this a line may end between an amount and its 원. */
+dd,
+.sim-table td,
+.sim-upcoming li,
+.sim-events li {
+  word-break: keep-all;
+}
 svg {
   flex-shrink: 0;
 }
@@ -406,6 +413,10 @@ summary:focus-visible {
   margin-bottom: 15px;
   font-size: 13px;
   color: var(--muted);
+}
+/* The chevron icon points forward. */
+.back-link svg {
+  transform: rotate(180deg);
 }
 .count-tag {
   margin-left: 8px;

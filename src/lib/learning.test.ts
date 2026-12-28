@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   glossarySearch,
+  knownTools,
   normalizeRate,
   paragraphs,
   parseWholeNumber,
@@ -81,5 +82,15 @@ describe('learning path totals', () => {
     expect(pathTotals({ conceptCount: 3, readMinutes: 15, questionCount: 9 })).toBe(
       '개념 3개 · 15분 · 확인 문제 9문항',
     )
+  })
+})
+
+describe('related tools', () => {
+  it('skips codes this build does not know', () => {
+    expect(knownTools(['deposit', 'brand-new-tool', 'toString', 'youth'])).toEqual([
+      'deposit',
+      'youth',
+    ])
+    expect(knownTools(['brand-new-tool'])).toEqual([])
   })
 })

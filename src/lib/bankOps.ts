@@ -148,7 +148,7 @@ export function normalizeSignedRate(input: string): string | null {
 
 /** Bank-scale amount: 1조 4,600억원, 855억원, or whole won below 1억원; negatives keep the sign. */
 export function bankAmount(won: number): string {
-  if (won < 0) return `−${bankAmount(-won)}`
+  if (won < 0) return `-${bankAmount(-won)}`
   const group = new Intl.NumberFormat('ko-KR')
   if (won >= JO) {
     const jo = Math.floor(won / JO)

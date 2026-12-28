@@ -25,7 +25,7 @@ export default function AdminAccessDenied({ role }: { role: Role }) {
             : ' 심사 담당자 업무는 직원 업무에서 확인해 주세요.'}
         </p>
         <Link to={customer ? '/my' : '/staff'} className="button button-outline">
-          {customer ? '나의 대출로 이동' : '직원 업무로 이동'}
+          {customer ? '내 계좌로 이동' : '직원 업무로 이동'}
         </Link>
       </section>
     </>

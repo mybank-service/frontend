@@ -29,7 +29,11 @@ export type BankSpending = {
     id: string
     type: 'ACCOUNT' | 'CARD'
     label: string
+    institution?: string
+    maskedNumber?: string | null
     coveredThrough: string | null
+    /** 조회한 시점의 계좌 잔액. 카드이거나 받지 못했으면 null이고, 이전 서버는 보내지 않는다. */
+    balance?: number | null
   }[]
   items: BankItem[]
 }
@@ -152,8 +156,17 @@ export function isCardComplete(
   return covered ? month <= lastCoveredMonth(covered) : !unbilled.length
 }
 
+/** 화면에서 고를 수 있는 달. 지출이 한 건도 없으면 조회한 달을 모두 빈 달로 둔다. */
+export function shownMonths({ from, to }: BankSpending, { data }: Pick<Merged, 'data'>): Months {
+  if (Object.keys(data).length) return data
+  const months: Months = {}
+  for (let month = from.slice(0, 7); month <= to.slice(0, 7); month = shiftMonth(month, 1))
+    months[month] = []
+  return months
+}
+
 /** 불러온 뒤 처음 보여 줄 달. 카드 내역이 말일까지 있는 가장 최근 달이고, 없으면 가장 최근 달이다. */
-export function firstMonth(merged: Merged): string {
+export function firstMonth(merged: Pick<Merged, 'data' | 'covered' | 'unbilled'>): string {
   const months = Object.keys(merged.data).sort()
   return (months.filter((month) => isCardComplete(merged, month)).at(-1) ?? months.at(-1))!
 }
