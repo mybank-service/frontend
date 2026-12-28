@@ -4,6 +4,7 @@ import { ApiError } from '../lib/api'
 import {
   fetchConcept,
   gradeQuiz,
+  knownTools,
   levelLabel,
   paragraphs,
   relatedToolLinks,
@@ -412,11 +413,11 @@ export default function ConceptPage() {
               </ul>
             </section>
           )}
-          {concept.relatedTools.length > 0 && (
+          {knownTools(concept.relatedTools).length > 0 && (
             <section>
               <h2>직접 해 보기</h2>
               <ul className="learn-tool-links">
-                {concept.relatedTools.map((tool) => (
+                {knownTools(concept.relatedTools).map((tool) => (
                   <li key={tool}>
                     <Link to={relatedToolLinks[tool].to}>
                       {relatedToolLinks[tool].label}

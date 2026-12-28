@@ -408,6 +408,10 @@ export const relatedToolLinks: Record<RelatedTool, { to: string; label: string }
   youth: { to: '/products/youth', label: '청년 상품' },
 }
 
+/** Drops tool codes this build does not know; a newer server may send them before the screens ship. */
+export const knownTools = (tools: readonly string[]) =>
+  tools.filter((tool): tool is RelatedTool => Object.hasOwn(relatedToolLinks, tool))
+
 export const interestTypeLabels: Record<InterestType, string> = {
   SIMPLE: '단리',
   MONTHLY_COMPOUND: '월복리',
