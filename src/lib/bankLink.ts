@@ -24,7 +24,13 @@ export type BankItem = {
 export type BankSpending = {
   from: string
   to: string
-  sources: { id: string; type: 'ACCOUNT' | 'CARD'; coveredThrough: string }[]
+  /** 읽은 청구서가 없는 카드는 coveredThrough가 null이다. */
+  sources: {
+    id: string
+    type: 'ACCOUNT' | 'CARD'
+    label: string
+    coveredThrough: string | null
+  }[]
   items: BankItem[]
 }
 
@@ -37,11 +43,10 @@ export function bankRange(today = new Date()): { from: string; to: string } {
   }
 }
 
-/** 카드 내역이 모두 들어 있는 마지막 날짜. 카드가 여러 장이면 가장 이른 날짜다. */
+/** 카드 내역이 모두 들어 있는 마지막 날짜. 카드가 여러 장이면 가장 이른 날짜이고, 청구 내역이 없는 카드는 뺀다. */
 export function cardCoverage({ sources }: BankSpending): string | undefined {
   return sources
-    .filter((source) => source.type === 'CARD')
-    .map((source) => source.coveredThrough)
+    .flatMap((source) => (source.type === 'CARD' && source.coveredThrough) || [])
     .sort()[0]
 }
 
@@ -65,11 +70,15 @@ export function mergeBank(
   /** 카드로 쓴 돈만. 카드 내역이 있는 기간의 달은 비어 있어도 들어 있다. */
   cards: Months
   covered?: string
+  /** 아직 청구 내역이 없는 카드 이름 */
+  unbilled: string[]
   added: number
   dropped: number
 } {
   const covered = cardCoverage(bank)
-  const cardIds = new Set(bank.sources.filter((s) => s.type === 'CARD').map((s) => s.id))
+  const cardSources = bank.sources.filter((source) => source.type === 'CARD')
+  const cardIds = new Set(cardSources.map((source) => source.id))
+  const unbilled = cardSources.filter((s) => !s.coveredThrough).map((s) => s.label)
   const data: Months = {}
   for (const item of bank.items) {
     if (!item.counted) continue
@@ -109,7 +118,7 @@ export function mergeBank(
       if (used.length) cards[month] = used
     }
   }
-  return { data, cards, covered, added: kept, dropped }
+  return { data, cards, covered, unbilled, added: kept, dropped }
 }
 
 const reasons: Record<string, { title: string; note: string }> = {
@@ -162,6 +171,8 @@ export function isWebUrl(value: string): boolean {
 
 export const isBankDisabled = (cause: unknown) =>
   cause instanceof ApiError && cause.code === 'BANK_LINK_DISABLED'
+export const isLinkMissing = (cause: unknown) =>
+  cause instanceof ApiError && cause.code === 'BANK_LINK_NOT_FOUND'
 export const needsReconnect = (cause: unknown) =>
   cause instanceof ApiError && cause.code === 'BANK_LINK_RECONNECT_REQUIRED'
 
@@ -174,6 +185,6 @@ export function bankErrorMessage(cause: unknown): string {
   if (cause.status === 504) return '은행 응답이 늦어 멈췄어요. 잠시 후 다시 시도해 주세요.'
   if (cause.status === 502)
     return '은행에서 내역을 모두 받지 못해 멈췄어요. 잠시 후 다시 시도해 주세요.'
-  if (cause.status === 404) return '연결을 찾지 못했어요. 다시 연결해 주세요.'
+  if (isLinkMissing(cause)) return '연결을 찾지 못했어요. 다시 연결해 주세요.'
   return '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.'
 }

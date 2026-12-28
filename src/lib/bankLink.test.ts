@@ -41,11 +41,13 @@ function item(
 }
 const account = (id: string) => ({
   id,
+  label: id,
   type: 'ACCOUNT' as const,
   coveredThrough: '2026-12-27',
 })
-const card = (id: string, coveredThrough: string) => ({
+const card = (id: string, coveredThrough: string | null) => ({
   id,
+  label: id,
   type: 'CARD' as const,
   coveredThrough,
 })
@@ -110,6 +112,21 @@ describe('card coverage', () => {
   it('uses the earliest date of several cards', () => {
     const sources = [account('A'), card('C', '2026-11-30'), card('D', '2026-10-31')]
     expect(cardCoverage({ ...golden, sources })).toBe('2026-10-31')
+  })
+
+  it('leaves out a card without a bill and names it', () => {
+    const result = mergeBank({ ...golden, sources: [...golden.sources, card('새 카드', null)] })
+    expect(result.covered).toBe('2026-11-30')
+    expect(result.unbilled).toEqual(['새 카드'])
+  })
+
+  it('has no card months when no card has a bill yet', () => {
+    const sources = [account('A'), account('B'), card('C', null)]
+    const items = golden.items.filter((row) => row.sourceId !== 'C')
+    const result = mergeBank({ ...golden, sources, items })
+    expect(result.covered).toBeUndefined()
+    expect(result.unbilled).toEqual(['C'])
+    expect(result.cards).toEqual({})
   })
 
   it('counts a month only when it is covered to its last day', () => {
@@ -261,7 +278,7 @@ describe('request helpers', () => {
       message('BANK_PROVIDER_TIMEOUT', 504),
       message('BANK_LINK_RECONNECT_REQUIRED', 409),
       message('BANK_LINK_DISABLED', 503),
-      message('NOT_FOUND', 404),
+      message('BANK_LINK_NOT_FOUND', 404),
       message('NETWORK_ERROR', 0),
       message('INTERNAL_ERROR', 500),
     ]

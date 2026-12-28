@@ -142,6 +142,9 @@ export default function Report({
   const cards = merged?.cards ?? data
   const cardRows = cards[monthKey] ?? []
   const covered = merged?.covered
+  /** 보고 있는 달의 말일까지 카드 내역이 없으면 그 마지막 날짜 */
+  const uncovered =
+    covered && covered < monthKey + '-' + monthLength(monthKey) ? covered : undefined
   const cardPrevious = cards[shiftMonth(monthKey, -1)]
   const actual = cardPrevious && total(cardPrevious)
   const summary = summarize(rows, days)
@@ -156,7 +159,9 @@ export default function Report({
   const items = used?.items ?? monthCandidates(cardRows, prior)
   const blocked =
     bank && !covered
-      ? '연결된 카드가 없어요'
+      ? merged?.unbilled.length
+        ? '연결된 카드에 아직 청구 내역이 없어요'
+        : '연결된 카드가 없어요'
       : bank && !used && !cardRows.length
         ? month + '월에 카드로 쓴 내역이 없어요'
         : undefined
@@ -248,16 +253,22 @@ export default function Report({
           }}
         />
       )}
-      {merged && covered && covered < monthKey + '-' + monthLength(monthKey) && (
+      {merged && (uncovered || merged.unbilled.length > 0) && (
         <div className="mb-panel report-notice" role="status">
           <span>
-            카드 내역은 <b>{dateTitle(covered)}까지</b>예요.{' '}
-            {merged.added
-              ? '그 뒤는 직접 더한 ' +
-                merged.added +
-                '건이에요.' +
-                (merged.dropped ? ' 날짜가 겹치는 ' + merged.dropped + '건은 뺐어요.' : '')
-              : '그 뒤에 카드로 쓴 돈은 CSV나 직접 입력으로 더해 주세요.'}
+            {merged.unbilled.length > 0 &&
+              merged.unbilled.join(', ') + '는 아직 청구 내역이 없어요. '}
+            {uncovered && (
+              <>
+                카드 내역은 <b>{dateTitle(uncovered)}까지</b>예요.{' '}
+                {merged.added
+                  ? '그 뒤는 직접 더한 ' +
+                    merged.added +
+                    '건이에요.' +
+                    (merged.dropped ? ' 날짜가 겹치는 ' + merged.dropped + '건은 뺐어요.' : '')
+                  : '그 뒤에 카드로 쓴 돈은 CSV나 직접 입력으로 더해 주세요.'}
+              </>
+            )}
           </span>
           <button className="mb-soft" onClick={() => setShow(true)}>
             카드 내역 더하기

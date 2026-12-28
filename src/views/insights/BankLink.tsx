@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { ApiError, request } from '../../lib/api'
+import { request } from '../../lib/api'
 import {
   bankErrorMessage,
   bankRange,
   excludedGroups,
   isBankDisabled,
+  isLinkMissing,
   isWebUrl,
   needsReconnect,
   returnMessage,
@@ -49,8 +50,11 @@ export function useBankLink({
       if (isBankDisabled(cause)) setDisabled(true)
       if (needsReconnect(cause))
         setLink((current) => current && { ...current, status: 'RECONNECT_REQUIRED' })
-      if (cause instanceof ApiError && cause.status === 404) setLink(null)
       setError(bankErrorMessage(cause))
+      if (isLinkMissing(cause)) {
+        setLink(null)
+        check()
+      }
     } finally {
       if (!signal.aborted) {
         setBusy(undefined)
@@ -122,7 +126,7 @@ export function useBankLink({
           method: 'DELETE',
         }).catch((cause) => {
           // 이미 없는 연결이면 끊긴 것이다.
-          if (!(cause instanceof ApiError && cause.status === 404)) throw cause
+          if (!isLinkMissing(cause)) throw cause
         })
         onUnlink()
         signal.throwIfAborted()
