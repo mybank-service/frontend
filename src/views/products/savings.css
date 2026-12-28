@@ -95,7 +95,7 @@
   font-size: 13px;
 }
 .savings-summary summary {
-  display: inline-block;
+  width: fit-content;
   min-height: 44px;
   padding: 12px 0;
   color: var(--brand);
