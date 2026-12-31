@@ -23,7 +23,7 @@
   padding: 28px 32px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
 }
 .legal-meta {
   display: flex;
@@ -119,9 +119,9 @@
 .legal-pending {
   margin: 0;
   padding: 14px 18px;
-  border: 1px dashed #c9b26a;
+  border: 1px dashed var(--accent);
   border-radius: 6px;
-  background: #fffaf0;
+  background: var(--accent-soft);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -135,7 +135,7 @@
   padding: 16px 18px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fbfcfb;
+  background: var(--surface-subtle);
 }
 .signup-agreements legend {
   padding: 0 4px;
@@ -143,7 +143,7 @@
   font-weight: 700;
 }
 .signup-agreements input[aria-invalid='true'] {
-  outline: 2px solid #c4473a;
+  outline: 2px solid var(--danger);
   outline-offset: 2px;
 }
 .signup-agreement {
@@ -194,6 +194,7 @@
 }
 .signup-notice-link a {
   color: var(--brand);
+  text-decoration: underline;
 }
 
 /* Account: agreement history */
@@ -266,6 +267,6 @@
   color: inherit;
 }
 .footer-links.footer-legal strong {
-  color: #3d5548;
+  color: var(--text-secondary);
   font-weight: 700;
 }

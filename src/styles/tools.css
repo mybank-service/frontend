@@ -63,9 +63,9 @@
   min-height: 22px;
   padding: 2px 8px;
   border-radius: 3px;
-  background: #fbf3dc;
-  color: #7a6420;
-  border: 1px solid #ecdca8;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border: 1px solid var(--accent-border);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -80,8 +80,8 @@
   display: inline-flex;
   padding: 3px 9px;
   border-radius: 3px;
-  background: #edf6f1;
-  color: #2b7263;
+  background: var(--surface-tint);
+  color: var(--success);
   font-size: 12px;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   white-space: nowrap;
@@ -107,9 +107,9 @@
   white-space: nowrap;
 }
 .tool-tabs a.active {
-  background: var(--brand);
+  background: var(--brand-fill);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 .tool-tabs a:not(.active):hover {
   color: var(--brand);
@@ -120,7 +120,7 @@
   align-items: flex-start;
   margin: 18px 0 24px;
   font-size: 13px;
-  color: #5c7063;
+  color: var(--muted-light);
 }
 .tool-disclaimer svg {
   margin-top: 4px;
@@ -136,7 +136,7 @@
   padding: 26px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
 }
 .tool-form > h2 {
   font-size: 18px;
@@ -197,22 +197,22 @@
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid #c9d5ce;
+  border: 1px solid var(--brand-border);
   border-radius: 4px;
   font-size: 14px;
-  color: #45564d;
+  color: var(--text-secondary);
   text-align: center;
   word-break: keep-all;
 }
 .tool-choice input:checked + span {
   border-color: var(--brand);
-  background: #eaf6f2;
+  background: var(--brand-soft);
   color: var(--brand-dark);
   font-weight: 650;
   box-shadow: inset 0 0 0 1px var(--brand);
 }
 .tool-choice input:focus-visible + span {
-  outline: 3px solid #8dbbb2;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 .tool-group {
@@ -235,9 +235,9 @@
 .tool-loan-row {
   margin: 12px 0;
   padding: 16px;
-  border: 1px solid #dfe8e3;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fafcfb;
+  background: var(--surface-subtle);
 }
 .tool-loan-row .bank-application-field:last-child {
   margin-bottom: 0;
@@ -264,7 +264,7 @@
   margin: -6px 0 16px;
   padding-left: 20px;
   font-size: 12px;
-  color: #aa463a;
+  color: var(--danger);
   line-height: 1.8;
 }
 .tool-result {
@@ -297,7 +297,7 @@
   gap: 6px 14px;
   margin: 20px 0 6px;
   font-size: 17px;
-  color: #34403b;
+  color: var(--brand-dark);
 }
 .tool-headline strong {
   font-size: 26px;
@@ -334,16 +334,16 @@
   vertical-align: top;
 }
 .tool-table thead th {
-  background: #f3f7f5;
-  border-top: 1px solid #c9d8cf;
+  background: var(--surface-soft);
+  border-top: 1px solid var(--brand-border);
   font-size: 13px;
   font-weight: 650;
-  color: #3d5248;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 .tool-table tbody th {
   font-weight: 500;
-  color: #45564d;
+  color: var(--text-secondary);
 }
 .tool-table td {
   font-variant-numeric: tabular-nums;
@@ -360,7 +360,7 @@
 .tool-statement tr.emphasis td {
   font-weight: 700;
   color: var(--brand-dark);
-  background: #f4f9f7;
+  background: var(--surface-muted);
 }
 .tool-schedule thead th:not(:first-child) {
   text-align: right;
@@ -372,7 +372,7 @@
   text-align: center !important;
   color: var(--muted);
   font-size: 12px;
-  background: #fafbfa;
+  background: var(--surface-subtle);
 }
 .tool-result > div > .button {
   margin-top: 12px;
@@ -390,7 +390,7 @@
 }
 .tool-explain p {
   font-size: 14px;
-  color: #3d4f46;
+  color: var(--text-secondary);
 }
 .tool-explain p + p {
   margin-top: 8px;
@@ -409,7 +409,7 @@
 .tool-chart-label {
   display: block;
   font-size: 12px;
-  color: #5b6d64;
+  color: var(--muted);
   margin-bottom: 4px;
 }
 .tool-chart-row svg {
@@ -438,7 +438,7 @@
   margin: 10px 0 0;
   padding: 0;
   font-size: 12px;
-  color: #45564d;
+  color: var(--text-secondary);
 }
 .tool-chart-legend li {
   display: inline-flex;
@@ -452,22 +452,26 @@
   border-radius: 2px;
 }
 .tool-swatch.principal {
-  background: #008577;
+  background: var(--chart-1);
 }
 .tool-swatch.interest {
-  background: #7fc7b6;
+  background: var(--chart-2);
 }
 .tool-swatch.extra {
-  background: #1f5149;
+  background: var(--chart-3);
 }
 .tool-swatch.tax {
-  background: repeating-linear-gradient(135deg, #7d8f86 0 2px, #e4ebe7 2px 6px);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--chart-hatch) 0 2px,
+    var(--chart-hatch-bg) 2px 6px
+  );
 }
 .tool-swatch.marker {
   width: 4px;
   height: 16px;
   border-radius: 0;
-  background: repeating-linear-gradient(180deg, #a75146 0 4px, transparent 4px 7px);
+  background: repeating-linear-gradient(180deg, var(--chart-mark) 0 4px, transparent 4px 7px);
 }
 .tool-chart-note,
 .tool-notice {
@@ -479,9 +483,9 @@
 .tool-notice {
   margin-top: 18px;
   padding: 12px 14px;
-  border: 1px solid #e3e9e5;
+  border: 1px solid var(--border);
   border-radius: 5px;
-  background: #fafbfa;
+  background: var(--surface-subtle);
 }
 .tool-concepts {
   margin-top: 40px;

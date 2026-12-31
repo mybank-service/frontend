@@ -338,7 +338,7 @@ function DailyChart({ daily, max }: { daily: OpsSummary['daily']; max: number })
         role="img"
         aria-label={`${daily.length}일 동안 접수 ${countText(received)}, 심사 결정 ${countText(decided)}. 하루 최대 ${countText(max)}. 날짜별 수치는 아래 표에 있습니다.`}
       >
-        <rect width={width} height={height} fill="#f2f6f4" />
+        <rect width={width} height={height} fill="var(--chart-plot)" />
         {daily.map((day, index) => (
           <g key={day.date}>
             <rect
@@ -346,14 +346,14 @@ function DailyChart({ daily, max }: { daily: OpsSummary['daily']; max: number })
               y={height - scale(day.received)}
               width={slot / 2 - 1}
               height={scale(day.received)}
-              fill="#008577"
+              fill="var(--chart-1)"
             />
             <rect
               x={index * slot + slot / 2}
               y={height - scale(day.decided)}
               width={slot / 2 - 1}
               height={scale(day.decided)}
-              fill="#7fc7b6"
+              fill="var(--chart-2)"
             />
           </g>
         ))}

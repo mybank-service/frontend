@@ -15,12 +15,12 @@
   border: 1px solid var(--danger-border);
   border-radius: var(--radius-sm);
   background: var(--danger-soft);
-  color: #7d3f33;
+  color: var(--danger);
   font-size: 14px;
   line-height: 1.7;
 }
 .tool-warnings strong {
-  color: #9b3f31;
+  color: var(--danger);
 }
 .account-plan-table tbody th small {
   display: block;
@@ -48,5 +48,5 @@
 .real-rate-message.negative {
   border-color: var(--danger-border);
   background: var(--danger-soft);
-  color: #7d3f33;
+  color: var(--danger);
 }

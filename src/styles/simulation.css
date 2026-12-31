@@ -23,7 +23,7 @@
 }
 .sim-panel {
   min-width: 0;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: 26px;
@@ -73,7 +73,7 @@
 }
 .sim-error {
   margin: 7px 0 0;
-  color: #aa463a;
+  color: var(--danger);
   font-size: 13px;
   line-height: 1.7;
 }
@@ -90,7 +90,7 @@
   color: var(--muted);
   font-size: 14px;
   text-align: center;
-  background: #fbfcfb;
+  background: var(--surface-subtle);
 }
 .sim-flash {
   display: flex;
@@ -98,10 +98,10 @@
   gap: 8px;
   margin: 0 0 18px;
   padding: 13px 16px;
-  border: 1px solid #cfe6dc;
+  border: 1px solid var(--border);
   border-radius: 5px;
-  background: #eef8f3;
-  color: #1f5149;
+  background: var(--surface-soft);
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -151,11 +151,11 @@
 }
 .sim-required {
   margin-left: 3px;
-  color: #b04a3c;
+  color: var(--danger);
   font-style: normal;
 }
 .sim-field input[aria-invalid='true'] {
-  border-color: #c4685a;
+  border-color: var(--danger);
 }
 .sim-check {
   display: flex;
@@ -198,7 +198,7 @@
 .sim-link-button {
   padding: 0;
   background: none;
-  color: #8a4b37;
+  color: var(--danger);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -221,7 +221,7 @@
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 5px;
-  background: #fff;
+  background: var(--surface);
   color: var(--muted);
   font-size: 14px;
   text-align: left;
@@ -243,13 +243,13 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #e5eeea;
+  background: var(--surface-tint);
   font-size: 13px;
   font-weight: 700;
 }
 .sim-steps .current .sim-step-number {
-  background: var(--brand);
-  color: #fff;
+  background: var(--brand-fill);
+  color: var(--on-brand);
 }
 .sim-repeat {
   display: flex;
@@ -271,7 +271,7 @@
   padding: 18px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fbfdfc;
+  background: var(--surface-subtle);
 }
 .sim-repeat-item > legend {
   padding: 0 6px;
@@ -317,12 +317,12 @@
   border: 1px solid var(--danger-border);
   border-radius: var(--radius-sm);
   background: var(--danger-soft);
-  color: #7d3f33;
+  color: var(--danger);
   font-size: 14px;
   line-height: 1.7;
 }
 .sim-warnings strong {
-  color: #9b3f31;
+  color: var(--danger);
 }
 .sim-summary {
   display: grid;
@@ -331,7 +331,7 @@
   margin: 0;
   border: 1px solid var(--border);
   border-radius: 7px;
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
 }
 .sim-summary.compact {
@@ -341,7 +341,7 @@
 .sim-summary > div {
   min-width: 0;
   padding: 18px 20px;
-  background: #fff;
+  background: var(--surface);
   /* Separators are drawn by each cell, so a short last row leaves no grey gap. */
   box-shadow:
     1px 0 0 var(--border),
@@ -383,7 +383,7 @@
 }
 .sim-action.tone-partial {
   border-color: var(--accent-border);
-  background: #fffdf7;
+  background: var(--surface-subtle);
 }
 .sim-action.tone-info {
   border-color: var(--border);
@@ -401,8 +401,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--brand-dark);
-  color: #fff;
+  background: var(--brand-deep);
+  color: var(--on-brand);
   font-weight: 700;
 }
 .sim-action-type {
@@ -425,7 +425,7 @@
   margin: 16px 0 0;
   padding: 14px 16px;
   border-radius: 5px;
-  background: #f7faf8;
+  background: var(--surface-subtle);
 }
 .sim-facts dt {
   color: var(--muted);
@@ -441,7 +441,7 @@
   margin-top: 14px;
   font-size: 14px;
   line-height: 1.8;
-  color: #3f4a46;
+  color: var(--text-secondary);
 }
 .sim-action .text-button {
   margin-top: 6px;
@@ -453,33 +453,33 @@
   align-items: center;
   gap: 4px;
   padding: 4px 9px;
-  border: 1px solid #d7e9de;
+  border: 1px solid var(--border);
   border-radius: 4px;
-  background: #edf6f1;
-  color: #2b7263;
+  background: var(--surface-tint);
+  color: var(--success);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
 .sim-badge.tone-partial {
-  border-color: #f0dcae;
-  background: #fff6e2;
-  color: #8a5a07;
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
 }
 .sim-badge.tone-info {
-  border-color: #dde4e1;
-  background: #f4f6f5;
-  color: #55635d;
+  border-color: var(--border);
+  background: var(--surface-muted);
+  color: var(--muted);
 }
 .sim-badge.tone-warn {
-  border-color: #efd4cb;
-  background: #fff3ef;
-  color: #9b3f31;
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 .sim-badge.tone-done {
-  border-color: #cddff0;
-  background: #eef5fb;
-  color: #2d5a80;
+  border-color: var(--info-border);
+  background: var(--info-soft);
+  color: var(--info);
 }
 
 /* 막대그래프 */
@@ -492,7 +492,7 @@
   height: 40px;
   border-radius: 5px;
   overflow: hidden;
-  background: #f1f4f2;
+  background: var(--surface-soft);
 }
 .sim-chart-caption {
   margin-top: 8px;
@@ -548,7 +548,7 @@
   padding: 22px 24px;
   border-radius: 7px;
   background: var(--surface-soft);
-  border: 1px solid #d5e9e0;
+  border: 1px solid var(--border);
 }
 .sim-next > div {
   flex: 1 1 360px;
@@ -561,7 +561,7 @@
   margin-top: 6px;
   font-size: 14px;
   line-height: 1.7;
-  color: #4d5e57;
+  color: var(--muted);
 }
 
 /* 표 */
@@ -599,16 +599,16 @@
   font-variant-numeric: tabular-nums;
 }
 .sim-table tr.is-warning {
-  background: #fff7f4;
+  background: var(--danger-soft);
 }
 .sim-in {
-  color: #1f6b5b;
+  color: var(--success);
 }
 .sim-out {
-  color: #9b3f31;
+  color: var(--danger);
 }
 .sim-missed {
-  color: #9b3f31;
+  color: var(--danger);
   font-weight: 650;
 }
 .sim-kind {
@@ -649,13 +649,13 @@
   gap: 18px 40px;
   padding: 22px 26px;
   border-radius: 8px;
-  background: var(--brand-dark);
-  color: #fff;
+  background: var(--brand-deep);
+  color: var(--on-brand);
 }
 .sim-clock-date span {
   display: block;
   font-size: 13px;
-  color: #cfe6dd;
+  color: var(--on-brand-muted);
 }
 .sim-clock-date strong {
   display: block;
@@ -672,7 +672,7 @@
 }
 .sim-clock-facts dt {
   font-size: 12px;
-  color: #cfe6dd;
+  color: var(--on-brand-muted);
 }
 .sim-clock-facts dd {
   margin: 3px 0 0;
@@ -701,9 +701,9 @@
 .sim-processed {
   margin-top: 16px;
   padding: 16px 18px;
-  border: 1px solid #cfe6dc;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: #f3faf6;
+  background: var(--surface-soft);
   font-size: 14px;
 }
 .sim-processed-head {
@@ -726,7 +726,7 @@
   gap: 8px;
 }
 .sim-processed li.is-warning {
-  color: #9b3f31;
+  color: var(--danger);
   font-weight: 650;
 }
 .sim-processed .sim-missed {
@@ -744,7 +744,7 @@
   color: var(--muted);
 }
 .sim-icon-button:hover {
-  background: #e3efe9;
+  background: var(--success-soft);
   color: var(--brand-dark);
 }
 .sim-upcoming,
@@ -778,7 +778,7 @@
   border: 1px solid var(--danger-border);
   border-radius: var(--radius-xs);
   background: var(--danger-soft);
-  color: #7d3f33;
+  color: var(--danger);
 }
 .sim-open-group h3 {
   margin: 18px 0 8px;
@@ -799,7 +799,7 @@
   padding: 11px 36px 11px 14px;
   border: 1px solid var(--border);
   border-radius: 5px;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   font-size: 13px;
   line-height: 1.6;
@@ -907,9 +907,9 @@
   justify-content: space-between;
   gap: 16px 24px;
   padding: 22px 24px;
-  border: 1px solid #efd4cb;
+  border: 1px solid var(--danger-border);
   border-radius: 7px;
-  background: #fffaf8;
+  background: var(--surface-subtle);
 }
 .sim-danger-zone > div {
   flex: 1 1 360px;
@@ -920,7 +920,7 @@
 }
 .sim-danger-zone p {
   margin-top: 6px;
-  color: #6e5a53;
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -987,7 +987,7 @@
 .sim-gap.is-warning {
   border: 1px solid var(--danger-border);
   background: var(--danger-soft);
-  color: #8a3b2e;
+  color: var(--danger);
 }
 
 @media (max-width: 1100px) {

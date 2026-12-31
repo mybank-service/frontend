@@ -81,7 +81,7 @@
   min-width: 0;
 }
 .youth-page .bank-application-field > input[aria-invalid='true'] {
-  border-color: #b15a4d;
+  border-color: var(--danger);
 }
 .youth-submit {
   margin-top: 8px;

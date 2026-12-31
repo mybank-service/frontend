@@ -21,6 +21,7 @@ import { calculatorInfo, calculatorKinds } from './lib/learning'
 import type { MatchMemory } from './lib/savingsMatch'
 import { documentTitle, notFoundTitle, routeTitle } from './lib/pageTitle'
 import { scrollToElementWhenReady } from './lib/scroll'
+import { chooseTheme, currentTheme } from './lib/theme'
 import RouteErrorBoundary from './components/RouteErrorBoundary'
 // The home screen stays in the entry chunk; every other screen loads with its route.
 const GuidePage = lazy(() => import('./views/GuidePage'))
@@ -113,7 +114,7 @@ function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
   })
   const { data, bank, merged } = report
   const flow = useMemo(() => saveFlow({ data, bank, merged }), [data, bank, merged])
-  const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
+  const [dark, setDark] = useState(() => currentTheme() === 'dark')
   const { user, ready, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
@@ -193,11 +194,7 @@ function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
     menuButton.current?.focus()
   }
   return (
-    <div
-      className={
-        'bank-site modern' + (reporting ? ' reports' : '') + (dark && reporting ? ' night' : '')
-      }
-    >
+    <div className={'bank-site modern' + (reporting ? ' reports' : '')}>
       <a className="skip-link" href="#main">
         본문 바로가기
       </a>
@@ -230,14 +227,15 @@ function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
             </NavLink>
           </nav>
           <div className="user-tools">
-            {reporting && (
-              <button
-                aria-label={dark ? '라이트 모드' : '다크 모드'}
-                onClick={() => setDark(!dark)}
-              >
-                <AppIcon name={dark ? 'sun' : 'moon'} size={21} />
-              </button>
-            )}
+            <button
+              aria-label={dark ? '라이트 모드' : '다크 모드'}
+              onClick={() => {
+                chooseTheme(dark ? 'light' : 'dark')
+                setDark(!dark)
+              }}
+            >
+              <AppIcon name={dark ? 'sun' : 'moon'} size={21} />
+            </button>
             <Link to={user ? '/account' : loginPath(location)}>{user ? '내 정보' : '로그인'}</Link>
             <button
               className="all-menu-button"

@@ -10,9 +10,9 @@
   align-items: center;
   padding: 4px 9px;
   border-radius: 4px;
-  border: 1px solid #cfe6da;
-  background: #e7f5ee;
-  color: #276b57;
+  border: 1px solid var(--success-border);
+  background: var(--success-soft);
+  color: var(--success);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -39,7 +39,7 @@
   padding: 16px 18px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #f8faf8;
+  background: var(--surface-subtle);
 }
 .loan-acknowledgements legend {
   padding: 0 6px;
@@ -134,9 +134,9 @@
   background: var(--surface-soft);
 }
 .loan-tabs button[aria-selected='true'] {
-  background: var(--brand-dark);
+  background: var(--brand-deep);
   border-color: var(--brand-dark);
-  color: white;
+  color: var(--on-brand);
 }
 .loan-tab-panel {
   padding: 20px 0;
@@ -146,15 +146,15 @@
   align-items: flex-start;
   gap: 10px;
   padding: 14px 18px;
-  border: 1px solid #cfe6da;
+  border: 1px solid var(--success-border);
   border-radius: 6px;
-  background: #e7f5ee;
-  color: #276b57;
+  background: var(--success-soft);
+  color: var(--success);
 }
 .loan-reconciliation.is-unbalanced {
-  border-color: #efdcd6;
-  background: #fff5f1;
-  color: #ae594b;
+  border-color: var(--border);
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 .loan-reconciliation p {
   margin: 2px 0 0;
@@ -167,13 +167,13 @@
 .status-badge.repaying,
 .status-badge.agreed,
 .status-badge.executed {
-  color: #1f6f78;
-  background: #e5f3f4;
+  color: var(--brand);
+  background: var(--brand-soft);
 }
 .status-badge.withdrawn {
-  color: #5d6763;
-  border-color: #dfe5e2;
-  background: #f3f5f4;
+  color: var(--muted);
+  border-color: var(--border);
+  background: var(--surface-soft);
 }
 .bank-loan-table-wrap {
   margin-top: 6px;

@@ -1,7 +1,7 @@
 /* 전략 저장·목록·비교(R10). simulation.css의 청록(#008577)·짙은 녹색(#1f5149) 구성을 그대로 쓴다. */
 .strategy-save {
   margin-top: 28px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: 24px 26px;
@@ -65,7 +65,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
   gap: 14px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: 18px 20px;
@@ -120,7 +120,7 @@
   font-weight: 700;
 }
 .strategy-delta.down {
-  color: #aa463a;
+  color: var(--danger);
   font-weight: 700;
 }
 .strategy-compare-columns {

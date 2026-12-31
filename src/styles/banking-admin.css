@@ -2,30 +2,30 @@
   margin-bottom: 8px;
 }
 .button.button-danger {
-  background: #b04a3c;
-  color: #fff;
+  background: var(--danger-fill);
+  color: var(--on-brand);
 }
 .button.button-danger:hover:not(:disabled) {
-  background: #963b2f;
+  background: var(--danger-fill-hover);
 }
 .button.button-danger-outline {
-  background: #fff;
-  color: #a1443a;
-  border-color: #e3c4ba;
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger-border);
 }
 .button.button-danger-outline:hover:not(:disabled) {
-  border-color: #b04a3c;
-  background: #fff7f4;
+  border-color: var(--danger);
+  background: var(--danger-soft);
 }
 .status-badge.active {
-  color: #1f6b5b;
-  background: #e8f5ef;
-  border-color: #cfe6da;
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: var(--success-border);
 }
 .status-badge.inactive {
-  color: #5d6762;
-  background: #f1f3f2;
-  border-color: #dbe0dd;
+  color: var(--muted);
+  background: var(--surface-tint);
+  border-color: var(--border);
 }
 .bank-admin-list-heading {
   flex-wrap: wrap;
@@ -34,7 +34,7 @@
 .bank-admin-filter {
   display: inline-flex;
   flex-shrink: 0;
-  border: 1px solid #c9d6cf;
+  border: 1px solid var(--brand-border);
   border-radius: 5px;
   overflow: hidden;
 }
@@ -44,16 +44,16 @@
   gap: 6px;
   min-height: 42px;
   padding: 8px 15px;
-  background: #fff;
-  color: #4c5d55;
+  background: var(--surface);
+  color: var(--muted);
   font-size: 13px;
 }
 .bank-admin-filter button + button {
-  border-left: 1px solid #c9d6cf;
+  border-left: 1px solid var(--brand-border);
 }
 .bank-admin-filter button[aria-pressed='true'] {
-  background: var(--brand);
-  color: #fff;
+  background: var(--brand-fill);
+  color: var(--on-brand);
   font-weight: 600;
 }
 .bank-admin-filter span {
@@ -74,15 +74,15 @@
 }
 .bank-admin-inactive-row td,
 .bank-admin-inactive-row .bank-product-cell a {
-  color: #66716b;
+  color: var(--muted-light);
 }
 .bank-admin-current-tag {
   display: inline-block;
   margin-left: 8px;
   padding: 2px 7px;
   border-radius: 3px;
-  background: var(--brand);
-  color: #fff;
+  background: var(--brand-fill);
+  color: var(--on-brand);
   font-size: 11px;
   font-weight: 600;
   vertical-align: 2px;
@@ -93,16 +93,16 @@
   gap: 10px;
   margin: 0 0 22px;
   padding: 16px 20px;
-  border: 1px solid #cfe6da;
+  border: 1px solid var(--success-border);
   border-radius: 6px;
-  background: #eef8f3;
+  background: var(--surface-soft);
   color: var(--brand-dark);
   font-size: 14px;
   line-height: 1.7;
   outline: none;
 }
 .bank-admin-success:focus-visible {
-  outline: 3px solid #8dbbb2;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 .bank-admin-success > svg {
@@ -118,9 +118,9 @@
 .bank-admin-form {
   min-width: 0;
   padding: 28px 30px 30px;
-  border: 1px solid #d1ded6;
+  border: 1px solid var(--success-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
 }
 .bank-admin-form section + section {
   margin-top: 30px;
@@ -142,7 +142,7 @@
 .bank-admin-form-title span {
   padding: 3px 9px;
   border-radius: 3px;
-  background: #eaf5f1;
+  background: var(--brand-soft);
   color: var(--brand);
   font-size: 12px;
   font-weight: 600;
@@ -164,15 +164,15 @@
   line-height: 1.7;
 }
 .bank-admin-textarea[aria-invalid='true'] {
-  border-color: #b15a4d;
+  border-color: var(--danger);
 }
 .bank-admin-changed {
   display: inline-block;
   margin-left: 8px;
   padding: 1px 7px;
   border-radius: 3px;
-  background: #fff3d6;
-  color: #7a5a12;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
   font-size: 11px;
   font-weight: 600;
   vertical-align: 1px;
@@ -185,7 +185,7 @@
 .bank-admin-range legend {
   margin-bottom: 12px;
   padding: 0;
-  color: #50685b;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 650;
 }
@@ -205,10 +205,10 @@
   align-items: center;
   min-height: 49px;
   padding: 11px 13px;
-  border: 1px dashed #c9d5ce;
+  border: 1px dashed var(--brand-border);
   border-radius: 4px;
-  background: #f7faf8;
-  color: #3c4a43;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
   font-size: 15px;
 }
 .bank-admin-error-summary ul {
@@ -221,7 +221,7 @@
 .bank-admin-error-summary button {
   padding: 2px 0;
   background: none;
-  color: #8a4b37;
+  color: var(--danger);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -230,7 +230,7 @@
   padding: 24px 26px;
   border-radius: 8px;
   background: var(--surface-soft);
-  color: #4c5d55;
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.85;
 }
@@ -258,16 +258,16 @@
 .bank-admin-base-terms {
   margin: 0 0 18px;
   padding: 4px 16px;
-  border: 1px solid #dbe8e1;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
 }
 .bank-admin-base-terms > div {
   display: grid;
   grid-template-columns: 82px minmax(0, 1fr);
   gap: 10px;
   padding: 10px 0;
-  border-bottom: 1px solid #edf2ef;
+  border-bottom: 1px solid var(--surface);
 }
 .bank-admin-base-terms > div:last-child {
   border-bottom: 0;
@@ -284,7 +284,7 @@
 .bank-admin-summary {
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
 }
 .bank-admin-summary-heading {
@@ -369,7 +369,7 @@
   padding: 22px 26px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fbfcfb;
+  background: var(--surface-subtle);
 }
 .bank-admin-actions > div {
   display: flex;
@@ -431,7 +431,7 @@
   gap: 10px;
   padding: 16px 26px;
   border-top: 1px solid var(--border);
-  background: #fafcfb;
+  background: var(--surface-subtle);
 }
 .bank-confirm-summary {
   margin: 0;
@@ -463,8 +463,8 @@
   margin-top: 16px;
   padding: 14px 16px;
   border-radius: 5px;
-  background: #fff8e8;
-  color: #6f5418;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
   font-size: 13px;
   line-height: 1.75;
 }
@@ -502,13 +502,13 @@
   overflow-wrap: anywhere;
 }
 .bank-change-list del {
-  color: #6f7a74;
-  text-decoration-color: #b15a4d;
+  color: var(--muted-light);
+  text-decoration-color: var(--danger);
 }
 .bank-change-list ins {
   padding: 0 5px;
   border-radius: 3px;
-  background: #e6f4ee;
+  background: var(--success-soft);
   color: var(--brand-dark);
   font-weight: 650;
   text-decoration: none;
@@ -516,12 +516,12 @@
 .bank-confirm-effects {
   margin: 16px 0 0;
   padding-left: 18px;
-  color: #4a5a52;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.8;
 }
 .bank-confirm-effects strong {
-  color: #9a3f33;
+  color: var(--danger);
 }
 .bank-confirm-acknowledge {
   display: flex;
@@ -529,10 +529,10 @@
   gap: 10px;
   margin-top: 18px;
   padding: 14px 16px;
-  border: 1px solid #e3c4ba;
+  border: 1px solid var(--danger-border);
   border-radius: 5px;
-  background: #fff7f4;
-  color: #7c3a30;
+  background: var(--danger-soft);
+  color: var(--danger);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.7;

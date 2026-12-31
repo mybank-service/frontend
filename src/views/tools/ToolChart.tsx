@@ -23,16 +23,16 @@ function TaxPattern({ id }: { id: string }) {
   return (
     <defs>
       <pattern id={id} width="10" height="10" patternUnits="userSpaceOnUse">
-        <rect width="10" height="10" fill="#e4ebe7" />
-        <path d="M0 10 10 0" stroke="#7d8f86" strokeWidth="2" />
+        <rect width="10" height="10" fill="var(--chart-hatch-bg)" />
+        <path d="M0 10 10 0" stroke="var(--chart-hatch)" strokeWidth="2" />
       </pattern>
     </defs>
   )
 }
 const toneFill: Record<Exclude<Tone, 'tax'>, string> = {
-  principal: '#008577',
-  interest: '#7fc7b6',
-  extra: '#1f5149',
+  principal: 'var(--chart-1)',
+  interest: 'var(--chart-2)',
+  extra: 'var(--chart-3)',
 }
 
 /**
@@ -80,7 +80,7 @@ export function StackedBars({
               aria-label={`${row.label}: ${description}`}
             >
               <TaxPattern id={patternId} />
-              <rect width={WIDTH} height={HEIGHT} fill="#f2f6f4" />
+              <rect width={WIDTH} height={HEIGHT} fill="var(--chart-plot)" />
               {row.segments.map((segment, index) => (
                 <rect
                   key={segment.label}
@@ -96,7 +96,7 @@ export function StackedBars({
                   x2={Math.min(WIDTH, (row.marker.value / row.max) * WIDTH)}
                   y1="0"
                   y2={HEIGHT}
-                  stroke="#a75146"
+                  stroke="var(--chart-mark)"
                   strokeWidth="4"
                   strokeDasharray="6 4"
                   vectorEffect="non-scaling-stroke"
@@ -148,7 +148,7 @@ export function ScheduleChart({
         role="img"
         aria-label={`1회차부터 ${schedule.length}회차까지 회차별 납입액. 가장 큰 납입액 ${wonText(maxPayment)}. 회차별 금액은 아래 상환 일정 표에 있습니다.`}
       >
-        <rect width={width} height={height} fill="#f2f6f4" />
+        <rect width={width} height={height} fill="var(--chart-plot)" />
         {schedule.map((row, index) => {
           const principal = scale(row.principal)
           const interest = scale(row.interest)
@@ -159,14 +159,14 @@ export function ScheduleChart({
                 y={height - principal}
                 width={bar - 2}
                 height={principal}
-                fill="#008577"
+                fill="var(--chart-1)"
               />
               <rect
                 x={index * bar + 1}
                 y={height - principal - interest}
                 width={bar - 2}
                 height={interest}
-                fill="#7fc7b6"
+                fill="var(--chart-2)"
               />
             </g>
           )

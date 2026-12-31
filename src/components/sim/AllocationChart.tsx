@@ -3,7 +3,13 @@ import { won } from '../../lib/format'
 import type { AllocationSegment } from '../../lib/strategy'
 import '../../styles/simulation.css'
 
-const allocatedColors = ['#008577', '#1f5149', '#3fa595', '#6e9c4f', '#2c7a8c']
+const allocatedColors = [
+  'var(--chart-1)',
+  'var(--chart-3)',
+  'var(--chart-2)',
+  'var(--chart-4)',
+  'var(--chart-5)',
+]
 
 /** Horizontal bar of the monthly plan with a legend and a table carrying the same numbers. */
 export default function AllocationChart({ segments }: { segments: AllocationSegment[] }) {
@@ -21,7 +27,7 @@ export default function AllocationChart({ segments }: { segments: AllocationSegm
       segment.kind === 'allocated'
         ? allocatedColors[allocatedIndex++ % allocatedColors.length]
         : segment.kind === 'unallocated'
-          ? '#cfe6de'
+          ? 'var(--chart-rest)'
           : `url(#${id}-hatch)`
     const bar = { ...segment, x, width, fill }
     x += width
@@ -51,8 +57,8 @@ export default function AllocationChart({ segments }: { segments: AllocationSegm
             patternUnits="userSpaceOnUse"
             patternTransform="rotate(45)"
           >
-            <rect width="10" height="10" fill="#fbebe6" />
-            <line x1="0" y1="0" x2="0" y2="10" stroke="#b04a3c" strokeWidth="4" />
+            <rect width="10" height="10" fill="var(--danger-soft)" />
+            <line x1="0" y1="0" x2="0" y2="10" stroke="var(--chart-mark)" strokeWidth="4" />
           </pattern>
         </defs>
         {bars.map((bar) => (
@@ -64,7 +70,7 @@ export default function AllocationChart({ segments }: { segments: AllocationSegm
             x2={boundary}
             y1="0"
             y2="40"
-            stroke="#252b2a"
+            stroke="var(--text)"
             strokeWidth="3"
             strokeDasharray="6 4"
             vectorEffect="non-scaling-stroke"

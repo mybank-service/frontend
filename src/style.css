@@ -89,7 +89,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #8dbbb2;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
 .content-width {
@@ -106,8 +106,8 @@ summary:focus-visible {
   left: 20px;
   top: -100px;
   z-index: 100;
-  background: var(--brand-dark);
-  color: #fff;
+  background: var(--brand-deep);
+  color: var(--on-brand);
   padding: 14px 20px;
 }
 .skip-link:focus {
@@ -140,7 +140,7 @@ summary:focus-visible {
 .bank-simulation {
   font-size: 12px;
   letter-spacing: -0.01em;
-  color: #748278;
+  color: var(--muted-light);
 }
 .bank-utility > div {
   display: flex;
@@ -229,7 +229,7 @@ summary:focus-visible {
   align-items: center;
   gap: 9px;
   background: transparent;
-  color: #323d38;
+  color: var(--brand-dark);
   min-height: 44px;
   padding: 8px 0 8px 10px;
 }
@@ -263,7 +263,7 @@ summary:focus-visible {
   min-width: 44px;
   min-height: 44px;
   background: none;
-  color: #34483f;
+  color: var(--text-secondary);
 }
 .all-menu-grid {
   display: grid;
@@ -281,7 +281,7 @@ summary:focus-visible {
   font-size: 14px;
   min-height: 42px;
   padding-block: 10px;
-  color: #59665f;
+  color: var(--muted);
 }
 .all-menu-grid a:hover {
   text-decoration: underline;
@@ -298,7 +298,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: flex-end;
   gap: 9px;
-  color: #8a928e;
+  color: var(--muted-light);
   font-size: 12px;
 }
 .bank-breadcrumb a {
@@ -369,12 +369,12 @@ summary:focus-visible {
 }
 .button-primary,
 .button-dark {
-  background: var(--brand);
-  color: #fff;
+  background: var(--brand-fill);
+  color: var(--on-brand);
 }
 .button-primary:hover:not(:disabled),
 .button-dark:hover:not(:disabled) {
-  background: var(--brand-hover);
+  background: var(--brand-fill-hover);
 }
 .button-outline {
   background: var(--surface);
@@ -398,7 +398,7 @@ summary:focus-visible {
   align-items: center;
   gap: 7px;
   min-height: 40px;
-  color: #50635a;
+  color: var(--muted);
   font-size: 13px;
   background: none;
   padding: 5px 0;
@@ -501,14 +501,14 @@ summary:focus-visible {
   font-weight: 600;
 }
 .status-badge.rejected {
-  color: #ae594b;
-  border-color: #efdcd6;
-  background: #fff5f1;
+  color: var(--danger);
+  border-color: var(--border);
+  background: var(--danger-soft);
 }
 .status-badge.approved,
 .status-badge.paid_off {
-  color: #276b57;
-  background: #e7f5ee;
+  color: var(--success);
+  background: var(--success-soft);
 }
 .product-grid {
   display: grid;
@@ -561,15 +561,15 @@ textarea {
   min-height: 49px;
   padding: 12px 14px;
   color: var(--text);
-  border: 1px solid #cdd7d1;
+  border: 1px solid var(--brand-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--surface);
   outline: none;
   font-size: 15px;
 }
 input::placeholder {
   font-weight: 400;
-  color: #a0a8a3;
+  color: var(--muted-light);
 }
 input:focus,
 select:focus,
@@ -632,7 +632,7 @@ input:where([type='radio']) {
   border: 1px solid var(--border);
   border-radius: 6px;
   overflow: hidden;
-  background: #fafcfb;
+  background: var(--surface-subtle);
 }
 .progress-steps li {
   position: relative;
@@ -641,22 +641,22 @@ input:where([type='radio']) {
   align-items: center;
   gap: 12px;
   min-height: 70px;
-  color: #8a958e;
+  color: var(--muted-light);
   font-size: 14px;
 }
 .progress-steps li + li {
   border-left: 1px solid var(--border);
 }
 .progress-steps .current {
-  background: var(--brand);
-  color: #fff;
+  background: var(--brand-fill);
+  color: var(--on-brand);
   font-weight: 600;
 }
 .step-number {
   font-size: 13px;
   display: grid;
   place-items: center;
-  border: 1px solid #cdd8d1;
+  border: 1px solid var(--brand-border);
   border-radius: 50%;
   width: 28px;
   height: 28px;
@@ -666,15 +666,15 @@ input:where([type='radio']) {
   border-color: #ffffff70;
 }
 .complete .step-number {
-  background: #e5f1ea;
+  background: var(--success-soft);
   color: var(--brand);
-  border-color: #cee2d7;
+  border-color: var(--success-border);
 }
 .complete {
   color: var(--brand-dark) !important;
 }
 .bank-footer {
-  background: #f7f9f7;
+  background: var(--surface-muted);
   border-top: 1px solid var(--border);
 }
 .footer-links {
@@ -683,13 +683,13 @@ input:where([type='radio']) {
   flex-wrap: wrap;
   gap: 22px;
   min-height: 60px;
-  border-bottom: 1px solid #e4e9e5;
+  border-bottom: 1px solid var(--border);
   font-size: 13px;
-  color: #647268;
+  color: var(--muted-light);
 }
 .footer-links a:first-child {
   font-weight: 600;
-  color: #3d5548;
+  color: var(--text-secondary);
 }
 .footer-links a:hover {
   color: var(--brand);
@@ -767,8 +767,8 @@ input:where([type='radio']) {
   gap: 6px;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: var(--brand-dark);
-  color: #f4f8f6;
+  background: var(--brand-deep);
+  color: var(--on-brand);
   font-size: 12px;
   font-weight: 650;
   margin-bottom: 18px;
@@ -814,7 +814,7 @@ input:where([type='radio']) {
   width: 248px;
   height: 248px;
   border-radius: 50%;
-  background: #dcece5;
+  background: var(--border);
 }
 .haedam-hero-stage::after {
   content: '';
@@ -822,7 +822,7 @@ input:where([type='radio']) {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #f5e4bc;
+  background: var(--accent-border);
   top: 14px;
   right: 12px;
 }
@@ -855,7 +855,7 @@ input:where([type='radio']) {
 }
 .quick-panel-title > span {
   font-size: 12px;
-  color: #748278;
+  color: var(--muted-light);
 }
 .quick-primary {
   display: grid;
@@ -870,11 +870,11 @@ input:where([type='radio']) {
   align-items: flex-start;
   padding: 23px 18px;
   border-radius: 8px;
-  background: var(--brand);
-  color: #fff;
+  background: var(--brand-fill);
+  color: var(--on-brand);
 }
 .quick-primary > a + a {
-  background: #3d514a;
+  background: var(--brand-deep);
 }
 .quick-primary strong {
   font-size: 23px;
@@ -884,7 +884,7 @@ input:where([type='radio']) {
 .quick-primary span {
   margin-top: 8px;
   font-size: 12px;
-  color: #d4e8e2;
+  color: var(--on-brand-muted);
 }
 .quick-primary a:hover {
   filter: brightness(0.96);
@@ -902,19 +902,19 @@ input:where([type='radio']) {
   justify-content: center;
   gap: 13px;
   min-height: 88px;
-  color: #5b7669;
+  color: var(--muted-light);
 }
 .quick-secondary span {
   font-size: 13px;
-  color: #45564b;
+  color: var(--text-secondary);
 }
 .home-shortcuts {
   margin-top: 30px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: #f6f8f6;
-  border-top: 1px solid #edf0ec;
-  border-bottom: 1px solid #edf0ec;
+  background: var(--surface-muted);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   padding: 25px 0;
 }
 .home-shortcuts a {
@@ -925,7 +925,7 @@ input:where([type='radio']) {
   gap: 7px;
 }
 .home-shortcuts a + a {
-  border-left: 1px solid #dfe6df;
+  border-left: 1px solid var(--border);
 }
 .home-shortcuts strong {
   font-size: 17px;
@@ -933,13 +933,13 @@ input:where([type='radio']) {
 }
 .home-shortcuts span {
   font-size: 12px;
-  color: #889389;
+  color: var(--muted-light);
 }
 .home-shortcuts svg {
   position: absolute;
   right: 22px;
   top: 8px;
-  color: #829286;
+  color: var(--muted-light);
 }
 .home-shortcuts a:hover strong {
   color: var(--brand);
@@ -957,7 +957,7 @@ input:where([type='radio']) {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: 1px solid #445b4e;
+  border-top: 1px solid var(--brand-hover);
 }
 .bank-notice-board li a {
   display: flex;
@@ -965,8 +965,8 @@ input:where([type='radio']) {
   align-items: center;
   gap: 12px;
   padding: 15px 0;
-  border-bottom: 1px solid #edf0ec;
-  color: #718075;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-light);
   font-size: 13px;
   min-height: 49px;
 }
@@ -985,11 +985,11 @@ input:where([type='radio']) {
 }
 .home-help-panel h2 {
   font-size: 20px;
-  color: #4d3710;
+  color: var(--text-secondary);
 }
 .home-help-panel p {
   font-size: 13px;
-  color: #6f5829;
+  color: var(--accent-dark);
   margin-top: 10px;
 }
 .home-help-panel .text-button {
@@ -1064,7 +1064,7 @@ input:where([type='radio']) {
 }
 .auth-information {
   padding: 42px 50px;
-  background: #f6faf7;
+  background: var(--surface-muted);
   border-left: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -1076,20 +1076,20 @@ input:where([type='radio']) {
   place-items: center;
   width: 64px;
   height: 64px;
-  background: #e3f0e8;
+  background: var(--success-soft);
   border-radius: 50%;
-  color: #4c937b;
+  color: var(--brand);
   margin-bottom: 22px;
 }
 .auth-information h2 {
   font-size: 25px;
   font-weight: 500;
-  color: #426953;
+  color: var(--success);
   line-height: 1.5;
 }
 .auth-information p {
   font-size: 14px;
-  color: #61796a;
+  color: var(--muted-light);
   margin-top: 15px;
   line-height: 1.9;
 }
@@ -1097,24 +1097,24 @@ input:where([type='radio']) {
   list-style: none;
   padding: 0;
   margin: 24px 0 22px;
-  color: #6a8372;
+  color: var(--muted-light);
   font-size: 13px;
   line-height: 2.1;
 }
 .auth-information li::before {
   content: '✓';
   margin-right: 9px;
-  color: #7caa90;
+  color: var(--muted-light);
 }
 .auth-bottom-notice {
   display: flex;
   gap: 12px;
   align-items: flex-start;
   margin-top: 23px;
-  color: #8c9b91;
+  color: var(--muted-light);
   font-size: 12px;
   padding: 17px 20px;
-  background: #fafbf9;
+  background: var(--surface-subtle);
   border-radius: 5px;
 }
 .guide-index {
@@ -1123,7 +1123,7 @@ input:where([type='radio']) {
   border-bottom: 1px solid var(--border);
   padding: 0 0 18px;
   font-size: 14px;
-  color: #597b67;
+  color: var(--muted-light);
 }
 .guide-index a:hover {
   color: var(--brand);
@@ -1186,15 +1186,15 @@ input:where([type='radio']) {
   padding: 28px;
   background: var(--surface-soft);
   border-radius: 6px;
-  color: #5c9277;
+  color: var(--brand);
 }
 .guide-safety strong {
   font-size: 17px;
-  color: #365d46;
+  color: var(--brand-hover);
 }
 .guide-safety p {
   margin-top: 10px;
-  color: #748f7d;
+  color: var(--muted-light);
   font-size: 14px;
 }
 .guide-bullets {
@@ -1390,10 +1390,10 @@ input:where([type='radio']) {
     border-left: 0;
   }
   .home-shortcuts a:nth-child(2n) {
-    border-left: 1px solid #dfe6df;
+    border-left: 1px solid var(--border);
   }
   .home-shortcuts a:nth-child(n + 3) {
-    border-top: 1px solid #dfe6df;
+    border-top: 1px solid var(--border);
   }
   .home-bottom-grid {
     grid-template-columns: 1fr;

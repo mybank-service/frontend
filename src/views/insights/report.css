@@ -2,19 +2,18 @@
   --paper: #fff;
   --canvas: #f5f7fa;
   --ink: #182432;
-  --secondary: #637183;
-  --quiet: #718094;
+  --secondary: #536174;
+  --quiet: #5c6c80;
   --hair: #e6ebef;
   --tint: #e4f7f1;
-  --tone: #007d68;
+  --tone: #007864;
   --plot: #00aa8d;
   --compare: #b4c0cf;
-  --action: #008773;
+  --action: #00806d;
   --mint: #def6ee;
   --mist: #f2f5f8;
 }
-.modern.night {
-  color-scheme: dark;
+:root[data-theme='dark'] .modern {
   --paper: #1c2733;
   --canvas: #121b25;
   --ink: #f5f8fb;
@@ -110,16 +109,12 @@
   white-space: nowrap;
 }
 .modern .all-menu-dialog {
-  color-scheme: light;
-  background: white;
+  background: var(--surface);
   border-radius: 22px;
 }
 .modern .bank-footer .brand-mark {
   width: 25px;
   height: 25px;
-}
-.modern .bank-footer {
-  color-scheme: light;
 }
 .reports {
   background: var(--canvas);
@@ -160,6 +155,14 @@
 }
 .report-tools {
   margin-bottom: 24px;
+}
+.sim-note {
+  margin: -12px 0 22px;
+}
+.sim-note a {
+  color: var(--tone);
+  font-weight: 600;
+  text-decoration: underline;
 }
 .report h1 {
   font-size: 29px;
@@ -317,8 +320,8 @@
 .report [role='alert'] {
   color: #ce5454;
 }
-.night .trend-sub b.up,
-.night .report [role='alert'] {
+[data-theme='dark'] .trend-sub b.up,
+[data-theme='dark'] .report [role='alert'] {
   color: #ff9393;
 }
 .plot-key {
@@ -493,8 +496,8 @@
   background: #ffffff55;
   z-index: -1;
 }
-.night .pick-art:before,
-.night .pick-art:after {
+[data-theme='dark'] .pick-art:before,
+[data-theme='dark'] .pick-art:after {
   opacity: 0.16;
 }
 .pick-art i {
@@ -679,7 +682,7 @@
   border-radius: 50%;
   flex-shrink: 0;
 }
-.night .transaction > span svg {
+[data-theme='dark'] .transaction > span svg {
   color: var(--ink);
 }
 .transaction b {
@@ -986,12 +989,12 @@
 .ledger .mb-soft {
   width: 100%;
 }
-.modern.night .bank-footer {
+[data-theme='dark'] .modern .bank-footer {
   background: var(--paper);
   border-color: var(--hair);
   color: var(--secondary);
 }
-.modern.night .bank-footer :is(p, small, strong, a, .footer-links) {
+[data-theme='dark'] .modern .bank-footer :is(p, small, strong, a, .footer-links) {
   color: var(--secondary);
   border-color: var(--hair);
 }

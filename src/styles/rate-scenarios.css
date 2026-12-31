@@ -1,7 +1,7 @@
 /* Grace-period/variable-rate loan and rate scenario calculators (R07); builds on tools.css. */
 .rate-change-line {
   padding-top: 8px;
-  border-top: 1px dashed #dfe8e3;
+  border-top: 1px dashed var(--border);
 }
 .rate-change-line:first-of-type {
   border-top: 0;
@@ -15,15 +15,15 @@
 }
 .rate-grace-row td,
 .rate-grace-row th {
-  background: #f6f9f7;
+  background: var(--surface-muted);
 }
 .rate-phase-tag {
   display: inline-block;
   margin-left: 6px;
   padding: 0 6px;
   border-radius: 3px;
-  background: #e4ebe7;
-  color: #4b5d53;
+  background: var(--border);
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: 600;
 }
@@ -37,7 +37,7 @@
 .rate-change-text {
   display: block;
   margin-top: 2px;
-  color: #627168;
+  color: var(--muted-light);
   font-size: 12px;
   font-weight: 500;
 }

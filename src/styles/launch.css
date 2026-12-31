@@ -55,6 +55,32 @@
   font-size: 17px;
   color: var(--text);
 }
+.about-tour ol {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.about-tour li {
+  align-content: start;
+}
+.about-tour a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--brand);
+  font-weight: 600;
+}
+.about-tour small {
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--brand-dark);
+  font-size: 11px;
+  font-weight: 400;
+}
+.guide-scope dd a {
+  color: var(--brand);
+  text-decoration: underline;
+}
 .about-map {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

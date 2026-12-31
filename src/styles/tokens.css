@@ -5,12 +5,23 @@
     'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Core Brand */
+  color-scheme: light;
+
+  /* Core Brand (text, lines and soft panels; the dark mode gives them lighter values) */
   --brand: #007c6e;
   --brand-hover: #00665b;
   --brand-dark: #153f38;
   --brand-soft: #e8f5f1;
   --brand-border: #c3ddd4;
+
+  /* Fills that carry light text. They stay the same in the dark mode. */
+  --brand-fill: #007c6e;
+  --brand-fill-hover: #00665b;
+  --brand-deep: #153f38;
+  --danger-fill: #a43b2e;
+  --danger-fill-hover: #8a3025;
+  --on-brand: #ffffff;
+  --on-brand-muted: #d4e8e2;
 
   /* Accent (Haedam brass coin — use sparingly for chips, illustration backdrop, and calm notices) */
   --accent: #e5a93b;
@@ -30,7 +41,7 @@
   --text: #192220;
   --text-secondary: #3f4d48;
   --muted: #5c6c65;
-  --muted-light: #718079;
+  --muted-light: #60706a;
 
   /* Hairlines */
   --border: #dce4e0;
@@ -61,6 +72,73 @@
 
   /* Focus ring */
   --focus-ring: #6db3a5;
+
+  /* Chart marks */
+  --chart-1: #008577;
+  --chart-2: #7fc7b6;
+  --chart-3: #1f5149;
+  --chart-4: #6e9c4f;
+  --chart-5: #2c7a8c;
+  --chart-plot: #f2f6f4;
+  --chart-rest: #cfe6de;
+  --chart-hatch: #7d8f86;
+  --chart-hatch-bg: #e4ebe7;
+  --chart-mark: #a75146;
+}
+
+/* The dark mode. `public/theme.js` sets the attribute before the first paint. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand: #5fd6bd;
+  --brand-hover: #86e3cf;
+  --brand-dark: #b5ecdf;
+  --brand-soft: #173c3a;
+  --brand-border: #2c5d57;
+
+  --accent-dark: #f0c877;
+  --accent-soft: #3a301d;
+  --accent-border: #6d5a2f;
+
+  --bg: #121b25;
+  --surface: #1c2733;
+  --surface-soft: #222f3c;
+  --surface-tint: #1f3337;
+  --surface-muted: #232e3a;
+  --surface-subtle: #18222d;
+
+  --text: #f1f5f8;
+  --text-secondary: #cbd5df;
+  --muted: #aebccb;
+  --muted-light: #a0b0c0;
+
+  --border: #304052;
+  --border-strong: #46596e;
+
+  --success: #74d6b4;
+  --success-soft: #173b33;
+  --success-border: #2d5f52;
+  --danger: #ff9f91;
+  --danger-soft: #45241f;
+  --danger-border: #7d4038;
+  --info: #93cee2;
+  --info-soft: #18353f;
+  --info-border: #2f5b6b;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.4);
+
+  --chart-1: #2bb5a0;
+  --chart-2: #a5e3d6;
+  --chart-3: #6f958c;
+  --chart-4: #9cc97c;
+  --chart-5: #5aa9bd;
+  --chart-plot: #222f3c;
+  --chart-rest: #3a4c5c;
+  --chart-hatch: #8fa1b3;
+  --chart-hatch-bg: #2c3a48;
+  --chart-mark: #ff9f91;
 }
 
 .tabular-nums {
