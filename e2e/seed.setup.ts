@@ -5,7 +5,6 @@ import { stateDir } from './state'
 
 /** The staff accounts of the backend's `local` profile (backend README). */
 const staffPassword = 'MyBankDemo123!'
-const customerPassword = 'Sweep-screens-123!'
 
 type Json = Record<string, any>
 
@@ -33,17 +32,7 @@ async function session(baseURL: string) {
  */
 setup('seed', async ({ baseURL }) => {
   mkdirSync(stateDir, { recursive: true })
-  const customer = await session(baseURL!)
-  const legal = await customer.send('GET', '/legal/documents')
-  await customer.send('POST', '/auth/register', {
-    email: `sweep-${Date.now()}@example.com`,
-    password: customerPassword,
-    name: '훑기 가상 고객',
-    ageConfirmed: true,
-    agreements: legal.items
-      .filter((doc: Json) => doc.requiredForSignup)
-      .map((doc: Json) => ({ code: doc.code, version: doc.version })),
-  })
+  // Staff first: without the local profile's accounts the seed stops before it creates anything.
   const staff = async (role: 'reviewer' | 'admin') => {
     const signedIn = await session(baseURL!)
     await signedIn.send('POST', '/auth/login', {
@@ -54,6 +43,19 @@ setup('seed', async ({ baseURL }) => {
   }
   const reviewer = await staff('reviewer')
   const admin = await staff('admin')
+
+  const customer = await session(baseURL!)
+  const legal = await customer.send('GET', '/legal/documents')
+  await customer.send('POST', '/auth/register', {
+    email: `sweep-${Date.now()}@example.com`,
+    // Nobody signs in as this customer again; the saved session is all the sweep uses.
+    password: `Sweep-${randomUUID()}`,
+    name: '훑기 가상 고객',
+    ageConfirmed: true,
+    agreements: legal.items
+      .filter((doc: Json) => doc.requiredForSignup)
+      .map((doc: Json) => ({ code: doc.code, version: doc.version })),
+  })
 
   const plan = {
     monthlyIncome: 3_200_000,
