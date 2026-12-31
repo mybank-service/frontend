@@ -140,7 +140,7 @@ export default function AccountWithdrawalSection({ role }: { role: Role }) {
       <ErrorNotice error={submitError} message={withdrawalErrorMessage(submitError) ?? undefined} />
       {blockedByLoan && (
         <p className="withdrawal-next">
-          <Link to="/my#loans">신청·대출 내역에서 상환 중인 대출 확인하기</Link>
+          <Link to="/my#loans">신청과 대출 내역에서 상환 중인 대출 확인하기</Link>
         </p>
       )}
       <form className="stack-form account-form" onSubmit={review} noValidate>
