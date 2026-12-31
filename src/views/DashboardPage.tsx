@@ -178,7 +178,7 @@ export default function DashboardPage({ report }: { report: ReturnType<typeof us
                     <td className="bank-detail-cell">
                       <Link
                         to={`/applications/${item.id}`}
-                        aria-label={`${item.productName} 신청 상세 조회`}
+                        aria-label={`${item.productName} 신청 상세보기`}
                       >
                         상세보기
                         <AppIcon name="chevron" size={14} />

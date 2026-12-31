@@ -15,6 +15,7 @@ import {
   NumberField,
   ResultPanel,
   ResultTable,
+  TableScroll,
   errorFor,
   formatErrors,
   formatMessages,
@@ -148,9 +149,11 @@ export default function AccountPlanTool() {
                 ))}
               </ul>
             )}
-            <div className="tool-table-wrap">
+            <TableScroll captionId="account-plan-caption">
               <table className="tool-table account-plan-table">
-                <caption>계좌 역할별 월 배분 (월 소득 {wonText(result.monthlyIncome)})</caption>
+                <caption id="account-plan-caption">
+                  계좌 역할별 월 배분 (월 소득 {wonText(result.monthlyIncome)})
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">계좌</th>
@@ -171,7 +174,7 @@ export default function AccountPlanTool() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <ResultTable
               caption={`비상금 목표: 월 지출 합계 × ${result.emergencyMonths}개월`}
               rows={[

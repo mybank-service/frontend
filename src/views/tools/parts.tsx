@@ -293,6 +293,18 @@ export function ResultTable({
   )
 }
 
+/**
+ * A table that scrolls sideways on a narrow screen. A scrolling area must take keyboard focus to be
+ * scrolled without a pointer, and a focusable area needs a name: `captionId` is the table's caption.
+ */
+export function TableScroll({ captionId, children }: { captionId: string; children: ReactNode }) {
+  return (
+    <div className="tool-table-wrap" tabIndex={0} role="region" aria-labelledby={captionId}>
+      {children}
+    </div>
+  )
+}
+
 export function ConceptLinks({ concepts }: { concepts: { slug: string; label: string }[] }) {
   return (
     <aside className="tool-concepts" aria-labelledby="tool-concepts-title">

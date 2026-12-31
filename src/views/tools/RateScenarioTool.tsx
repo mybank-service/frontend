@@ -17,6 +17,7 @@ import {
   ChoiceField,
   NumberField,
   ResultPanel,
+  TableScroll,
   errorFor,
   fieldId,
   formatErrors,
@@ -61,12 +62,12 @@ function PaymentLines({ result }: { result: RateScenarioResult }) {
         role="img"
         aria-label={`1회차부터 ${months}회차까지 시나리오별 월 납입액. 가장 작은 납입액 ${wonText(min)}, 가장 큰 납입액 ${wonText(max)}. 시나리오별 금액은 아래 비교 표에 있습니다.`}
       >
-        <rect width={width} height={height} fill="#f2f6f4" />
+        <rect width={width} height={height} fill="var(--chart-plot)" />
         {result.scenarios.map((scenario, index) => (
           <polyline
             key={index}
             fill="none"
-            stroke={index === 0 ? '#1f5149' : '#008577'}
+            stroke={index === 0 ? 'var(--chart-3)' : 'var(--chart-1)'}
             strokeWidth={index === 0 ? 3 : 2.5}
             strokeDasharray={lineStyles[index % lineStyles.length] || undefined}
             vectorEffect="non-scaling-stroke"
@@ -92,7 +93,7 @@ function PaymentLines({ result }: { result: RateScenarioResult }) {
                 x2="32"
                 y1="4"
                 y2="4"
-                stroke={index === 0 ? '#1f5149' : '#008577'}
+                stroke={index === 0 ? 'var(--chart-3)' : 'var(--chart-1)'}
                 strokeWidth="3"
                 strokeDasharray={lineStyles[index % lineStyles.length] || undefined}
               />
@@ -509,9 +510,9 @@ export default function RateScenarioTool() {
               <span className="tool-assumption">가정 시나리오</span> 입력한 금리 경로로 계산한
               결과이며 미래 금리 예측이 아닙니다.
             </p>
-            <div className="tool-table-wrap">
+            <TableScroll captionId="rate-loan-caption">
               <table className="tool-table rate-compare">
-                <caption>시나리오별 대출 상환 비교</caption>
+                <caption id="rate-loan-caption">시나리오별 대출 상환 비교</caption>
                 <thead>
                   <tr>
                     <th scope="col">시나리오</th>
@@ -540,7 +541,7 @@ export default function RateScenarioTool() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <PaymentLines result={result} />
             <StackedBars
               title="시나리오별 대출 총 이자"
@@ -558,9 +559,9 @@ export default function RateScenarioTool() {
             />
             {result.deposit && (
               <>
-                <div className="tool-table-wrap">
+                <TableScroll captionId="rate-deposit-caption">
                   <table className="tool-table rate-compare">
-                    <caption>
+                    <caption id="rate-deposit-caption">
                       시나리오별 예금 이자 비교(원금 {wonText(result.deposit.principal)} ·{' '}
                       {result.deposit.termMonths}개월 · 현재 연 {rate(result.deposit.annualRate)}% ·{' '}
                       {taxTypeLabels[result.deposit.taxType]})
@@ -594,7 +595,7 @@ export default function RateScenarioTool() {
                       )}
                     </tbody>
                   </table>
-                </div>
+                </TableScroll>
                 <StackedBars
                   title="시나리오별 예금 세후 이자"
                   rows={result.scenarios.map((scenario) => ({

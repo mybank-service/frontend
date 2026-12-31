@@ -26,6 +26,7 @@ import {
   ConceptLinks,
   ResultPanel,
   ResultTable,
+  TableScroll,
   errorFor,
   fieldId,
   formatErrors,
@@ -305,9 +306,9 @@ function Results({ result }: { result: BankOpsResult }) {
           </p>
         </MetricCard>
       </ul>
-      <div className="tool-table-wrap">
+      <TableScroll captionId="bank-lab-baseline-caption">
         <table className="tool-table">
-          <caption>기준선 판정</caption>
+          <caption id="bank-lab-baseline-caption">기준선 판정</caption>
           <thead>
             <tr>
               <th scope="col">지표</th>
@@ -344,10 +345,10 @@ function Results({ result }: { result: BankOpsResult }) {
             ))}
           </tbody>
         </table>
-      </div>
-      <div className="tool-table-wrap">
+      </TableScroll>
+      <TableScroll captionId="bank-lab-compare-caption">
         <table className="tool-table bank-lab-compare">
-          <caption>
+          <caption id="bank-lab-compare-caption">
             {shocked && result.shock
               ? `기준 vs 충격(기준금리 ${Number(result.shock.baseRateChange) > 0 ? '+' : ''}${rate(result.shock.baseRateChange)}%p, 대출 전가 ${result.shock.loanPassThroughPercent}%·예금 전가 ${result.shock.depositPassThroughPercent}%, 대손 +${rate(result.shock.extraCreditLossRate)}%p)`
               : '기준 시나리오 1년 손익'}
@@ -369,7 +370,7 @@ function Results({ result }: { result: BankOpsResult }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <StackedBars
         title="수익과 비용 구성"
         rows={[profitBars('기준', baseline), ...(shocked ? [profitBars('충격', shocked)] : [])]}
@@ -414,9 +415,9 @@ function Assumptions({ rules }: { rules: BankOpsRules }) {
         </div>
         <span className="tool-rule-tag">규칙 {rules.ruleVersion}</span>
       </div>
-      <div className="tool-table-wrap">
+      <TableScroll captionId="bank-lab-gaps-caption">
         <table className="tool-table">
-          <caption>이 시뮬레이터의 계수와 실제 규제의 차이</caption>
+          <caption id="bank-lab-gaps-caption">이 시뮬레이터의 계수와 실제 규제의 차이</caption>
           <thead>
             <tr>
               <th scope="col">항목</th>
@@ -482,7 +483,7 @@ function Assumptions({ rules }: { rules: BankOpsRules }) {
             </tr>
           </tbody>
         </table>
-      </div>
+      </TableScroll>
       <SourceList sources={rules.sources} />
     </section>
   )

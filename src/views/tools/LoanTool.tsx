@@ -14,6 +14,7 @@ import {
   NumberField,
   ResultPanel,
   ResultTable,
+  TableScroll,
   errorFor,
   formatErrors,
   formatMessages,
@@ -118,9 +119,9 @@ export default function LoanTool() {
               ]}
             />
             <ScheduleChart schedule={result.schedule} maxPayment={result.maxPayment} />
-            <div className="tool-table-wrap">
+            <TableScroll captionId="loan-schedule-caption">
               <table className="tool-table tool-schedule" id="loan-schedule">
-                <caption>
+                <caption id="loan-schedule-caption">
                   상환 일정 ({result.schedule.length}회
                   {hidden > 0 ? `, 처음 12회와 마지막 회 표시` : ''})
                 </caption>
@@ -156,7 +157,7 @@ export default function LoanTool() {
                   })}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             {result.schedule.length > 13 && (
               <button
                 type="button"

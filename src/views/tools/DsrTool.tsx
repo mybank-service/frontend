@@ -13,6 +13,7 @@ import {
   NumberField,
   ResultPanel,
   ResultTable,
+  TableScroll,
   errorFor,
   fieldId,
   formatErrors,
@@ -377,9 +378,9 @@ export default function DsrTool() {
               </div>
             )}
             {result.loans.length > 0 && (
-              <div className="tool-table-wrap">
+              <TableScroll captionId="dsr-loans-caption">
                 <table className="tool-table">
-                  <caption>기존 대출별 원리금</caption>
+                  <caption id="dsr-loans-caption">기존 대출별 원리금</caption>
                   <thead>
                     <tr>
                       <th scope="col">대출</th>
@@ -397,7 +398,7 @@ export default function DsrTool() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </TableScroll>
             )}
             <StackedBars
               title="연간 원리금과 DSR 한도"

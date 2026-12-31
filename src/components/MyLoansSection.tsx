@@ -100,10 +100,7 @@ export default function MyLoansSection({ reload }: { reload: number }) {
                     </span>
                   </td>
                   <td className="bank-detail-cell">
-                    <Link
-                      to={`/loans/${loan.id}`}
-                      aria-label={`${loan.productName} 대출 상세 조회`}
-                    >
+                    <Link to={`/loans/${loan.id}`} aria-label={`${loan.productName} 대출 상세보기`}>
                       상세보기
                       <AppIcon name="chevron" size={14} />
                     </Link>

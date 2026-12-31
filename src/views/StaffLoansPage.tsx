@@ -166,7 +166,7 @@ export default function StaffLoansPage() {
                     <td className="bank-detail-cell">
                       <Link
                         to={`/staff/loans/${loan.id}`}
-                        aria-label={`${customer.maskedName} 고객 ${loan.productName} 대출 상세`}
+                        aria-label={`${customer.maskedName} 고객 ${loan.productName} 대출 상세 보기`}
                       >
                         상세 보기
                         <AppIcon name="chevron" size={14} />

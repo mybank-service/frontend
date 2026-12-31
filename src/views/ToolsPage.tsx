@@ -12,6 +12,7 @@ import AppIcon from '../components/AppIcon'
 import BrandMascot from '../components/BrandMascot'
 import ErrorNotice from '../components/ErrorNotice'
 import SourceList from '../components/SourceList'
+import { TableScroll } from './tools/parts'
 import '../styles/banking-products.css'
 import '../styles/tools.css'
 import '../styles/bank-lab.css'
@@ -93,9 +94,11 @@ export default function ToolsPage() {
         ) : (
           <>
             <h3 className="tools-subheading">제도 수치</h3>
-            <div className="tool-table-wrap">
+            <TableScroll captionId="tools-figures-caption">
               <table className="tool-table">
-                <caption className="bank-product-sr-only">제도 수치</caption>
+                <caption id="tools-figures-caption" className="bank-product-sr-only">
+                  제도 수치
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">항목</th>
@@ -127,7 +130,7 @@ export default function ToolsPage() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <SourceList sources={rules.sources} />
             <h3 className="tools-subheading">
               모의 상품 금리표 <span className="tool-assumption">교육용 가정값</span>
@@ -135,9 +138,11 @@ export default function ToolsPage() {
             <p className="form-help">
               특정 은행·시점의 고시 금리가 아닙니다. 나의 전략과 모의 운용이 같은 금리표를 씁니다.
             </p>
-            <div className="tool-table-wrap">
+            <TableScroll captionId="tools-rates-caption">
               <table className="tool-table">
-                <caption className="bank-product-sr-only">모의 상품 금리표</caption>
+                <caption id="tools-rates-caption" className="bank-product-sr-only">
+                  모의 상품 금리표
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">상품</th>
@@ -167,13 +172,15 @@ export default function ToolsPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <h3 className="tools-subheading">
               중도해지이율 <span className="tool-assumption">교육용 가정값</span>
             </h3>
-            <div className="tool-table-wrap">
+            <TableScroll captionId="tools-early-caption">
               <table className="tool-table">
-                <caption className="bank-product-sr-only">중도해지이율</caption>
+                <caption id="tools-early-caption" className="bank-product-sr-only">
+                  중도해지이율
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">경과 기간</th>
@@ -199,7 +206,7 @@ export default function ToolsPage() {
                   })}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           </>
         )}
       </section>

@@ -14,6 +14,7 @@ import {
   NumberField,
   ResultPanel,
   ResultTable,
+  TableScroll,
   errorFor,
   fieldId,
   formatErrors,
@@ -270,9 +271,9 @@ export default function VariableLoanTool() {
                 ['이자 차이', signedWon(result.interestDifference), true],
               ]}
             />
-            <div className="tool-table-wrap">
+            <TableScroll captionId="variable-loan-segments-caption">
               <table className="tool-table">
-                <caption>구간별 금리와 납입액</caption>
+                <caption id="variable-loan-segments-caption">구간별 금리와 납입액</caption>
                 <thead>
                   <tr>
                     <th scope="col">회차</th>
@@ -296,11 +297,11 @@ export default function VariableLoanTool() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <ScheduleChart schedule={result.schedule} maxPayment={result.maxPayment} />
-            <div className="tool-table-wrap">
+            <TableScroll captionId="variable-loan-schedule-caption">
               <table className="tool-table tool-schedule" id="variable-loan-schedule">
-                <caption>
+                <caption id="variable-loan-schedule-caption">
                   상환 일정 ({result.schedule.length}회
                   {hidden > 0 ? `, 처음 12회와 마지막 회 표시` : ''})
                 </caption>
@@ -341,7 +342,7 @@ export default function VariableLoanTool() {
                   })}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             {result.schedule.length > 13 && (
               <button
                 type="button"

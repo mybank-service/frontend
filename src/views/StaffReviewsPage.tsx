@@ -179,10 +179,10 @@ export default function StaffReviewsPage() {
                       </span>
                     </td>
                     <td className="bank-detail-cell">
-                      <Link
-                        to={`/staff/reviews/${item.applicationId}`}
-                        aria-label={`${item.customer.maskedName} 고객 ${item.productName} 심사 상세`}
-                      >
+                      <Link to={`/staff/reviews/${item.applicationId}`}>
+                        <span className="bank-sr-only">
+                          {item.customer.maskedName} 고객 {item.productName}{' '}
+                        </span>
                         {item.status === 'APPLIED' || item.status === 'UNDER_REVIEW'
                           ? '심사하기'
                           : '결과 보기'}

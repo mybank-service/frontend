@@ -14,7 +14,14 @@ import {
   type EligibilityResult,
   type YouthPolicy,
 } from '../../lib/youth'
-import { CalculationError, ChoiceField, NumberField, errorFor, formatErrors } from '../tools/parts'
+import {
+  CalculationError,
+  ChoiceField,
+  NumberField,
+  TableScroll,
+  errorFor,
+  formatErrors,
+} from '../tools/parts'
 import { AnswerPanel, Check, useAnswer } from './youthParts'
 
 const number = new Intl.NumberFormat('ko-KR')
@@ -251,9 +258,9 @@ export default function YouthEligibility({
         </AnswerPanel>
         <details className="youth-details">
           <summary>{year}년 기준중위소득 표</summary>
-          <div className="tool-table-wrap">
+          <TableScroll captionId="youth-median-caption">
             <table className="tool-table youth-median">
-              <caption>
+              <caption id="youth-median-caption">
                 가구의 세전 연 소득 기준이에요. {rule.householdPercentMax}%(맞벌이 2인{' '}
                 {rule.householdPercentMaxDualIncome}%)를 넘으면 들 수 없어요. 단위: 원
               </caption>
@@ -276,7 +283,7 @@ export default function YouthEligibility({
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         </details>
       </div>
     </div>
