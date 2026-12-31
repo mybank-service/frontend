@@ -21,6 +21,7 @@ import {
 } from '../../lib/spending'
 import { useAuth } from '../../stores/auth'
 import AppIcon from '../../components/AppIcon'
+import { brand } from '../../lib/brand'
 import { Excluded } from './BankLink'
 import { Breakdown, Ledger } from './Breakdown'
 import { Cards, Pick } from './Recommendations'
@@ -322,6 +323,12 @@ export default function Report({
           </button>
         </div>
       </div>
+      {main && (
+        <p className="mb-note sim-note">
+          {brand.name}은 은행이 아니에요. 여기 보이는 계좌와 거래, 상품은 모두 가상이고 실제 돈은
+          움직이지 않아요. <Link to="/about">서비스 소개</Link>
+        </p>
+      )}
       {show && (
         <DataSource
           custom={data !== samples}

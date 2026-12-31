@@ -2,12 +2,14 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import AboutPage from './AboutPage'
+import AuthPage from './AuthPage'
 import NotFoundPage from './NotFoundPage'
 import RouteErrorBoundary, {
   RenderErrorFallback,
   isChunkLoadError,
 } from '../components/RouteErrorBoundary'
 import { routeTitle } from '../lib/pageTitle'
+import { AuthProvider } from '../stores/auth'
 
 const render = (node: React.ReactNode, path = '/') =>
   renderToStaticMarkup(<MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>)
@@ -30,6 +32,22 @@ describe('404 screen', () => {
   it('escapes the requested path instead of rendering it as markup', () => {
     const html = render(<NotFoundPage />, '/%3Cscript%3E')
     expect(html).not.toContain('<script>')
+  })
+})
+
+describe('sign-in and sign-up screens', () => {
+  const screen = (path: string) =>
+    render(
+      <AuthProvider>
+        <AuthPage />
+      </AuthProvider>,
+      path,
+    )
+  it('say that a forgotten password cannot be reset and where to ask for withdrawal', () => {
+    const login = screen('/login')
+    expect(login).toContain('비밀번호를 다시 설정할 수 없습니다')
+    expect(login).toContain('href="/privacy#legal-operator-title"')
+    expect(screen('/login?mode=register')).toContain('잊으면 다시')
   })
 })
 
@@ -56,6 +74,18 @@ describe('service introduction', () => {
   it('marks screens that need an account', () => {
     expect(html).toMatch(/예·적금 모의 운용<small>고객 로그인<\/small>/)
     expect(html).toMatch(/직원 업무<small>직원 계정<\/small>/)
+  })
+  it('opens with three things to try and says how the service is built and checked', () => {
+    for (const text of ['2분 둘러보기', '가짜 은행 연결', '원장과 심사', '만든 방식', '기술 구조'])
+      expect(html).toContain(text)
+    for (const text of ['확인한 방법', '하지 않은 것', '비밀번호 재설정이 없습니다'])
+      expect(html).toContain(text)
+    expect(html.indexOf('2분 둘러보기')).toBeLessThan(html.indexOf('id="purpose"'))
+    expect(linkTargets(html)).toEqual(expect.arrayContaining(['/tools/loan', '/spending']))
+  })
+  it('links outside only to the public repository', () => {
+    const outside = [...html.matchAll(/href="(https?:[^"]*)"/g)].map((match) => match[1])
+    expect(outside).toEqual(['https://github.com/mybank-service/frontend'])
   })
   it('shows no user counts, testimonials or partnerships', () => {
     expect(html).not.toMatch(/\d[\d,]*\s*(명|건|개 기관)|이용자 수|후기|제휴|파트너/)

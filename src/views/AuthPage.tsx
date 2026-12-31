@@ -234,7 +234,8 @@ export default function AuthPage() {
                 />
                 {registering && (
                   <small id="password-help" className="form-help">
-                    10자 이상, UTF-8 기준 72바이트 이하
+                    10자 이상, UTF-8 기준 72바이트 이하. 메일을 보내지 않는 서비스라 잊으면 다시
+                    설정할 수 없습니다.
                   </small>
                 )}
               </label>
@@ -268,9 +269,17 @@ export default function AuthPage() {
                   />
                 ))}
               {!registering && (
-                <small className="form-help">
-                  연속으로 여러 번 실패하면 잠시 로그인이 제한됩니다(교육용 기준).
-                </small>
+                <>
+                  <small className="form-help">
+                    연속으로 여러 번 실패하면 잠시 로그인이 제한됩니다(교육용 기준).
+                  </small>
+                  <small className="form-help">
+                    메일을 보내지 않는 서비스라 비밀번호를 다시 설정할 수 없습니다. 비밀번호를 잊은
+                    계정을 지우려면 가입한 이메일 주소에서{' '}
+                    <Link to="/privacy#legal-operator-title">운영자 문의 연락처</Link>로 탈퇴를
+                    요청해 주세요.
+                  </small>
+                </>
               )}
               <button
                 className="button button-primary full auth-submit"

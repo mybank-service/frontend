@@ -100,6 +100,47 @@ const featureMap: MapArea[] = [
   },
 ]
 
+/** Three things a first-time reader can try in about two minutes. */
+const tour: Array<MapLink & { title: string; text: string }> = [
+  {
+    title: '계산기',
+    text: '가입 없이 금액과 금리를 넣어 보세요. 서버가 공개 규칙으로 계산하고 결과에 규칙 버전을 붙입니다.',
+    to: '/tools/loan',
+    label: '대출 상환 계산기',
+  },
+  {
+    title: '가짜 은행 연결',
+    text: '가입한 뒤 소비 분석의 내역 가져오기에서 은행에서 불러오기를 고르면 다른 주소의 연습용 은행으로 넘어갑니다. 가상 고객을 고르고 동의하면 그 고객의 거래로 소비를 분석합니다.',
+    to: '/spending',
+    label: '소비 분석',
+    note: '고객 로그인',
+  },
+  {
+    title: '원장과 심사',
+    text: '모의 운용에서 예·적금에 가입하고 날짜를 넘기면 이자와 세금이 원장에 거래로 쌓입니다. 대출은 신청 뒤 직원 계정의 심사를 거쳐 약정·실행·상환으로 이어집니다. 심사는 운영자가 직접 하므로 결과가 바로 나오지 않습니다.',
+    to: '/simulation',
+    label: '예·적금 모의 운용',
+    note: '고객 로그인',
+  },
+]
+
+/** How the service is built and checked, and what it leaves out. Only the public repository is linked. */
+const built: Array<[title: string, text: string]> = [
+  [
+    '기술 구조',
+    '화면은 React와 TypeScript, 서버는 Spring Boot(Java 21)와 PostgreSQL입니다. 로그인은 세션 쿠키와 CSRF 토큰으로 지킵니다. 대출과 모의 운용의 거래는 차변·대변으로 나눠 추가만 하는 원장에 남기고, 취소는 반대 거래로 기록합니다. 연습용 가짜 은행은 따로 도는 서버이며 동의, 코드, 토큰 순서로 연결합니다. 서버 한 대에서 컨테이너로 돌립니다.',
+  ],
+  [
+    '확인한 방법',
+    '서버는 PostgreSQL에 붙여 돌리는 통합 시험으로, 화면은 단위 시험과 브라우저 자동 검사(다섯 가지 폭, 밝은 화면과 어두운 화면의 넘침·글자 대비·접근성)로 확인합니다. 백업은 복구 연습으로 확인합니다.',
+  ],
+  [
+    '하지 않은 것',
+    '메일을 보내지 않아 이메일 확인과 비밀번호 재설정이 없습니다. 서버가 한 대라 점검하는 동안에는 멈춥니다. 실제 은행·결제망·신용정보와는 연결하지 않습니다.',
+  ],
+]
+const sourceUrl = 'https://github.com/mybank-service/frontend'
+
 const principles: Array<[title: string, text: string]> = [
   [
     '소비 내역은 브라우저에서 계산합니다',
@@ -147,11 +188,36 @@ export default function AboutPage() {
         </div>
       </header>
       <nav className="guide-index" aria-label="서비스 소개 목차">
+        <a href="#tour">둘러보기</a>
         <a href="#purpose">목적</a>
         <a href="#audience">이런 분께</a>
         <a href="#principles">운영 원칙</a>
         <a href="#feature-map">기능 지도</a>
+        <a href="#how-built">만든 방식</a>
       </nav>
+      <section id="tour" className="guide-section" aria-labelledby="about-tour-title">
+        <div className="section-heading">
+          <div>
+            <h2 id="about-tour-title">2분 둘러보기</h2>
+            <p>핵심 세 가지를 바로 열어 볼 수 있습니다. 가입할 때는 가상의 이름을 쓰세요.</p>
+          </div>
+        </div>
+        <div className="about-flow about-tour">
+          <ol>
+            {tour.map((step) => (
+              <li key={step.title}>
+                <strong>{step.title}</strong>
+                <span>{step.text}</span>
+                <Link to={step.to}>
+                  {step.label}
+                  {step.note && <small>{step.note}</small>}
+                  <AppIcon name="chevron" size={13} />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
       <section id="purpose" className="guide-section" aria-labelledby="about-purpose-title">
         <div className="section-heading">
           <h2 id="about-purpose-title">목적</h2>
@@ -230,6 +296,25 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
+      </section>
+      <section id="how-built" className="guide-section" aria-labelledby="about-built-title">
+        <div className="section-heading">
+          <h2 id="about-built-title">만든 방식</h2>
+        </div>
+        <dl className="guide-scope">
+          {built.map(([title, text]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>공개 저장소</dt>
+            <dd>
+              화면 코드는 <a href={sourceUrl}>GitHub의 frontend 저장소</a>에서 볼 수 있습니다.
+            </dd>
+          </div>
+        </dl>
       </section>
       <section className="guide-section" aria-label="다루지 않는 것">
         <div className="guide-safety">

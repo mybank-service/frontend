@@ -49,6 +49,7 @@ export const actionLabels: Record<string, string> = {
   CUSTOMER_REGISTERED: '고객 가입',
   ACCOUNT_WITHDRAWN: '회원 탈퇴',
   ACCOUNT_WITHDRAWAL_REAPPLIED: '회원 탈퇴 재적용(복구 후)',
+  ACCOUNT_WITHDRAWN_BY_OPERATOR: '회원 탈퇴(요청을 받아 운영자가 처리)',
   APPLICATION_CREATED: '대출 신청 접수',
   REVIEW_STARTED: '심사 시작',
   REVIEW_APPROVED: '심사 승인',

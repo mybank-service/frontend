@@ -43,6 +43,7 @@ describe('withdrawal messages', () => {
       409,
     )
     expect(withdrawalErrorMessage(blocked)).toContain('상환 중인 대출 1건')
+    expect(withdrawalErrorMessage(blocked)).toContain('전액상환')
     expect(withdrawalErrorMessage(blocked)).toContain('철회')
   })
   it('warns that a lost response may already have withdrawn the account', () => {
