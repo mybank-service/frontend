@@ -154,7 +154,7 @@ function AgreementStep({
     <section className="bank-statement loan-step" aria-labelledby="loan-agreement-title">
       <div className="bank-statement-heading">
         <div>
-          <span>다음 단계 · 약정</span>
+          <span>다음 단계, 약정</span>
           <h2 id="loan-agreement-title">상품설명서 확인과 약정</h2>
         </div>
         <span className="loan-sim-tag">모의 약정</span>
@@ -294,7 +294,7 @@ function AgreementStep({
             <div>
               <dt>조건</dt>
               <dd>
-                {won(draft.terms.amount)} · {draft.terms.termMonths}개월 · 연{' '}
+                {won(draft.terms.amount)}, {draft.terms.termMonths}개월, 연{' '}
                 {rate(draft.terms.annualInterestRate)}%
               </dd>
             </div>
@@ -418,7 +418,7 @@ function AgreedStep({
     <section className="bank-statement loan-step" aria-labelledby="loan-agreed-title">
       <div className="bank-statement-heading">
         <div>
-          <span>{stage === 'execute' ? '다음 단계 · 대출 실행' : '약정·실행 완료'}</span>
+          <span>{stage === 'execute' ? '다음 단계, 대출 실행' : '약정과 실행 완료'}</span>
           <h2 id="loan-agreed-title">약정 내용</h2>
         </div>
         <span className="loan-sim-tag">모의 약정</span>
@@ -448,8 +448,8 @@ function AgreedStep({
               <div>
                 <dt>약정 조건</dt>
                 <dd>
-                  {won(agreement.terms.amount)} · {agreement.terms.termMonths}개월 · 연{' '}
-                  {rate(agreement.terms.annualInterestRate)}% ·{' '}
+                  {won(agreement.terms.amount)}, {agreement.terms.termMonths}개월, 연{' '}
+                  {rate(agreement.terms.annualInterestRate)}%,{' '}
                   {repaymentLabel(agreement.terms.repaymentMethod)}
                 </dd>
               </div>
@@ -489,12 +489,12 @@ function AgreedStep({
                     <div>
                       <strong>{loanStatusLabel(loan.status)}</strong>
                       <span>
-                        남은 원금 {won(loan.outstandingPrincipal)} · {loan.paidInstallments}/
-                        {loan.termMonths}회 납부 · 실행일 {loanDate(loan.executedOn)}
+                        남은 원금 {won(loan.outstandingPrincipal)}, {loan.paidInstallments}/
+                        {loan.termMonths}회 납부, 실행일 {loanDate(loan.executedOn)}
                       </span>
                     </div>
                     <Link to={`/loans/${loan.id}`} className="button button-outline small">
-                      {loan.status === 'WITHDRAWN' ? '대출 상세' : '대출 상세·상환'}
+                      {loan.status === 'WITHDRAWN' ? '대출 상세' : '대출 상세와 상환'}
                       <AppIcon name="chevron" size={14} />
                     </Link>
                   </li>
@@ -540,7 +540,7 @@ function AgreedStep({
             <div>
               <dt>상환</dt>
               <dd>
-                {agreement.terms.termMonths}회 · {repaymentLabel(agreement.terms.repaymentMethod)}
+                {agreement.terms.termMonths}회, {repaymentLabel(agreement.terms.repaymentMethod)}
               </dd>
             </div>
           </dl>

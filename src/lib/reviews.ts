@@ -120,7 +120,7 @@ export const rejectReasonLabels: Record<RejectReasonCode, string> = {
 export const historyLabel = (event: string) =>
   ({
     APPLICATION_CREATED: '신청 접수',
-    REVIEW_STARTED: '심사 시작 · 규칙 평가',
+    REVIEW_STARTED: '심사 시작, 규칙 평가',
     REVIEW_APPROVED: '승인',
     REVIEW_REJECTED: '거절',
   })[event] ?? event

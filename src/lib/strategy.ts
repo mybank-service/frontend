@@ -264,7 +264,7 @@ const monthlyTypes: Record<string, true> = {
 export function monthlyAllocation(plan: StrategyPlan): AllocationSegment[] {
   const label = (action: StrategyAction) =>
     action.goalName
-      ? `${action.goalName} · ${actionTypeLabel(action.type)}`
+      ? `${action.goalName}, ${actionTypeLabel(action.type)}`
       : actionTypeLabel(action.type)
   const allocated: AllocationSegment[] = plan.actions
     .filter((action) => monthlyTypes[action.type])

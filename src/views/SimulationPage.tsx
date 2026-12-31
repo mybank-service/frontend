@@ -101,8 +101,8 @@ export default function SimulationPage() {
         <div>
           <h1>모의 운용</h1>
           <p>
-            가상 자금과 가상 날짜로 파킹통장·예금·적금·청약통장을 운용하며 이자·세금·만기·해지를
-            겪어 봅니다.
+            가상 자금과 가상 날짜로 파킹통장, 예금, 적금, 청약통장을 운용하며 이자, 세금, 만기,
+            해지를 겪어 봅니다.
           </p>
         </div>
         <Link className="button button-outline" to="/simulation/history">
@@ -110,7 +110,7 @@ export default function SimulationPage() {
         </Link>
       </section>
       <p className="notice sim-lead-notice">
-        <AppIcon name="shield" size={16} /> 실제 계좌·이체가 아닌 학습용 가상 자금입니다. 금리와
+        <AppIcon name="shield" size={16} /> 실제 계좌와 이체가 아닌 학습용 가상 자금입니다. 금리와
         중도해지이율은 교육용 가정값(BANK_RULES_V1)이며 계산은 모두 서버가 합니다.
       </p>
       {closedAccount && view.kind === 'active' && (
@@ -223,8 +223,8 @@ function CreateSandbox({
         <div>
           <h2>모의 운용을 시작하기 전에 조건을 확인하세요</h2>
           <p>
-            초기 가상 자금·월 급여·급여일을 정하면 파킹통장이 열립니다. 날짜는 직접 진행하기 전까지
-            움직이지 않습니다.
+            초기 가상 자금, 월 급여, 급여일을 정하면 파킹통장이 열립니다. 날짜는 직접 진행하기
+            전까지 움직이지 않습니다.
           </p>
         </div>
       </div>
@@ -425,7 +425,7 @@ function Dashboard({
           <div>
             <dt>월 가상 급여</dt>
             <dd>
-              {won(sandbox.monthlyIncome)} · 매월 {sandbox.payday}일
+              {won(sandbox.monthlyIncome)}, 매월 {sandbox.payday}일
             </dd>
           </div>
           <div>
@@ -449,7 +449,7 @@ function Dashboard({
             <dd>{won(summary.parkingBalance)}</dd>
           </div>
           <div>
-            <dt>예금·적금·청약</dt>
+            <dt>예금, 적금, 청약</dt>
             <dd>{won(summary.savingsBalance)}</dd>
           </div>
           <div>
@@ -476,7 +476,7 @@ function Dashboard({
         <p className="sim-help">
           파킹통장 이자는 날마다 쌓이고 월말에 원 단위로 결산되어 세금을 뺀 뒤 입금됩니다.{' '}
           <Link to={`/simulation/history/${encodeURIComponent(sandbox.id)}`}>
-            상품별 기여·중도해지 손실·만기후이율 비교 리포트 보기
+            상품별 기여, 중도해지 손실, 만기후이율 비교 리포트 보기
           </Link>
         </p>
       </section>
@@ -486,7 +486,7 @@ function Dashboard({
           <div className="sim-panel-heading">
             <h2 id="sim-advance-title">시간 진행</h2>
             <p id="sim-advance-help">
-              진행하는 동안 급여·자동이체·만기 지급·이자 결산이 날짜 순서대로 처리됩니다. 진행한
+              진행하는 동안 급여, 자동이체, 만기 지급, 이자 결산이 날짜 순서대로 처리됩니다. 진행한
               날짜는 되돌릴 수 없습니다.
             </p>
           </div>
@@ -578,7 +578,7 @@ function Dashboard({
         <div className="sim-table-wrap">
           <table className="sim-table">
             <caption className="sim-sr-only">
-              모의 계좌 목록(가입 순, 만기·해지된 계좌 포함)
+              모의 계좌 목록(가입 순, 만기, 해지된 계좌 포함)
             </caption>
             <thead>
               <tr>
@@ -634,9 +634,9 @@ function Dashboard({
                         <>
                           납입 {account.paidCount}회
                           {(account.missedCount ?? 0) > 0 ? (
-                            <strong className="sim-missed"> · 미납 {account.missedCount}회</strong>
+                            <strong className="sim-missed">, 미납 {account.missedCount}회</strong>
                           ) : (
-                            ' · 미납 0회'
+                            ', 미납 0회'
                           )}
                         </>
                       )}

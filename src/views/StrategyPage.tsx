@@ -166,13 +166,13 @@ export default function StrategyPage() {
         <div>
           <h1>나의 전략</h1>
           <p>
-            소득·지출·자산·목표·대출을 넣으면 공개된 규칙에 따라 비상금 → 고금리 대출 → 목표별
-            예·적금 순서로 실행 항목을 계산합니다.
+            소득, 지출, 자산, 목표, 대출을 넣으면 공개된 규칙에 따라 비상금 → 고금리 대출 → 목표별
+            예적금 순서로 실행 항목을 계산합니다.
           </p>
         </div>
         {user?.role === 'CUSTOMER' && (
           <Link className="button button-outline" to="/strategy/saves">
-            <AppIcon name="list" size={16} /> 내 전략 목록·비교
+            <AppIcon name="list" size={16} /> 내 전략 목록과 비교
           </Link>
         )}
       </section>
@@ -233,7 +233,7 @@ export default function StrategyPage() {
                 money
                 value={draft.monthlyIncome}
                 onChange={(value) => update('monthlyIncome', { monthlyIncome: value })}
-                help="세금·보험료를 뺀 뒤 통장에 들어오는 금액. 0원부터 10억 원까지."
+                help="세금과 보험료를 뺀 뒤 통장에 들어오는 금액. 0원부터 10억 원까지."
               />
               <SimField
                 {...field('monthlyExpense')}
@@ -242,7 +242,7 @@ export default function StrategyPage() {
                 money
                 value={draft.monthlyExpense}
                 onChange={(value) => update('monthlyExpense', { monthlyExpense: value })}
-                help="주거비·생활비·대출 상환액 등 매달 나가는 돈. 0원부터 10억 원까지."
+                help="주거비, 생활비, 대출 상환액 등 매달 나가는 돈. 0원부터 10억 원까지."
               />
             </div>
           )}
@@ -255,7 +255,7 @@ export default function StrategyPage() {
                 money
                 value={draft.liquidAssets}
                 onChange={(value) => update('liquidAssets', { liquidAssets: value })}
-                help="지금 꺼내 쓸 수 있는 예금·통장 잔액. 0원부터 100억 원까지."
+                help="지금 꺼내 쓸 수 있는 예금과 통장 잔액. 0원부터 100억 원까지."
               />
               <SimField
                 {...field('emergencyMonths')}
@@ -507,7 +507,7 @@ function StrategyResult({
             전략 결과
           </h2>
           <p>
-            규칙 {plan.ruleVersion} · 금리표 {plan.ratesVersion}(교육용 가정값)
+            규칙 {plan.ruleVersion}, 금리표 {plan.ratesVersion}(교육용 가정값)
           </p>
         </div>
       </div>
@@ -608,7 +608,7 @@ function StrategyResult({
           </p>
         )}
         <p className="sim-help">
-          특정 은행·시점의 고시 금리가 아니라 학습을 위해 정한 가정값입니다.
+          특정 은행과 시점의 고시 금리가 아니라 학습을 위해 정한 가정값입니다.
         </p>
       </details>
 
@@ -656,7 +656,7 @@ export function ActionItem({ action }: { action: StrategyAction }) {
         <div>
           <span className="sim-action-type">
             {actionTypeLabel(action.type)}
-            {target && ` · ${target}`}
+            {target && `, ${target}`}
           </span>
           <h4>
             <span className="sim-sr-only">{action.order}번. </span>

@@ -48,7 +48,7 @@ export default function StaffPage() {
             <span className="bank-scope-state">이용 가능</span>
             <h3>대출 심사</h3>
             <p>
-              접수된 신청의 모의 심사를 시작하고 규칙 근거를 확인해 승인·거절하며 처리 이력을
+              접수된 신청의 모의 심사를 시작하고 규칙 근거를 확인해 승인, 거절하며 처리 이력을
               조회합니다.
             </p>
             <Link to="/staff/reviews" className="text-button">
@@ -59,7 +59,7 @@ export default function StaffPage() {
           <section className="bank-staff-scope">
             <span className="bank-scope-state">이용 가능</span>
             <h3>대출상품 조회</h3>
-            <p>등록된 상품의 금리·한도·기간과 상품 조건 버전을 확인할 수 있습니다.</p>
+            <p>등록된 상품의 금리, 한도, 기간과 상품 조건 버전을 확인할 수 있습니다.</p>
             <Link to="/products/loans" className="text-button">
               상품 조회하기
               <AppIcon name="arrow" size={16} />
@@ -69,7 +69,7 @@ export default function StaffPage() {
             <span className="bank-scope-state">이용 가능</span>
             <h3>운영 현황</h3>
             <p>
-              저장된 가상 신청·심사 기록의 상태별·상품별 건수, 승인율과 일별 추이를 확인할 수
+              저장된 가상 신청, 심사 기록의 상태별, 상품별 건수, 승인율과 일별 추이를 확인할 수
               있습니다.
             </p>
             <Link to="/staff/dashboard" className="text-button">
@@ -94,7 +94,9 @@ export default function StaffPage() {
             <section className="bank-staff-scope">
               <span className="bank-scope-state">이용 가능</span>
               <h3>감사 로그 조회</h3>
-              <p>가입·신청·심사·상품 변경의 수행자와 상태 변화를 기간·행위·대상별로 조회합니다.</p>
+              <p>
+                가입, 신청, 심사, 상품 변경의 수행자와 상태 변화를 기간, 행위, 대상별로 조회합니다.
+              </p>
               <Link to="/admin/audit" className="text-button">
                 감사 로그 보기
                 <AppIcon name="arrow" size={16} />
@@ -105,9 +107,9 @@ export default function StaffPage() {
             <span className="bank-scope-state">이용 가능</span>
             <h3>대출 계정 조회</h3>
             <p>
-              실행된 가상 대출의 남은 원금·납부 회차와 상환 일정, 거래원장 대사 결과를 조회합니다.
+              실행된 가상 대출의 남은 원금, 납부 회차와 상환 일정, 거래원장 대사 결과를 조회합니다.
               {!admin &&
-                ' 상품 등록·정책 관리와 감사 로그 조회는 운영 관리자 계정에서 이용할 수 있습니다.'}
+                ' 상품 등록, 정책 관리와 감사 로그 조회는 운영 관리자 계정에서 이용할 수 있습니다.'}
             </p>
             <Link to="/staff/loans" className="text-button">
               대출 계정 보기

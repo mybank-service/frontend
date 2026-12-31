@@ -29,7 +29,7 @@ function rates(card: Card) {
     ? '모든 항목 1.5%'
     : Object.entries(card.rates)
         .map(([name, v]) => name + ' ' + v + '%')
-        .join(' · ')
+        .join(', ')
 }
 function Details({ item, match, close }: { item: Candidate; match?: Match; close: () => void }) {
   const { card, net, history } = item
@@ -41,7 +41,7 @@ function Details({ item, match, close }: { item: Candidate; match?: Match; close
         <div>
           <b>{card.name}</b>
           <p>
-            가상 카드 · 연회비 {money(card.annualFee)} · {rates(card)} 할인
+            가상 카드, 연회비 {money(card.annualFee)}, {rates(card)} 할인
           </p>
         </div>
       </div>
@@ -80,7 +80,7 @@ function MonthDetail({ match, fee }: { match: Match; fee: number }) {
   return (
     <>
       <p className="mb-note">
-        {eligible ? '전월 실적 충족' : '실적 미충족 · 아래 금액은 조건 충족 시 예시'} (기준{' '}
+        {eligible ? '전월 실적 충족' : '실적 미충족, 아래 금액은 조건 충족 시 예시'} (기준{' '}
         {money(card.minimum)})
       </p>
       <dl className="calculation">
@@ -349,7 +349,7 @@ export function Cards({
                 <span>월 혜택</span>
                 <Amount label="월 혜택" value={current} digits={7} onChange={onCurrent} />
                 <p className="mb-note">
-                  한 달 평균 할인·적립액에서 연회비를 12로 나눈 금액을 빼세요.
+                  한 달 평균 할인과 적립액에서 연회비를 12로 나눈 금액을 빼세요.
                 </p>
               </div>
             ) : (
@@ -368,7 +368,7 @@ export function Cards({
             {average &&
               monthBest &&
               monthBest.card !== verdict.best.card &&
-              ' · ' + month + '월만 보면 ' + monthBest.card.name + '가 1위예요'}
+              ', ' + month + '월만 보면 ' + monthBest.card.name + '가 1위예요'}
           </span>
         </div>
         {bank && (

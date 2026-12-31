@@ -32,7 +32,7 @@ interface ChangeRow {
 const MAX_CHANGES = 10
 const methodNotes: Record<AmortizingMethod, string> = {
   EQUAL_PAYMENT:
-    '거치가 끝난 첫 회차와 금리가 바뀌는 회차마다 남은 원금·남은 회차로 월 상환액을 다시 계산합니다.',
+    '거치가 끝난 첫 회차와 금리가 바뀌는 회차마다 남은 원금, 남은 회차로 월 상환액을 다시 계산합니다.',
   EQUAL_PRINCIPAL:
     '상환 기간 동안 같은 원금을 갚습니다. 금리가 바뀌면 이자만 달라지고 원금은 그대로입니다.',
 }
@@ -246,10 +246,10 @@ export default function VariableLoanTool() {
           <>
             <p className="tool-headline">
               총 이자 <strong>{wonText(result.totalInterest)}</strong>
-              <span>고정금리·거치 없음 대비 {signedWon(result.interestDifference)}</span>
+              <span>고정금리와 거치 없음 대비 {signedWon(result.interestDifference)}</span>
             </p>
             <ResultTable
-              caption={`원금 ${wonText(result.principal)} · ${result.termMonths}개월(거치 ${result.graceMonths}개월) · 처음 연 ${rate(result.annualRate)}% · ${amortizingLabels[result.method]}`}
+              caption={`원금 ${wonText(result.principal)}, ${result.termMonths}개월(거치 ${result.graceMonths}개월), 처음 연 ${rate(result.annualRate)}%, ${amortizingLabels[result.method]}`}
               rows={[
                 ['첫 회 납입액', wonText(result.firstPayment)],
                 ...(result.graceMonths > 0

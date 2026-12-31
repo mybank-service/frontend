@@ -91,7 +91,7 @@ export default function GoalTool() {
               <span>1,000원 단위로 올려 찾은 가장 작은 월 납입액</span>
             </p>
             <ResultTable
-              caption={`목표 ${wonText(result.targetAmount)} · ${result.termMonths}개월 · 연 ${rate(result.annualRate)}% · ${taxTypeLabels[result.taxType]}`}
+              caption={`목표 ${wonText(result.targetAmount)}, ${result.termMonths}개월, 연 ${rate(result.annualRate)}%, ${taxTypeLabels[result.taxType]}`}
               rows={[
                 ['월 납입액', wonText(result.monthlyDeposit), true],
                 ['총 납입액', wonText(result.totalDeposit)],

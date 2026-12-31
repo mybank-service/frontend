@@ -119,8 +119,8 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
       </section>
       <p className="notice sim-lead-notice">
         <AppIcon name="shield" size={16} /> 실제 계좌가 아닌 학습용 가상 자금입니다. 리포트는 추가
-        전용 원장을 서버가 합산한 결과이며({report.ruleVersion} · {report.reportRuleVersion}),
-        중도해지 손실·만기후이율 비교는 원장에 반영되지 않는 교육용 가정 비교입니다. 투자 자문이나
+        전용 원장을 서버가 합산한 결과이며({report.ruleVersion}, {report.reportRuleVersion}),
+        중도해지 손실과 만기후이율 비교는 원장에 반영되지 않는 교육용 가정 비교입니다. 투자 자문이나
         상품 추천이 아닙니다.
       </p>
 
@@ -164,8 +164,8 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
         </dl>
         <p className="sim-help">
           넣은 돈 {wonText(totals.contributed)} + 세후 이자 {wonText(totals.netInterest)} = 총자산{' '}
-          {wonText(totals.finalAssets)}. 가입·이체·만기 지급은 내 계좌끼리 돈을 옮긴 것이라 총자산을
-          바꾸지 않습니다. 아직 결산되지 않은 파킹 이자는 총자산에 들어가지 않습니다.
+          {wonText(totals.finalAssets)}. 가입, 이체, 만기 지급은 내 계좌끼리 돈을 옮긴 것이라
+          총자산을 바꾸지 않습니다. 아직 결산되지 않은 파킹 이자는 총자산에 들어가지 않습니다.
         </p>
       </section>
 
@@ -176,7 +176,7 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
         <div className="sim-table-wrap">
           <table className="sim-table">
             <caption className="sim-sr-only">
-              계좌별 원금·이자·세금과 세후 이자 비중(가입 순)
+              계좌별 원금, 이자, 세금과 세후 이자 비중(가입 순)
             </caption>
             <thead>
               <tr>
@@ -288,7 +288,7 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
                           {item.name}
                         </th>
                         <td data-label="보유 기간">
-                          {loss.elapsedMonths}개월 ({loss.elapsedDays}일) · {simDate(item.closedOn)}{' '}
+                          {loss.elapsedMonths}개월 ({loss.elapsedDays}일), {simDate(item.closedOn)}{' '}
                           해지
                         </td>
                         <td data-label="적용 이율">
@@ -356,7 +356,7 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
                   <h3>
                     {item.name}{' '}
                     <small>
-                      만기 {simDate(post.maturityDate)} · 지급액 {won(post.payout)}
+                      만기 {simDate(post.maturityDate)}, 지급액 {won(post.payout)}
                     </small>
                   </h3>
                   <p>{postMaturitySummary(post, report.parkingRate)}</p>
@@ -370,13 +370,13 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
                     <div>
                       <dt>만기후이율 가정</dt>
                       <dd>
-                        연 {rate(post.appliedRate)}% · 세후 {won(post.netInterest)}
+                        연 {rate(post.appliedRate)}%, 세후 {won(post.netInterest)}
                       </dd>
                     </div>
                     <div>
                       <dt>파킹통장 금리 추정</dt>
                       <dd>
-                        연 {rate(report.parkingRate)}% · 세후 {won(post.parkingNetInterest)}
+                        연 {rate(report.parkingRate)}%, 세후 {won(post.parkingNetInterest)}
                       </dd>
                     </div>
                   </dl>

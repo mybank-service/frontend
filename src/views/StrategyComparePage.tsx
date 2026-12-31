@@ -164,7 +164,7 @@ function PlanColumn({ label, saved }: { label: string; saved: SavedStrategy }) {
         {label}. <Link to={`/strategy/saves/${saved.id}`}>{saved.name}</Link>
       </h2>
       <p className="strategy-saves-meta">
-        {dateTime(saved.createdAt)} 저장 · 규칙 {saved.ruleVersion} · 금리표 {saved.ratesVersion}
+        {dateTime(saved.createdAt)} 저장, 규칙 {saved.ruleVersion}, 금리표 {saved.ratesVersion}
       </p>
       <InputFacts input={saved.input} />
       <h3 className="sim-subheading">실행 순서</h3>
@@ -175,7 +175,7 @@ function PlanColumn({ label, saved }: { label: string; saved: SavedStrategy }) {
             <li key={action.order}>
               <span>
                 {action.order}. {action.title}
-                <small> · {actionTypeLabel(action.type)}</small>
+                <small>, {actionTypeLabel(action.type)}</small>
               </span>
               <span className={`sim-badge tone-${status.tone}`}>{status.label}</span>
             </li>

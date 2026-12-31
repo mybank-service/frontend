@@ -86,7 +86,7 @@ export default function Guide({ policy }: { policy: HousingPolicy }) {
         <SourceList
           sources={policy.sources.map((source) => ({
             title: source.title,
-            publisher: `${source.publisher} · ${source.effectiveOn} 기준`,
+            publisher: `${source.publisher}, ${source.effectiveOn} 기준`,
             url: source.url,
             checkedOn: policy.checkedOn,
           }))}

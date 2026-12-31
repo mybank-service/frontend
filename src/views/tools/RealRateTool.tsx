@@ -146,7 +146,7 @@ export default function RealRateTool() {
               {result.interpretationMessage}
             </p>
             <ResultTable
-              caption={`명목 연 ${rate(result.nominalRate)}% · 물가 연 ${signedPercent(result.inflationRate)}%(가정) · 세율 ${rate(result.taxRatePercent)}%`}
+              caption={`명목 연 ${rate(result.nominalRate)}%, 물가 연 ${signedPercent(result.inflationRate)}%(가정), 세율 ${rate(result.taxRatePercent)}%`}
               rows={[
                 ['세후 명목 수익률', `연 ${signedPercent(result.afterTaxNominalRate)}%`],
                 ['세전 실질 수익률', `연 ${signedPercent(result.realRateBeforeTax)}%`],
@@ -166,7 +166,7 @@ export default function RealRateTool() {
             {result.amount && (
               <>
                 <ResultTable
-                  caption={`원금 ${wonText(result.amount.principal)} · ${result.amount.termMonths}개월 단리 정기예금 · ${taxMethodLabels[result.amount.taxMethod]}`}
+                  caption={`원금 ${wonText(result.amount.principal)}, ${result.amount.termMonths}개월 단리 정기예금, ${taxMethodLabels[result.amount.taxMethod]}`}
                   rows={[
                     ['세전 이자', wonText(result.amount.interest)],
                     ['이자소득세', wonText(result.amount.incomeTax)],

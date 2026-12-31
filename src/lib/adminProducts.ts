@@ -36,7 +36,7 @@ const rules = {
   rate: '0~100 사이의 숫자를 소수점 셋째 자리까지 입력해 주세요.',
   amount: '1원부터 100억원까지 원 단위 정수로 입력해 주세요.',
   term: '1개월부터 600개월까지 정수로 입력해 주세요.',
-  explanation: '영문·숫자·마침표(.)·밑줄(_)·하이픈(-)으로 40자 이내로 입력해 주세요.',
+  explanation: '영문, 숫자, 마침표(.), 밑줄(_), 하이픈(-)으로 40자 이내로 입력해 주세요.',
 }
 /** Form order, so the first invalid input can receive focus. */
 export const fieldOrder = [

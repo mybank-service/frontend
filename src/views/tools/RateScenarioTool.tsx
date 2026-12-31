@@ -370,8 +370,8 @@ export default function RateScenarioTool() {
           </legend>
           <p className="form-help" id="scenarios-help">
             몇 개월째부터 기준금리가 현재보다 몇 %p 달라지는지 넣습니다. 변동폭은 늘{' '}
-            <strong>현재 금리 대비</strong>이고 대출·예금 금리에 같은 폭으로 반영됩니다. &lsquo;현재
-            금리 유지&rsquo;는 자동으로 함께 계산합니다.
+            <strong>현재 금리 대비</strong>이고 대출과 예금 금리에 같은 폭으로 반영됩니다.
+            &lsquo;현재 금리 유지&rsquo;는 자동으로 함께 계산합니다.
           </p>
           {fieldErrors.scenarios && (
             <p className="bank-application-error">{fieldErrors.scenarios}</p>
@@ -502,7 +502,7 @@ export default function RateScenarioTool() {
             <p className="tool-headline">
               시나리오 {result.scenarios.length - 1}개 비교
               <span>
-                대출 {wonText(result.loan.principal)} · {result.loan.termMonths}개월 · 현재 연{' '}
+                대출 {wonText(result.loan.principal)}, {result.loan.termMonths}개월, 현재 연{' '}
                 {rate(result.loan.annualRate)}%
               </span>
             </p>
@@ -562,8 +562,8 @@ export default function RateScenarioTool() {
                 <TableScroll captionId="rate-deposit-caption">
                   <table className="tool-table rate-compare">
                     <caption id="rate-deposit-caption">
-                      시나리오별 예금 이자 비교(원금 {wonText(result.deposit.principal)} ·{' '}
-                      {result.deposit.termMonths}개월 · 현재 연 {rate(result.deposit.annualRate)}% ·{' '}
+                      시나리오별 예금 이자 비교(원금 {wonText(result.deposit.principal)},{' '}
+                      {result.deposit.termMonths}개월, 현재 연 {rate(result.deposit.annualRate)}%,{' '}
                       {taxTypeLabels[result.deposit.taxType]})
                     </caption>
                     <thead>

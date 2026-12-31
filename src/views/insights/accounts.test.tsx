@@ -249,12 +249,12 @@ describe('simulation accounts', () => {
     const shown = (item: SimAccount) => view(sandbox([item]), true)
     const preferentials = [{ code: 'AUTO_TRANSFER' }] as SimAccount['preferentials']
     expect(shown({ ...housing, appliedRate: '2.300', preferentials: [] })).toContain(
-      '청약통장 · 연 2.3% (지금 해지하면)',
+      '청약통장, 연 2.3% (지금 해지하면)',
     )
     expect(shown({ ...base, appliedRate: '4.000', preferentials })).toContain(
-      '적금 · 연 4.0% (기본 2.0%)',
+      '적금, 연 4.0% (기본 2.0%)',
     )
-    expect(shown(base)).toMatch(/적금 · 연 2\.0% (?!\()/)
+    expect(shown(base)).toMatch(/적금, 연 2\.0% (?!\()/)
   })
   it('tells about a failure on both screens', () => {
     for (const home of [true, false])

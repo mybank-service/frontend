@@ -140,7 +140,7 @@ export function ScheduleChart({
   const last = schedule[schedule.length - 1]
   return (
     <figure className="tool-chart">
-      <figcaption>회차별 납입액 구성(원금·이자)</figcaption>
+      <figcaption>회차별 납입액 구성(원금과 이자)</figcaption>
       <svg
         className="tool-schedule-chart"
         viewBox={`0 0 ${width} ${height}`}

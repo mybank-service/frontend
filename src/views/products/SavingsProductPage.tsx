@@ -233,7 +233,7 @@ export function ProductDetail({
           <>
             <p>만기 전에 해지하면 약정 금리보다 낮은 이율을 받아요.</p>
             <table className="tool-table tool-statement">
-              <caption>{term.months}개월 상품 기준 · 가정값 · 세전</caption>
+              <caption>{term.months}개월 상품 기준, 가정값, 세전</caption>
               <tbody>
                 {earlyTerminationRows(detail.earlyTermination, term.months).map(
                   ({ rule, label }) => (
@@ -447,7 +447,7 @@ export function PreviewResult({
       {preview && (
         <>
           <ResultTable
-            caption={`${preview.months}개월 · 연 ${rate(preview.annualRate)}% · 단리 · 일반과세`}
+            caption={`${preview.months}개월, 연 ${rate(preview.annualRate)}%, 단리, 일반과세`}
             rows={[
               ['원금', wonText(preview.paid)],
               ['세전 이자', wonText(preview.interest)],

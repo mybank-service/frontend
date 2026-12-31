@@ -129,7 +129,7 @@ export default function StrategySavesPage() {
         <>
           <div className="strategy-saves-toolbar">
             <p>
-              저장 {view.list.items.length} / {view.list.limit}개 · 비교할 전략 {selected.length}
+              저장 {view.list.items.length} / {view.list.limit}개, 비교할 전략 {selected.length}
               /2개 선택
             </p>
             <button
@@ -160,7 +160,7 @@ export default function StrategySavesPage() {
                       <Link to={`/strategy/saves/${item.id}`}>{item.name}</Link>
                     </h2>
                     <p className="strategy-saves-meta">
-                      {dateTime(item.createdAt)} 저장 · 규칙 {item.ruleVersion} · 금리표{' '}
+                      {dateTime(item.createdAt)} 저장, 규칙 {item.ruleVersion}, 금리표{' '}
                       {item.ratesVersion}
                     </p>
                     <dl className="sim-facts">

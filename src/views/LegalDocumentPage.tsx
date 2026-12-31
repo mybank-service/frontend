@@ -113,9 +113,9 @@ export default function LegalDocumentPage({ code }: { code: LegalCode }) {
                   <li key={item.version}>
                     <Link to={`${legalPaths[code]}?version=${encodeURIComponent(item.version)}`}>
                       {item.version}
-                    </Link>{' '}
-                    · 시행일 {item.effectiveDate}
-                    {item.current ? ' · 현재' : ''}
+                    </Link>
+                    , 시행일 {item.effectiveDate}
+                    {item.current ? ', 현재' : ''}
                   </li>
                 ))}
               </ul>

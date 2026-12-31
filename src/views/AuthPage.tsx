@@ -309,11 +309,11 @@ export default function AuthPage() {
           </h2>
           <p>
             실제 자금 이동 없이 <br />
-            예·적금 운용과 대출 업무를 경험해 보세요.
+            예적금 운용과 대출 업무를 경험해 보세요.
           </p>
           <ul>
             <li>가상 정보로 회원가입</li>
-            <li>모의 운용에서 예·적금 가입과 시간 진행</li>
+            <li>모의 운용에서 예적금 가입과 시간 진행</li>
             <li>대출 상품 신청과 접수 내역 조회</li>
           </ul>
           <Link to="/guide" className="button button-outline small">
@@ -325,7 +325,7 @@ export default function AuthPage() {
       <div className="auth-bottom-notice">
         <AppIcon name="info" size={19} />
         <p>
-          금융업무 학습을 위한 시뮬레이션입니다. 실제 개인정보·금융정보 대신 가상의 정보로 이용해
+          금융업무 학습을 위한 시뮬레이션입니다. 실제 개인정보와 금융정보 대신 가상의 정보로 이용해
           주세요.
         </p>
       </div>

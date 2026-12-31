@@ -83,7 +83,7 @@ export function AccountList({ sources }: { sources: Account[] }) {
             <Row
               key={id}
               name={label}
-              detail={[institution, maskedNumber].filter(Boolean).join(' · ')}
+              detail={[institution, maskedNumber].filter(Boolean).join(', ')}
               balance={balance}
             />
           ))}
@@ -176,7 +176,7 @@ export default function Accounts({
 /** 모의 운용 화면과 같은 금리와 설명 */
 function rateText(account: SimAccount) {
   const { rate: shown, note } = accountRate(account)
-  return ' · 연 ' + rate(shown) + '%' + (note && ' (' + note + ')')
+  return ', 연 ' + rate(shown) + '%' + (note && ' (' + note + ')')
 }
 
 type Simulation = 'loading' | 'none' | 'error' | Sandbox
@@ -250,7 +250,7 @@ export function SimulationView({
               detail={
                 accountKindLabel(account.kind) +
                 rateText(account) +
-                (account.maturityDate ? ' · 만기 ' + simDate(account.maturityDate) : '')
+                (account.maturityDate ? ', 만기 ' + simDate(account.maturityDate) : '')
               }
               balance={account.balance}
             />
@@ -278,7 +278,7 @@ export function SimulationView({
     </div>
   ) : (
     <section className="mb-panel accounts" aria-labelledby="simulation-accounts-title">
-      <h2 id="simulation-accounts-title">모의 예·적금</h2>
+      <h2 id="simulation-accounts-title">모의 예적금</h2>
       {body}
     </section>
   )

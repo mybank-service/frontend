@@ -131,7 +131,7 @@ export default function StaffLoansPage() {
                   <th scope="col" className="bank-amount-cell">
                     남은 원금
                   </th>
-                  <th scope="col">납부·금리</th>
+                  <th scope="col">납부와 금리</th>
                   <th scope="col">상태</th>
                   <th scope="col">
                     <span className="bank-sr-only">상세 조회</span>
@@ -154,8 +154,8 @@ export default function StaffLoansPage() {
                     <td className="bank-amount-cell" data-label="남은 원금">
                       {won(loan.outstandingPrincipal)}
                     </td>
-                    <td data-label="납부·금리">
-                      {loan.paidInstallments}/{loan.termMonths}회 · 연{' '}
+                    <td data-label="납부와 금리">
+                      {loan.paidInstallments}/{loan.termMonths}회, 연{' '}
                       {rate(loan.annualInterestRate)}%
                     </td>
                     <td data-label="상태">

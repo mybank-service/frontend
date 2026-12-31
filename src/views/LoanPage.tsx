@@ -192,7 +192,7 @@ export default function LoanPage() {
               <div>
                 <dt>신청 내역</dt>
                 <dd>
-                  <Link to={`/applications/${loan.applicationId}`}>신청·약정 내용 보기</Link>
+                  <Link to={`/applications/${loan.applicationId}`}>신청과 약정 내용 보기</Link>
                 </dd>
               </div>
             }
@@ -215,7 +215,7 @@ export default function LoanPage() {
                     <div>
                       <dt>납입액</dt>
                       <dd>
-                        {won(next.payment)} (원금 {won(next.principal)} · 이자 {won(next.interest)})
+                        {won(next.payment)} (원금 {won(next.principal)}, 이자 {won(next.interest)})
                       </dd>
                     </div>
                   </dl>
@@ -316,7 +316,7 @@ export default function LoanPage() {
                 <div>
                   <dt>구성</dt>
                   <dd>
-                    원금 {won(next.principal)} · 이자 {won(next.interest)}
+                    원금 {won(next.principal)}, 이자 {won(next.interest)}
                   </dd>
                 </div>
                 <div>

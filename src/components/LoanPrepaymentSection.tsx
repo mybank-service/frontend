@@ -264,7 +264,7 @@ export default function LoanPrepaymentSection({
             className="button button-outline"
             disabled={previewing || command.pending}
           >
-            {previewing ? '계산 중…' : '수수료·상환액 미리보기'}
+            {previewing ? '계산 중…' : '수수료와 상환액 미리보기'}
           </button>
         </div>
       </form>
@@ -295,8 +295,8 @@ export default function LoanPrepaymentSection({
       )}
       <p className="bank-section-help">
         <AppIcon name="info" size={14} /> 중도상환수수료 = 상환 원금 × 수수료율 × (면제기간 −
-        경과일수) ÷ 면제기간(원 미만 버림)이며 면제기간이 지나면 0원입니다. 수수료율 1.2%·면제기간
-        3년(1,095일)·최소 금액은 규칙 세트 <code>LOAN_PREPAY_V1</code>의 교육용 가정값으로, 상품
+        경과일수) ÷ 면제기간(원 미만 버림)이며 면제기간이 지나면 0원입니다. 수수료율 1.2%, 면제기간
+        3년(1,095일), 최소 금액은 규칙 세트 <code>LOAN_PREPAY_V1</code>의 교육용 가정값으로, 상품
         정책이나 실제 은행 수수료가 아니고 상환 권유도 아닙니다.
       </p>
       <ConfirmDialog
@@ -346,7 +346,7 @@ export default function LoanPrepaymentSection({
                 차) 가상 결제 자금 {won(current.principal)} / 대) 대출채권 {won(current.principal)}
                 {current.fee > 0 && (
                   <>
-                    {' · '}차) 가상 결제 자금 {won(current.fee)} / 대) 수수료수익 {won(current.fee)}
+                    {', '}차) 가상 결제 자금 {won(current.fee)} / 대) 수수료수익 {won(current.fee)}
                   </>
                 )}
               </dd>
@@ -382,14 +382,14 @@ function PreviewSummary({ preview }: { preview: PrepaymentPreview }) {
         <div>
           <dt>상환일 (가상)</dt>
           <dd>
-            {loanDate(preview.businessDate)} · 실행 후 {preview.elapsedDays.toLocaleString('ko-KR')}
+            {loanDate(preview.businessDate)}, 실행 후 {preview.elapsedDays.toLocaleString('ko-KR')}
             일 경과
           </dd>
         </div>
         <div>
           <dt>수수료율 (교육용 가정값)</dt>
           <dd>
-            {feeRateLabel(preview.feeRate)} · 면제기간{' '}
+            {feeRateLabel(preview.feeRate)}, 면제기간{' '}
             {preview.exemptionDays.toLocaleString('ko-KR')}일
             {preview.elapsedDays >= preview.exemptionDays && ' (면제기간 경과)'}
           </dd>

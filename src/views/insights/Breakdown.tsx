@@ -130,7 +130,7 @@ export function Ledger({
         <h2>{full ? '지출 내역' : '최근 지출'}</h2>
         {full ? (
           <span className="mb-note">
-            {visible.length}건 · {money(visible.reduce((n, r) => n + r.amount, 0))}
+            {visible.length}건, {money(visible.reduce((n, r) => n + r.amount, 0))}
           </span>
         ) : (
           <More to="/spending#ledger" />
@@ -190,7 +190,7 @@ export function Ledger({
             <b>{row.merchant}</b>
             <small>
               {month}월 {row.id.startsWith('manual-') ? '합계' : row.day + '일'}
-              {onFix && (row.account ? ' · 계좌' : ' · 카드')}
+              {onFix && (row.account ? ', 계좌' : ', 카드')}
               {full && onFix && !row.id.startsWith('manual-') ? (
                 <select
                   className="fix-category"
@@ -203,7 +203,7 @@ export function Ledger({
                   ))}
                 </select>
               ) : (
-                ' · ' + row.category
+                ', ' + row.category
               )}
             </small>
           </div>

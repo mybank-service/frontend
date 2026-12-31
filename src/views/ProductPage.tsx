@@ -166,7 +166,7 @@ export default function ProductPage() {
         product && (
           <>
             <section className="bank-product-detail-heading">
-              <span className="bank-product-tag">고정금리 · 가상 금융상품</span>
+              <span className="bank-product-tag">고정금리, 가상 금융상품</span>
               <h2>{product.name}</h2>
               <p>{product.description}</p>
             </section>
@@ -231,7 +231,7 @@ export default function ProductPage() {
                     접수 시점의 상품 조건이 신청 내역에 보관되며 모의 심사는 이 조건으로 진행됩니다.
                   </p>
                   <p>
-                    신청 접수 후 모의 심사에서 승인되면 약정·대출 실행·회차 상환까지 가상 자금으로
+                    신청 접수 후 모의 심사에서 승인되면 약정, 대출 실행, 회차 상환까지 가상 자금으로
                     체험할 수 있습니다.
                   </p>
                 </div>

@@ -54,7 +54,7 @@ export default function DashboardPage({ report }: { report: ReturnType<typeof us
       <section className="page-title bank-title-actions">
         <div>
           <h1>내 계좌</h1>
-          <p>{user?.name}님의 계좌와 모의 예·적금, 대출을 한곳에서 확인하세요.</p>
+          <p>{user?.name}님의 계좌와 모의 예적금, 대출을 한곳에서 확인하세요.</p>
         </div>
       </section>
 
@@ -75,7 +75,7 @@ export default function DashboardPage({ report }: { report: ReturnType<typeof us
         <div className="bank-overview-heading">
           <h2 id="bank-overview-title">대출 신청 현황</h2>
           <span>
-            내가 신청한 내역을 기준으로 표시합니다. 심사 승인에는 이후 약정·상환 중·완납 신청도
+            내가 신청한 내역을 기준으로 표시합니다. 심사 승인에는 이후 약정, 상환 중, 완납 신청도
             포함합니다.
           </span>
         </div>
@@ -88,7 +88,7 @@ export default function DashboardPage({ report }: { report: ReturnType<typeof us
             </strong>
           </div>
           <div>
-            <span>접수 · 심사 진행</span>
+            <span>접수, 심사 진행</span>
             <strong>
               {pending || error ? '—' : inReview}
               <small>건</small>
@@ -191,8 +191,8 @@ export default function DashboardPage({ report }: { report: ReturnType<typeof us
           </div>
         )}
         <p className="bank-section-help">
-          신청 접수·내역 조회와 모의 심사 결과(승인 시 확정 조건, 거절 시 안내)를 제공합니다. 승인된
-          신청은 상세 화면에서 약정과 대출 실행을 진행할 수 있습니다.
+          신청 접수, 내역 조회와 모의 심사 결과(승인 시 확정 조건, 거절 시 안내)를 제공합니다.
+          승인된 신청은 상세 화면에서 약정과 대출 실행을 진행할 수 있습니다.
         </p>
       </section>
 

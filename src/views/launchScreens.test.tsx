@@ -72,7 +72,7 @@ describe('service introduction', () => {
     for (const target of targets) expect(routeTitle(target), target).not.toBeNull()
   })
   it('marks screens that need an account', () => {
-    expect(html).toMatch(/예·적금 모의 운용<small>고객 로그인<\/small>/)
+    expect(html).toMatch(/예적금 모의 운용<small>고객 로그인<\/small>/)
     expect(html).toMatch(/직원 업무<small>직원 계정<\/small>/)
   })
   it('opens with three things to try and says how the service is built and checked', () => {

@@ -192,7 +192,7 @@ export function AccountView({
           <p>
             <span className={`sim-badge tone-${status.tone}`}>{status.label}</span> 연{' '}
             {rate(shown.rate)}%{shown.note && ` (${shown.note})`}
-            {!housing && ' · 가정값'}
+            {!housing && ', 가정값'}
           </p>
         </div>
       </section>
@@ -498,12 +498,12 @@ function QuoteTable({ detail }: { detail: AccountDetail }) {
               <th scope="row">기간</th>
               {maturity && (
                 <td data-label="만기까지 유지(예상)">
-                  {account.termMonths}개월 · 만기 {simDate(account.maturityDate)}
+                  {account.termMonths}개월, 만기 {simDate(account.maturityDate)}
                 </td>
               )}
               {early && (
                 <td data-label="오늘 해지하면">
-                  {early.elapsedMonths}개월 경과 · {early.elapsedDays}일
+                  {early.elapsedMonths}개월 경과, {early.elapsedDays}일
                 </td>
               )}
             </tr>

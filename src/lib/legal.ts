@@ -97,7 +97,7 @@ export function signupConsentProblem(
   ageConfirmed: boolean,
 ): { message: string; focusId: string } | null {
   const missing = missingAgreements(required, checked)
-  const titles = missing.map((doc) => doc.title).join('·')
+  const titles = missing.map((doc) => doc.title).join(', ')
   if (!ageConfirmed && missing.length > 0)
     return {
       message: `만 14세 이상임을 확인하고 ${titles}에 동의해야 가입할 수 있습니다.`,

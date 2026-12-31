@@ -181,7 +181,7 @@ export const youthPolicy: YouthPolicy = {
       checkedOn: '2026-12-28',
     },
     {
-      title: '청년미래적금 가입 진단·만기 계산기',
+      title: '청년미래적금 가입 진단과 만기 계산기',
       publisher: '서민금융진흥원',
       url: 'https://fill4young.kinfa.or.kr/yfs/joinPreview?action=calculator',
       checkedOn: '2026-12-28',

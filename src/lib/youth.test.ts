@@ -179,11 +179,11 @@ describe('제도 안내 문장', () => {
   })
   it('비율 목록에서 다음 해에만 있는 비율을 예정으로 표시한다', () => {
     expect(contributionOptions(youthPolicy.future.contribution)).toEqual([
-      { percent: 0, label: '0% · 기여금 없음', planned: false },
-      { percent: 6, label: '6% · 일반형', planned: false },
-      { percent: 12, label: '12% · 우대형', planned: false },
-      { percent: 15, label: '15% · 우대형 (2027년 예정)', planned: true },
-      { percent: 25, label: '25% · 비수도권 중소기업 (2027년 예정)', planned: true },
+      { percent: 0, label: '0%, 기여금 없음', planned: false },
+      { percent: 6, label: '6%, 일반형', planned: false },
+      { percent: 12, label: '12%, 우대형', planned: false },
+      { percent: 15, label: '15%, 우대형 (2027년 예정)', planned: true },
+      { percent: 25, label: '25%, 비수도권 중소기업 (2027년 예정)', planned: true },
     ])
   })
   it('가구 소득 이유에 그 가구의 기준 금액을 적는다', () => {

@@ -35,11 +35,11 @@ export interface LearningPath {
 export const fetchLearningPath = (signal?: AbortSignal) =>
   request<LearningPath>('/learning/path', { signal })
 
-/** One line of totals for a stage or the whole path, e.g. "개념 3개 · 15분 · 확인 문제 9문항". */
+/** One line of totals for a stage or the whole path, e.g. "개념 3개, 15분, 확인 문제 9문항". */
 export function pathTotals(totals: {
   conceptCount: number
   readMinutes: number
   questionCount: number
 }): string {
-  return `개념 ${totals.conceptCount}개 · ${totals.readMinutes}분 · 확인 문제 ${totals.questionCount}문항`
+  return `개념 ${totals.conceptCount}개, ${totals.readMinutes}분, 확인 문제 ${totals.questionCount}문항`
 }

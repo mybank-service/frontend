@@ -247,7 +247,7 @@ export default function OpenAccountPanel({
                 (error instanceof ApiError && error.fieldErrors.amount) ||
                 undefined
               }
-              help={`${amountText(draft.product)} · 파킹통장 잔액 ${won(sandbox.summary.parkingBalance)}`}
+              help={`${amountText(draft.product)}, 파킹통장 잔액 ${won(sandbox.summary.parkingBalance)}`}
             />
             <p className="sim-help">{joinNote(draft.product)}</p>
             <div ref={errorBox}>
@@ -271,10 +271,10 @@ function joinNote(product: SavingsProduct) {
     : `${pay} 만기 전에 해지하면 낮은 이율을 받아요.`
 }
 
-/** `6·12·24개월`, or nothing for the housing account. */
+/** `6, 12, 24개월`, or nothing for the housing account. */
 const termsText = (product: SavingsProduct) => {
   const months = product.terms.flatMap((term) => (term.months === null ? [] : [term.months]))
-  return months.length ? `${months.join('·')}개월` : '만기 없음'
+  return months.length ? `${months.join(', ')}개월` : '만기 없음'
 }
 
 export function ProductButtons({
@@ -305,7 +305,7 @@ export function ProductButtons({
                   {product.code === HOUSING
                     ? `기간에 따라 연 ${rate(term.baseRate)}~${rate(term.maxRate)}%`
                     : product.preferentials.length
-                      ? `기본 ${rate(term.baseRate)}% · 최고 ${rate(term.maxRate)}%`
+                      ? `기본 ${rate(term.baseRate)}%, 최고 ${rate(term.maxRate)}%`
                       : `연 ${rate(term.baseRate)}%`}
                   {product.terms.length > 1 && ` (${term.months}개월)`}
                 </span>

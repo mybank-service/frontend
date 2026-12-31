@@ -32,7 +32,7 @@ import {
 } from './parts'
 
 const residences: Record<Residence, string> = {
-  SEOUL_BUSAN: '서울·부산',
+  SEOUL_BUSAN: '서울과 부산',
   METRO: '그 밖의 광역시',
   OTHER: '그 밖의 지역',
 }
@@ -88,8 +88,8 @@ function Conditions({ side, input, name }: { side: RankSide; input: RankInput; n
             <>
               {label}
               <small>
-                필요 {need} · 내 값 {mine}
-                {!check.met && check.metOn && ` · ${koreanDate(check.metOn)}에 채워져요`}
+                필요 {need}, 내 값 {mine}
+                {!check.met && check.metOn && `, ${koreanDate(check.metOn)}에 채워져요`}
               </small>
             </>,
             <span className={check.met ? undefined : 'housing-unmet'}>
@@ -134,7 +134,7 @@ export function RankAnswer({ input, result }: { input: RankInput; result: RankRe
         {privateMore.length > 0 && <p>{privateMore.join('. ')}.</p>}
         <p className="housing-note">국민주택이 아닌 집</p>
         <ResultTable
-          caption={`면적별 예치금 · 주민등록 주소 ${residences[input.residence]} 기준 · 내 잔액 ${koreanWon(input.balance)}`}
+          caption={`면적별 예치금, 주민등록 주소 ${residences[input.residence]} 기준, 내 잔액 ${koreanWon(input.balance)}`}
           rows={result.private.areas.map((area) => [
             <>
               {areas[area.area]}
@@ -235,7 +235,7 @@ export default function RankTab({
           error={errorOf('region')}
         >
           <p className="bank-application-help">
-            1순위에 필요한 가입 기간을 정해요. 수도권은 서울·인천·경기예요.
+            1순위에 필요한 가입 기간을 정해요. 수도권은 서울, 인천, 경기예요.
           </p>
           {policy && (
             <details className="housing-details">

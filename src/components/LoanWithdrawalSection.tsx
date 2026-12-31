@@ -179,7 +179,7 @@ export default function LoanWithdrawalSection({
           </div>
         </dl>
         <p>
-          원래 실행 거래는 그대로 두고 반대 거래를 추가합니다. 실제 반환·출금이 아닌 가상 자금
+          원래 실행 거래는 그대로 두고 반대 거래를 추가합니다. 실제 반환과 출금이 아닌 가상 자금
           처리입니다.
         </p>
         <label className="bank-confirm-acknowledge">

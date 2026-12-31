@@ -80,7 +80,7 @@ describe('content paragraphs', () => {
 describe('learning path totals', () => {
   it('summarises a stage or the whole path in one line', () => {
     expect(pathTotals({ conceptCount: 3, readMinutes: 15, questionCount: 9 })).toBe(
-      '개념 3개 · 15분 · 확인 문제 9문항',
+      '개념 3개, 15분, 확인 문제 9문항',
     )
   })
 })

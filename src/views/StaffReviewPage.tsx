@@ -231,7 +231,7 @@ export default function StaffReviewPage() {
           >
             <div className="bank-statement-heading">
               <div>
-                <span>신청 상품 · 정책 버전 {detail.application.policyVersion}</span>
+                <span>신청 상품, 정책 버전 {detail.application.policyVersion}</span>
                 <h2 id="staff-review-title">{detail.application.productName}</h2>
               </div>
               <span className={`status-badge ${detail.status.toLowerCase()}`}>
@@ -307,7 +307,7 @@ export default function StaffReviewPage() {
                       : `${evaluation.repaymentRatio}%`}
                   </strong>
                   <span>
-                    기준 {evaluation.thresholdPercent}% 이하 · {evaluation.ruleVersion}
+                    기준 {evaluation.thresholdPercent}% 이하, {evaluation.ruleVersion}
                   </span>
                 </div>
                 <dl className="details-list">
@@ -332,7 +332,7 @@ export default function StaffReviewPage() {
                   <div>
                     <dt>평가 시각</dt>
                     <dd>
-                      {dateTime(detail.review!.startedAt)} · {detail.review!.startedBy.name}
+                      {dateTime(detail.review!.startedAt)}, {detail.review!.startedBy.name}
                     </dd>
                   </div>
                 </dl>
@@ -355,7 +355,7 @@ export default function StaffReviewPage() {
               <div className="section-heading">
                 <div>
                   <h2 id="staff-decision-title">심사 결정</h2>
-                  <p>결정은 변경·취소할 수 없습니다.</p>
+                  <p>결정은 변경, 취소할 수 없습니다.</p>
                 </div>
               </div>
               <dl className="details-list staff-decision-list">
@@ -370,15 +370,15 @@ export default function StaffReviewPage() {
                 <div>
                   <dt>결정</dt>
                   <dd>
-                    {dateTime(decision.decidedAt)} · {decision.decidedBy.name}
+                    {dateTime(decision.decidedAt)}, {decision.decidedBy.name}
                   </dd>
                 </div>
                 {decision.approvedTerms && (
                   <div>
                     <dt>확정 조건</dt>
                     <dd>
-                      {won(decision.approvedTerms.amount)} · {decision.approvedTerms.termMonths}개월
-                      · 연 {rate(decision.approvedTerms.annualInterestRate)}%
+                      {won(decision.approvedTerms.amount)}, {decision.approvedTerms.termMonths}개월,
+                      연 {rate(decision.approvedTerms.annualInterestRate)}%
                     </dd>
                   </div>
                 )}
@@ -450,8 +450,8 @@ export default function StaffReviewPage() {
                 </p>
               )}
               <p className="bank-section-help">
-                시작·승인·거절은 다른 담당자와 동시에 처리하면 먼저 반영된 한 건만 성공합니다.
-                취소·재심사·조건 조정은 제공하지 않습니다.
+                시작, 승인, 거절은 다른 담당자와 동시에 처리하면 먼저 반영된 한 건만 성공합니다.
+                취소, 재심사, 조건 조정은 제공하지 않습니다.
               </p>
             </section>
           )}
@@ -468,7 +468,7 @@ export default function StaffReviewPage() {
                   <strong>{historyLabel(event.event)}</strong>
                   <span>
                     {dateTime(event.at)}
-                    {event.actor ? ` · ${event.actor.name}` : ' · 고객'}
+                    {event.actor ? `, ${event.actor.name}` : ', 고객'}
                   </span>
                 </li>
               ))}
@@ -523,14 +523,14 @@ export default function StaffReviewPage() {
               <div>
                 <dt>대상 신청</dt>
                 <dd>
-                  {detail.customer.maskedName} · {detail.application.productName}
+                  {detail.customer.maskedName}, {detail.application.productName}
                 </dd>
               </div>
               <div>
                 <dt>신청 조건</dt>
                 <dd>
-                  {won(detail.application.requestedAmount)} · {detail.application.termMonths}개월 ·
-                  연 {rate(detail.application.annualInterestRate)}%
+                  {won(detail.application.requestedAmount)}, {detail.application.termMonths}개월, 연{' '}
+                  {rate(detail.application.annualInterestRate)}%
                 </dd>
               </div>
               {evaluation && (
@@ -539,7 +539,7 @@ export default function StaffReviewPage() {
                   <dd>
                     {ruleResultLabel(evaluation.result)}
                     {evaluation.repaymentRatio !== null &&
-                      ` · 상환 비율 ${evaluation.repaymentRatio}%`}
+                      `, 상환 비율 ${evaluation.repaymentRatio}%`}
                   </dd>
                 </div>
               )}
@@ -567,7 +567,7 @@ export default function StaffReviewPage() {
               <ul className="bank-confirm-effects">
                 <li>신청 조건 그대로 확정 조건으로 저장합니다.</li>
                 <li>
-                  <strong>되돌릴 수 없습니다.</strong> 약정·실행 전이므로 대출금이 지급되지
+                  <strong>되돌릴 수 없습니다.</strong> 약정과 실행 전이므로 대출금이 지급되지
                   않습니다.
                 </li>
               </ul>

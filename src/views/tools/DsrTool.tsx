@@ -369,7 +369,7 @@ export default function DsrTool() {
               <div className="tool-explain">
                 <h3>신규 대출 최대 원금</h3>
                 <p>
-                  입력한 신규 대출 조건(기간·금리·상환 방식)으로는 원금{' '}
+                  입력한 신규 대출 조건(기간, 금리, 상환 방식)으로는 원금{' '}
                   <strong>{wonText(result.candidate.maxPrincipal)}</strong>까지 DSR{' '}
                   {result.thresholdPercent}% 안에 들어갑니다(만 원 단위).
                   {result.candidate.firstPayment != null &&

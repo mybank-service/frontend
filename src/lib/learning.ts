@@ -12,7 +12,7 @@ import type {
   RealRateResult,
 } from './planningTools'
 
-/** Contract: docs/api/banking-learning.md 1장(학습)·2장(계산기). */
+/** Contract: docs/api/banking-learning.md 1장(학습), 2장(계산기). */
 export type CategoryCode =
   'BANKING_BASICS' | 'DEPOSITS' | 'LOANS' | 'RATES_REGULATION' | 'PROTECTION' | 'PLANNING'
 export type Level = 'BASIC' | 'INTERMEDIATE'
@@ -285,9 +285,9 @@ export const calculate = <K extends CalculatorKind>(
 /** Labels for the six category codes; the glossary response carries codes only. */
 export const categoryLabels: Record<CategoryCode, string> = {
   BANKING_BASICS: '은행업 이해',
-  DEPOSITS: '예금·적금',
+  DEPOSITS: '예금과 적금',
   LOANS: '대출',
-  RATES_REGULATION: '금리·규제',
+  RATES_REGULATION: '금리와 규제',
   PROTECTION: '소비자 보호',
   PLANNING: '자산 관리 전략',
 }
@@ -314,7 +314,7 @@ export const calculatorInfo: Record<
 > = {
   deposit: {
     title: '정기예금 계산기',
-    summary: '목돈을 맡겼을 때 세전·세후 이자와 만기 수령액을 계산합니다.',
+    summary: '목돈을 맡겼을 때 세전, 세후 이자와 만기 수령액을 계산합니다.',
     concepts: [
       { slug: 'time-deposits', label: '정기예금' },
       { slug: 'interest-tax', label: '이자에 붙는 세금' },
@@ -330,7 +330,7 @@ export const calculatorInfo: Record<
   },
   loan: {
     title: '대출 상환 계산기',
-    summary: '원리금균등·원금균등·만기일시 방식의 회차별 납입액과 잔액을 계산합니다.',
+    summary: '원리금균등, 원금균등, 만기일시 방식의 회차별 납입액과 잔액을 계산합니다.',
     concepts: [
       { slug: 'repayment-methods', label: '대출을 갚는 세 가지 방법' },
       { slug: 'loan-types', label: '대출의 종류' },
@@ -340,7 +340,7 @@ export const calculatorInfo: Record<
     title: 'DSR 계산기',
     summary: '연소득 대비 연간 원리금 비율과 40% 안에서 빌릴 수 있는 신규 대출 원금을 계산합니다.',
     concepts: [
-      { slug: 'dsr-ltv-dti', label: 'DSR·LTV·DTI' },
+      { slug: 'dsr-ltv-dti', label: 'DSR, LTV, DTI' },
       { slug: 'repayment-methods', label: '대출을 갚는 세 가지 방법' },
     ],
   },
@@ -353,7 +353,7 @@ export const calculatorInfo: Record<
     ],
   },
   'variable-loan': {
-    title: '거치·변동금리 대출 계산기',
+    title: '거치와 변동금리 대출 계산기',
     summary:
       '거치기간과 금리 변경 경로를 넣어 회차별 납입액과 고정금리 대비 이자 차이를 계산합니다.',
     concepts: [
@@ -372,7 +372,7 @@ export const calculatorInfo: Record<
   'account-plan': {
     title: '계좌 설계 계산기',
     summary:
-      '월 소득을 급여·고정지출, 생활비, 비상금, 저축 계좌로 나누는 교육용 배분과 비상금 목표 도달 시점을 계산합니다.',
+      '월 소득을 급여와 고정지출, 생활비, 비상금, 저축 계좌로 나누는 교육용 배분과 비상금 목표 도달 시점을 계산합니다.',
     concepts: [
       { slug: 'choosing-accounts', label: '목적에 맞는 계좌 고르기' },
       { slug: 'saving-strategy', label: '나에게 맞는 은행 활용 전략' },

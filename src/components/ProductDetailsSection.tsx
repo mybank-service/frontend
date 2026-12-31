@@ -188,7 +188,7 @@ export default function ProductDetailsSection({
             <span className="count-tag">{historyError ? '—' : history.length}</span>
           </h2>
           <p>
-            상품명·설명을 바꾸면 새 정보 버전이 추가됩니다. 이전 버전은 수정·삭제되지 않으며 이미
+            상품명과 설명을 바꾸면 새 정보 버전이 추가됩니다. 이전 버전은 수정, 삭제되지 않으며 이미
             접수된 신청에는 접수 당시 상품명이 보관됩니다.
           </p>
         </div>
@@ -386,7 +386,7 @@ export default function ProductDetailsSection({
           </dl>
         )}
         <ul className="bank-confirm-effects">
-          <li>고객 상품 목록·상세와 이후 새 신청에 바뀐 정보가 표시됩니다.</li>
+          <li>고객 상품 목록, 상세와 이후 새 신청에 바뀐 정보가 표시됩니다.</li>
           <li>이미 접수된 신청의 상품명과 정책 조건은 바뀌지 않습니다.</li>
           <li>이전 정보는 이력으로 보존되며 정책 버전은 새로 만들지 않습니다.</li>
         </ul>

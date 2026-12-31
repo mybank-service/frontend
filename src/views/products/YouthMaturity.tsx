@@ -171,7 +171,7 @@ export function MaturityDetail({
         <b>{wonText(comparison.difference)}</b> 많아요.
       </p>
       <ResultTable
-        caption={`월 ${wonText(Number(form.monthly.replace(/\D/g, '')))} · ${result.months}개월 · 연 ${form.rate}% · 기여금 ${form.contributionPercent}%`}
+        caption={`월 ${wonText(Number(form.monthly.replace(/\D/g, '')))}, ${result.months}개월, 연 ${form.rate}%, 기여금 ${form.contributionPercent}%`}
         rows={[
           ['내가 넣은 돈', wonText(result.paid)],
           ['이자(세전)', wonText(result.interest)],

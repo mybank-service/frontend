@@ -141,7 +141,7 @@ describe('account with preferential rates', () => {
   it('renders an account from a server without the new fields', () => {
     const { appliedRate: _rate, preferentials: _preferentials, ...old } = short
     const shown = view({ account: old, transactions: [], installments: null, quote: null })
-    expect(shown).toContain('연 2.0% · 가정값')
+    expect(shown).toContain('연 2.0%, 가정값')
     expect(shown).not.toContain('우대 조건')
   })
   it('warns before closing about what is lost', () => {

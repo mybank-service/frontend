@@ -154,7 +154,7 @@ export default function AdminProductPage() {
       <section className="page-title bank-title-actions">
         <div>
           <h1>상품 상세</h1>
-          <p>현재 정책·상품 정보와 버전 이력을 확인하고 판매 상태를 관리합니다.</p>
+          <p>현재 정책, 상품 정보와 버전 이력을 확인하고 판매 상태를 관리합니다.</p>
         </div>
         <Link to="/admin/products" className="button button-outline">
           상품 목록
@@ -272,7 +272,7 @@ export default function AdminProductPage() {
                 </button>
               </div>
               <p className="bank-section-help">
-                조건 변경은 새 정책 버전으로 발행하며 기존 버전은 수정·삭제되지 않습니다. 판매를
+                조건 변경은 새 정책 버전으로 발행하며 기존 버전은 수정, 삭제되지 않습니다. 판매를
                 중지한 상품은 현재 정책 그대로 판매를 재개할 수 있습니다.
               </p>
             </section>
@@ -295,7 +295,7 @@ export default function AdminProductPage() {
                   정책 버전 이력
                   <span className="count-tag">{historyError ? '—' : history.length}</span>
                 </h2>
-                <p>정책 버전은 수정·삭제되지 않으며 신청에는 접수 시점의 버전이 보관됩니다.</p>
+                <p>정책 버전은 수정, 삭제되지 않으며 신청에는 접수 시점의 버전이 보관됩니다.</p>
               </div>
             </div>
             {historyError ? (
@@ -395,7 +395,7 @@ export default function AdminProductPage() {
               <div>
                 <dt>현재 정책</dt>
                 <dd>
-                  버전 {policy.version} · {rowFor('annualInterestRate').format(policy)}
+                  버전 {policy.version}, {rowFor('annualInterestRate').format(policy)}
                 </dd>
               </div>
               <div>
@@ -404,7 +404,7 @@ export default function AdminProductPage() {
               </div>
             </dl>
             <ul className="bank-confirm-effects">
-              <li>고객 상품 목록·상품 상세에서 제외되고 새 신청을 받을 수 없습니다.</li>
+              <li>고객 상품 목록과 상품 상세에서 제외되고 새 신청을 받을 수 없습니다.</li>
               <li>이미 접수된 신청 내역과 접수 당시 조건은 그대로 조회됩니다.</li>
               <li>
                 판매 중지 동안에는 정책을 발행할 수 없습니다. 판매 재개는 현재 정책 버전 조건 그대로

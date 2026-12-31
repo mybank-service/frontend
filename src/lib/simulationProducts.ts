@@ -219,8 +219,8 @@ export function preferentialGuide(
     case 'FIRST_DEAL':
       return answer(
         accounts.every(({ kind }) => kind === 'PARKING' || kind === 'HOUSING_SUBSCRIPTION'),
-        '이 모의 운용에서 처음 여는 예금·적금이라 받아요.',
-        '이 모의 운용에서 이미 예금·적금을 연 적이 있어 받을 수 없어요.',
+        '이 모의 운용에서 처음 여는 예금과 적금이라 받아요.',
+        '이 모의 운용에서 이미 예금과 적금을 연 적이 있어 받을 수 없어요.',
       )
     case 'HOUSING_ACCOUNT':
       return answer(

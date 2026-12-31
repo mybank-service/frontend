@@ -111,11 +111,11 @@ describe('first rank', () => {
     const shown = text(<RankAnswer input={rankInput} result={rankResult} />)
     expect(shown).toContain('2026년 12월 29일부터 1순위예요')
     expect(shown).toContain('예치금이 모자라요')
-    expect(shown).toContain('필요 24개월 · 내 값 23개월 · 2026년 12월 29일에 채워져요')
-    expect(shown).toContain('필요 300만원 · 내 값 250만원')
+    expect(shown).toContain('필요 24개월, 내 값 23개월, 2026년 12월 29일에 채워져요')
+    expect(shown).toContain('필요 300만원, 내 값 250만원')
     expect(shown).toContain('85㎡ 이하 필요 300만원 50만원 모자람')
     expect(shown).toContain('모든 면적 필요 1,500만원 1,250만원 모자람')
-    expect(shown).toContain('서울·부산 기준')
+    expect(shown).toContain('서울과 부산 기준')
   })
   const tab = (answer: Partial<React.ComponentProps<typeof RankTab>['answer']>) => (
     <RankTab

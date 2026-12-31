@@ -13,7 +13,7 @@ export default function SourceList({ sources }: { sources: Source[] }) {
             <span className="bank-product-sr-only"> (새 창에서 열림)</span>
           </a>
           <span>
-            {source.publisher} · 확인일 {source.checkedOn}
+            {source.publisher}, 확인일 {source.checkedOn}
           </span>
         </li>
       ))}

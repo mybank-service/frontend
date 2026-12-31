@@ -225,7 +225,7 @@ export default function AccountPage() {
       <section className="account-card" aria-labelledby="account-password-title">
         <h2 id="account-password-title">비밀번호 변경</h2>
         <p>
-          변경하면 이 화면의 로그인은 유지되고, 다른 브라우저·기기의 로그인은 다음 요청 때
+          변경하면 이 화면의 로그인은 유지되고, 다른 브라우저와 기기의 로그인은 다음 요청 때
           종료됩니다. 실제로 사용하는 비밀번호를 입력하지 마세요.
         </p>
         {changed && (
@@ -267,7 +267,7 @@ export default function AccountPage() {
                 />
                 {field === 'newPassword' && (
                   <p className="bank-application-help" id="account-newPassword-help">
-                    10자 이상, UTF-8 기준 72바이트 이하 · 현재 비밀번호와 달라야 합니다.
+                    10자 이상, UTF-8 기준 72바이트 이하, 현재 비밀번호와 달라야 합니다.
                   </p>
                 )}
                 {errors[field] && (

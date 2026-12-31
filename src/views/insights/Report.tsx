@@ -442,7 +442,7 @@ export default function Report({
           {(!main || manual) && !nothing && (
             <section className="mb-panel insight">
               <h2>
-                {month}월 총 지출 · {money(summary.total)}
+                {month}월 총 지출, {money(summary.total)}
               </h2>
               <p>
                 <b>{leader.category}</b> 비중이 {Math.round((leader.amount / summary.total) * 100)}
@@ -453,14 +453,14 @@ export default function Report({
                   <div>
                     <dt>하루 평균</dt>
                     <dd>
-                      {money(dailyAverage)} · {activeDays}일 지출
+                      {money(dailyAverage)}, {activeDays}일 지출
                     </dd>
                   </div>
                   {frequent && (
                     <div>
                       <dt>최다 결제</dt>
                       <dd>
-                        {frequent.merchant} {frequent.count}회 · {money(frequent.total)}
+                        {frequent.merchant} {frequent.count}회, {money(frequent.total)}
                       </dd>
                     </div>
                   )}
@@ -512,17 +512,17 @@ export default function Report({
       <p className="report-foot">
         <AppIcon name="info" size={15} />
         {manual
-          ? month + '월 합계 기준 · '
+          ? month + '월 합계 기준, '
           : month +
             '월 1일~' +
             days +
             '일 ' +
             (bank ? '가짜 은행 내역' : data === samples ? '샘플' : '가져온 내역') +
-            ' 기준 · '}
+            ' 기준, '}
         {used && !blocked
-          ? '카드 추천은 ' + monthTitles(used.months) + ' 평균 · '
+          ? '카드 추천은 ' + monthTitles(used.months) + ' 평균, '
           : assumed !== undefined
-            ? '가정한 전월 실적 ' + money(prior) + ' 적용 · '
+            ? '가정한 전월 실적 ' + money(prior) + ' 적용, '
             : ''}
         가상 카드 비교이며 실제 {bank && '은행 연결이나 카드 '}발급
         {!bank && '이나 계좌 연결'}은 제공하지 않아요.

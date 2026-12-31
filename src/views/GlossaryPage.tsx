@@ -72,7 +72,7 @@ export default function GlossaryPage() {
           />
         </div>
         <p className="form-help" id="glossary-q-help">
-          용어·영문 표기·정의에서 찾습니다. 대소문자는 구분하지 않습니다.
+          용어, 영문 표기, 정의에서 찾습니다. 대소문자는 구분하지 않습니다.
         </p>
       </form>
       <div className="glossary-filter" role="group" aria-label="분류 선택">
@@ -94,7 +94,7 @@ export default function GlossaryPage() {
         {pending
           ? '용어를 찾고 있습니다.'
           : items
-            ? `${category ? `${categoryLabel(category)} · ` : ''}${q.trim() ? `‘${q.trim()}’ ` : ''}용어 ${items.length}개`
+            ? `${category ? `${categoryLabel(category)}, ` : ''}${q.trim() ? `‘${q.trim()}’ ` : ''}용어 ${items.length}개`
             : ''}
       </p>
       {error ? (

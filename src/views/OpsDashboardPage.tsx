@@ -95,7 +95,7 @@ export default function OpsDashboardPage() {
         </div>
         <p className="bank-section-help">
           {shown
-            ? `집계 시각 ${dateTime(shown.generatedAt)} · 날짜는 한국 시간(${shown.timeZone}) 기준입니다.`
+            ? `집계 시각 ${dateTime(shown.generatedAt)}, 날짜는 한국 시간(${shown.timeZone}) 기준입니다.`
             : '날짜는 한국 시간 기준입니다.'}
         </p>
       </div>
@@ -191,7 +191,7 @@ export default function OpsDashboardPage() {
               title="상품별 신청 건수"
               format={countText}
               rows={shown.applications.byProduct.map((item) => ({
-                label: `${item.productName} · ${countText(item.count)}`,
+                label: `${item.productName}, ${countText(item.count)}`,
                 max: topProduct,
                 segments: [{ label: '신청', value: item.count, tone: 'principal' }],
               }))}
@@ -226,7 +226,7 @@ export default function OpsDashboardPage() {
               <div>
                 <dt>결정 완료</dt>
                 <dd>
-                  {countText(reviews.decided)} · 승인 {countText(reviews.approved)} · 거절{' '}
+                  {countText(reviews.decided)}, 승인 {countText(reviews.approved)}, 거절{' '}
                   {countText(reviews.rejected)}
                 </dd>
               </div>
@@ -249,7 +249,7 @@ export default function OpsDashboardPage() {
               <div>
                 <dt>모의 DSR 기준</dt>
                 <dd>
-                  충족 {countText(reviews.ruleMet)} · 미충족 {countText(reviews.ruleNotMet)}
+                  충족 {countText(reviews.ruleMet)}, 미충족 {countText(reviews.ruleNotMet)}
                 </dd>
               </div>
               <div>
@@ -257,7 +257,7 @@ export default function OpsDashboardPage() {
                 <dd>
                   {reviews.rejectReasons
                     .map((item) => `${rejectReasonLabel(item.reasonCode)} ${countText(item.count)}`)
-                    .join(' · ')}
+                    .join(', ')}
                 </dd>
               </div>
             </dl>
@@ -269,9 +269,9 @@ export default function OpsDashboardPage() {
         <section className="bank-record-section" aria-labelledby="ops-daily-title">
           <div className="section-heading">
             <div>
-              <h2 id="ops-daily-title">일별 접수·심사 결정</h2>
+              <h2 id="ops-daily-title">일별 접수와 심사 결정</h2>
               <p>
-                {dayLabel(shown.from)} ~ {dayLabel(shown.to)} · 최근 {shown.days}일
+                {dayLabel(shown.from)} ~ {dayLabel(shown.to)}, 최근 {shown.days}일
               </p>
             </div>
           </div>
@@ -313,7 +313,7 @@ export default function OpsDashboardPage() {
 
       <div className="notice bank-staff-notice">
         이 화면의 수치는 학습용 시뮬레이션에 저장된 가상 데이터의 집계이며 실제 은행의 운영 지표가
-        아닙니다. 고객 이름·연소득 등 개인별 정보는 표시하지 않습니다.
+        아닙니다. 고객 이름과 연소득 등 개인별 정보는 표시하지 않습니다.
       </div>
     </>
   )

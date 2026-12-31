@@ -191,7 +191,7 @@ export default function AdminProductNewPage() {
                   />
                 </div>
                 <p className="bank-application-help" id={`${fieldId('name')}-help`}>
-                  판매 중인 상품과 겹치지 않는 100자 이내의 이름 · 등록 후 수정하면 이력이 남습니다.
+                  판매 중인 상품과 겹치지 않는 100자 이내의 이름, 등록 후 수정하면 이력이 남습니다.
                 </p>
                 {errors.name && (
                   <p className="bank-application-error" id={`${fieldId('name')}-error`}>
@@ -219,7 +219,7 @@ export default function AdminProductNewPage() {
                 />
                 <p className="bank-application-help" id={`${fieldId('description')}-help`}>
                   고객 상품 화면에 표시됩니다 ({description.length.toLocaleString('ko-KR')}
-                  /1,000자) · 등록 후 수정하면 이력이 남습니다.
+                  /1,000자), 등록 후 수정하면 이력이 남습니다.
                 </p>
                 {errors.description && (
                   <p className="bank-application-error" id={`${fieldId('description')}-error`}>

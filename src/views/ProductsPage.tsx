@@ -48,7 +48,7 @@ export default function ProductsPage() {
           <h2>나에게 맞는 대출을 찾아보세요.</h2>
         </div>
         <p>
-          고정금리 · 원리금균등분할상환
+          고정금리, 원리금균등분할상환
           <br />
           가상 데이터로 이용하는 금융 시뮬레이션
         </p>

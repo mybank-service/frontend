@@ -88,7 +88,7 @@ export function LoanStatement({
           <div>
             <dt>지금까지 납부</dt>
             <dd>
-              {won(loan.totals.paidTotal)} (원금 {won(loan.totals.paidPrincipal)} · 이자{' '}
+              {won(loan.totals.paidTotal)} (원금 {won(loan.totals.paidPrincipal)}, 이자{' '}
               {won(loan.totals.paidInterest)})
             </dd>
           </div>
@@ -96,7 +96,7 @@ export function LoanStatement({
             <div>
               <dt>조기상환</dt>
               <dd>
-                원금 {won(loan.prepaidPrincipal)} · 중도상환수수료 {won(loan.prepaymentFees ?? 0)}
+                원금 {won(loan.prepaidPrincipal)}, 중도상환수수료 {won(loan.prepaymentFees ?? 0)}
               </dd>
             </div>
           )}
@@ -146,7 +146,7 @@ export function LoanRecordTabs({ loan, ledgerPath }: { loan: LoanDetail; ledgerP
         {(
           [
             ['schedule', '상환 일정'],
-            ['ledger', '거래원장·대사'],
+            ['ledger', '거래원장과 대사'],
           ] as const
         ).map(([value, label]) => (
           <button
@@ -238,8 +238,8 @@ function LedgerView({ ledger }: { ledger: Ledger }) {
         <div>
           <strong>{check.balanced ? '대사 일치' : '대사 불일치'}</strong>
           <p>
-            대출채권 잔액 {won(check.loanReceivableBalance)} · 대출 계정 남은 원금{' '}
-            {won(check.outstandingPrincipal)} · 차변 합계 {won(check.debitTotal)} · 대변 합계{' '}
+            대출채권 잔액 {won(check.loanReceivableBalance)}, 대출 계정 남은 원금{' '}
+            {won(check.outstandingPrincipal)}, 차변 합계 {won(check.debitTotal)}, 대변 합계{' '}
             {won(check.creditTotal)}
           </p>
         </div>
@@ -276,7 +276,7 @@ function LedgerView({ ledger }: { ledger: Ledger }) {
           </tbody>
         </table>
       </div>
-      <h3 className="sim-subheading">거래·분개</h3>
+      <h3 className="sim-subheading">거래와 분개</h3>
       <div className="sim-table-wrap">
         <table className="sim-table loan-journal">
           <caption className="bank-sr-only">원장 거래와 분개</caption>
@@ -316,8 +316,8 @@ function LedgerView({ ledger }: { ledger: Ledger }) {
         </table>
       </div>
       <p className="bank-section-help">
-        <AppIcon name="info" size={14} /> {ledger.notice} 원장은 추가 전용이며 기존 거래를
-        수정·삭제하지 않습니다. 거래는 가상 거래일 순서로 표시하므로, 같은 거래일에 나중에 기록된
+        <AppIcon name="info" size={14} /> {ledger.notice} 원장은 추가 전용이며 기존 거래를 수정,
+        삭제하지 않습니다. 거래는 가상 거래일 순서로 표시하므로, 같은 거래일에 나중에 기록된
         거래(예: 납부 취소 뒤 다시 한 조기상환)가 앞에 놓일 수 있습니다. 실제 처리 순서는 기록
         시각으로 확인합니다.
       </p>

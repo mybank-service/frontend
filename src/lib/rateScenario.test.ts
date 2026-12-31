@@ -77,7 +77,7 @@ describe('calculator list', () => {
     ])
     expect(isCalculatorKind('rate-scenario')).toBe(true)
     expect(isCalculatorKind('rate')).toBe(false)
-    expect(calculatorInfo['variable-loan'].title).toBe('거치·변동금리 대출 계산기')
+    expect(calculatorInfo['variable-loan'].title).toBe('거치와 변동금리 대출 계산기')
     expect(calculatorInfo['rate-scenario'].concepts.map((concept) => concept.slug)).toContain(
       'base-rate-and-pricing',
     )

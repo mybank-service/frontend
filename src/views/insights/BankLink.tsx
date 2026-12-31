@@ -238,7 +238,7 @@ export function Excluded({ groups }: { groups: ReturnType<typeof excludedGroups>
                 <span>
                   {row.description}
                   <small>
-                    {dateTitle(row.date)} · {row.direction === 'IN' ? '들어옴' : '나감'}
+                    {dateTitle(row.date)}, {row.direction === 'IN' ? '들어옴' : '나감'}
                   </small>
                 </span>
                 <b>{money(row.amount)}</b>

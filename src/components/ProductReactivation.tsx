@@ -153,8 +153,8 @@ export default function ProductReactivation({
           <div>
             <dt>다시 판매할 정책</dt>
             <dd>
-              버전 {policy.version} · {rateRow.format(policy)} ·{' '}
-              {amountRow('minAmount').format(policy)} ~ {amountRow('maxAmount').format(policy)} ·{' '}
+              버전 {policy.version}, {rateRow.format(policy)},{' '}
+              {amountRow('minAmount').format(policy)} ~ {amountRow('maxAmount').format(policy)},{' '}
               {policy.minTermMonths}~{policy.maxTermMonths}개월
             </dd>
           </div>
@@ -164,7 +164,7 @@ export default function ProductReactivation({
           </div>
         </dl>
         <ul className="bank-confirm-effects">
-          <li>고객 상품 목록·상품 상세에 다시 공개되고 새 신청을 받습니다.</li>
+          <li>고객 상품 목록과 상품 상세에 다시 공개되고 새 신청을 받습니다.</li>
           <li>
             정책 조건은 바뀌지 않습니다. 조건을 바꾸려면 판매 재개 후 새 정책 버전을 발행해 주세요.
           </li>

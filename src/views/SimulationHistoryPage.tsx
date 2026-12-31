@@ -116,8 +116,8 @@ export default function SimulationHistoryPage() {
                     </span>
                   </span>
                   <span className="sim-history-period">
-                    {simDate(item.startDate)} ~ {simDate(item.currentDate)} · {item.elapsedDays}일
-                    {item.closedAt && <> · 종료 {dateTime(item.closedAt)}</>}
+                    {simDate(item.startDate)} ~ {simDate(item.currentDate)}, {item.elapsedDays}일
+                    {item.closedAt && <>, 종료 {dateTime(item.closedAt)}</>}
                   </span>
                   <dl className="sim-history-facts">
                     <div>

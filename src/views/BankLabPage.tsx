@@ -62,7 +62,7 @@ type FormState = Record<AmountKey | RateKey, string> & {
 }
 
 const assetFields: [AmountKey, string, string][] = [
-  ['cash', '현금·중앙은행 예치금', '이자가 없는 지급준비 자산으로 봅니다.'],
+  ['cash', '현금과 중앙은행 예치금', '이자가 없는 지급준비 자산으로 봅니다.'],
   ['securities', '유가증권(국공채)', '고유동성자산이며 위험가중치 0%로 봅니다.'],
   ['mortgageLoans', '주택담보대출', '위험가중치 35%(교육용 가정값)'],
   ['householdLoans', '기타 가계대출', '신용대출 등. 위험가중치 75%(교육용 가정값)'],
@@ -214,7 +214,7 @@ function profitBars(label: string, scenario: BankOpsScenario) {
   const revenue = scenario.interestIncome + scenario.nonInterestIncome
   const costs = scenario.interestExpense + scenario.creditCost + scenario.operatingExpense
   return {
-    label: `${label}: 수익 ${bankAmount(revenue)} · 세전이익 ${bankAmount(scenario.preTaxProfit)}`,
+    label: `${label}: 수익 ${bankAmount(revenue)}, 세전이익 ${bankAmount(scenario.preTaxProfit)}`,
     max: Math.max(revenue, costs),
     segments: [
       { label: '이자비용', value: scenario.interestExpense, tone: 'extra' as const },
@@ -288,7 +288,7 @@ function Results({ result }: { result: BankOpsResult }) {
         >
           <p className="bank-lab-metric-threshold">
             1년 후 기준 {baseline.bisRatioAfterPercent}%
-            {shocked && ` · 충격 ${shocked.bisRatioAfterPercent}%`}
+            {shocked && `, 충격 ${shocked.bisRatioAfterPercent}%`}
           </p>
         </MetricCard>
         <MetricCard
@@ -350,7 +350,7 @@ function Results({ result }: { result: BankOpsResult }) {
         <table className="tool-table bank-lab-compare">
           <caption id="bank-lab-compare-caption">
             {shocked && result.shock
-              ? `기준 vs 충격(기준금리 ${Number(result.shock.baseRateChange) > 0 ? '+' : ''}${rate(result.shock.baseRateChange)}%p, 대출 전가 ${result.shock.loanPassThroughPercent}%·예금 전가 ${result.shock.depositPassThroughPercent}%, 대손 +${rate(result.shock.extraCreditLossRate)}%p)`
+              ? `기준 vs 충격(기준금리 ${Number(result.shock.baseRateChange) > 0 ? '+' : ''}${rate(result.shock.baseRateChange)}%p, 대출 전가 ${result.shock.loanPassThroughPercent}%, 예금 전가 ${result.shock.depositPassThroughPercent}%, 대손 +${rate(result.shock.extraCreditLossRate)}%p)`
               : '기준 시나리오 1년 손익'}
           </caption>
           <thead>
@@ -390,7 +390,7 @@ function Results({ result }: { result: BankOpsResult }) {
         ]}
       />
       <p className="form-help">
-        금액은 조·억 단위로 줄여 보여 줍니다. 세전이익 정확값은 {wonText(baseline.preTaxProfit)}
+        금액은 조와 억 단위로 줄여 보여 줍니다. 세전이익 정확값은 {wonText(baseline.preTaxProfit)}
         입니다.
       </p>
       <ul className="bank-lab-notices">
@@ -411,7 +411,7 @@ function Assumptions({ rules }: { rules: BankOpsRules }) {
       <div className="section-heading">
         <div>
           <h2 id="assumptions-title">규칙과 단순화 가정</h2>
-          <p>BIS·LCR 기준선만 제도 수치이고, 나머지 계수는 교육용 가정값입니다.</p>
+          <p>BIS, LCR 기준선만 제도 수치이고, 나머지 계수는 교육용 가정값입니다.</p>
         </div>
         <span className="tool-rule-tag">규칙 {rules.ruleVersion}</span>
       </div>
@@ -433,7 +433,7 @@ function Assumptions({ rules }: { rules: BankOpsRules }) {
                 {rules.thresholds.bisWithBufferPercent}%{' '}
                 <span className="tool-assumption small">제도</span>
               </td>
-              <td>국내 은행은 D-SIB 추가자본·경기대응완충 등으로 요구 수준이 더 높습니다.</td>
+              <td>국내 은행은 D-SIB 추가자본과 경기대응완충 등으로 요구 수준이 더 높습니다.</td>
             </tr>
             <tr>
               <th scope="row">LCR 기준선</th>
@@ -446,17 +446,17 @@ function Assumptions({ rules }: { rules: BankOpsRules }) {
             <tr>
               <th scope="row">위험가중치</th>
               <td>
-                주담대 {w.mortgage}% · 기타 가계 {w.household}% · 기업 {w.corporate}% · 현금·국공채{' '}
+                주담대 {w.mortgage}%, 기타 가계 {w.household}%, 기업 {w.corporate}%, 현금, 국공채{' '}
                 {w.securities}% <span className="tool-assumption small">교육용 가정값</span>
               </td>
               <td>
-                LTV·신용등급·차주 유형별 세분 가중치, 내부등급법, 시장·운영 리스크까지 더합니다.
+                LTV, 신용등급, 차주 유형별 세분 가중치, 내부등급법, 시장과 운영 리스크까지 더합니다.
               </td>
             </tr>
             <tr>
               <th scope="row">LCR 유출률</th>
               <td>
-                예금 {rules.lcrRunoff.deposits}% · 차입금 {rules.lcrRunoff.borrowings}%, 유입 0{' '}
+                예금 {rules.lcrRunoff.deposits}%, 차입금 {rules.lcrRunoff.borrowings}%, 유입 0{' '}
                 <span className="tool-assumption small">교육용 가정값</span>
               </td>
               <td>
@@ -466,20 +466,21 @@ function Assumptions({ rules }: { rules: BankOpsRules }) {
             <tr>
               <th scope="row">예대율</th>
               <td>
-                가계 {rules.loanToDepositWeights.household}% · 기업{' '}
+                가계 {rules.loanToDepositWeights.household}%, 기업{' '}
                 {rules.loanToDepositWeights.corporate}% 가중, 참고선{' '}
                 {rules.thresholds.loanToDepositMaxPercent}%{' '}
                 <span className="tool-assumption small">교육용 가정값</span>
               </td>
-              <td>감독규정의 원화예대율은 대상 예금·대출과 가중치를 따로 정합니다.</td>
+              <td>감독규정의 원화예대율은 대상 예금, 대출과 가중치를 따로 정합니다.</td>
             </tr>
             <tr>
-              <th scope="row">손익·금리 충격</th>
+              <th scope="row">손익과 금리 충격</th>
               <td>
-                잔액 1년 불변, 세금·배당 없음, 즉시 전가(차입금 {rules.borrowingPassThroughPercent}
-                %·유가증권 0%)
+                잔액 1년 불변, 세금과 배당 없음, 즉시 전가(차입금{' '}
+                {rules.borrowingPassThroughPercent}
+                %, 유가증권 0%)
               </td>
-              <td>평균잔액·재가격 주기에 따라 점진 전가되고, 채권 평가손익도 생깁니다.</td>
+              <td>평균잔액과 재가격 주기에 따라 점진 전가되고, 채권 평가손익도 생깁니다.</td>
             </tr>
           </tbody>
         </table>
@@ -621,18 +622,18 @@ export default function BankLabPage() {
         <div>
           <h1>은행 경영 시뮬레이터</h1>
           <p>
-            가상 은행의 예금·대출·자본을 정하면 서버가 1년 손익과 NIM, BIS 자기자본비율, LCR,
+            가상 은행의 예금, 대출, 자본을 정하면 서버가 1년 손익과 NIM, BIS 자기자본비율, LCR,
             예대율을 계산합니다. 기준금리와 연체율이 바뀌면 은행이 어떻게 흔들리는지 비교해 보세요.
           </p>
         </div>
         <Link to="#assumptions" className="text-button">
-          규칙·가정 보기
+          규칙과 가정 보기
           <AppIcon name="chevron" size={14} />
         </Link>
       </header>
       <p className="tool-disclaimer">
         <AppIcon name="info" size={16} />
-        교육용으로 단순화한 계산입니다. 실제 은행의 경영 지표·규제 비율 산출이나 투자 판단 근거가
+        교육용으로 단순화한 계산입니다. 실제 은행의 경영 지표와 규제 비율 산출이나 투자 판단 근거가
         아니며, 예시 은행의 숫자는 교육용 가정값입니다.
       </p>
       {rulesError && !rules ? (
@@ -674,7 +675,7 @@ export default function BankLabPage() {
                 {assetFields.map(amountField)}
               </fieldset>
               <fieldset className="tool-group">
-                <legend>부채·자본</legend>
+                <legend>부채와 자본</legend>
                 {fundingFields.map(amountField)}
               </fieldset>
               <fieldset className="tool-group">
@@ -704,7 +705,7 @@ export default function BankLabPage() {
                   error={fieldError('creditLossRate')}
                 />
                 {amountField(['nonInterestIncome', '비이자이익', '수수료 등. 0 이상'])}
-                {amountField(['operatingExpense', '판매관리비', '인건비·전산비 등. 0 이상'])}
+                {amountField(['operatingExpense', '판매관리비', '인건비와 전산비 등. 0 이상'])}
               </fieldset>
               <fieldset className="tool-group">
                 <legend>충격 시나리오</legend>
@@ -718,7 +719,7 @@ export default function BankLabPage() {
                       )
                     }
                   />
-                  <span>기준금리·연체율 충격을 같은 은행에 적용해 비교합니다.</span>
+                  <span>기준금리와 연체율 충격을 같은 은행에 적용해 비교합니다.</span>
                 </label>
                 {serverErrors.shock && (
                   <p className="bank-application-error">{serverErrors.shock}</p>

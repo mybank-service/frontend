@@ -43,7 +43,7 @@ export default function StrategySavePanel({
         <h3 id="strategy-save-title">이 전략 저장하기</h3>
         {user ? (
           <p className="sim-help">
-            전략 저장·비교는 고객 계정으로 로그인했을 때 이용할 수 있습니다.
+            전략 저장과 비교는 고객 계정으로 로그인했을 때 이용할 수 있습니다.
           </p>
         ) : (
           <>
@@ -116,7 +116,7 @@ export default function StrategySavePanel({
               저장한 전략 보기
             </Link>
             <Link className="button button-outline small" to="/strategy/saves">
-              내 전략 목록·비교
+              내 전략 목록과 비교
             </Link>
             <button type="button" className="text-button" onClick={() => setSaved(null)}>
               다른 이름으로 한 번 더 저장

@@ -81,7 +81,7 @@ export default function MerchantSort({
                 <summary>
                   {merchant}{' '}
                   <span>
-                    {[card && '카드', account && '계좌'].filter(Boolean).join('·')} · {items.length}
+                    {[card && '카드', account && '계좌'].filter(Boolean).join(', ')}, {items.length}
                     건
                   </span>
                   <b>{money(total)}</b>

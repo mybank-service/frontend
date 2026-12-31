@@ -221,7 +221,7 @@ function ConceptRecord({
           <div>
             <dt>마지막 채점</dt>
             <dd>
-              {item.lastCorrect}/{item.lastTotal} · {dateTime(item.lastAttemptedAt)}
+              {item.lastCorrect}/{item.lastTotal}, {dateTime(item.lastAttemptedAt)}
             </dd>
           </div>
         )}
@@ -316,7 +316,7 @@ export default function ConceptPage() {
           ))}
           {concept.example && (
             <section className="learn-example" aria-labelledby="learn-example-title">
-              <h2 id="learn-example-title">계산 예시 · {concept.example.title}</h2>
+              <h2 id="learn-example-title">계산 예시, {concept.example.title}</h2>
               {paragraphs(concept.example.body).map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -436,7 +436,7 @@ export default function ConceptPage() {
           </section>
         </aside>
       </div>
-      <nav className="learn-pager" aria-label="이전·다음 개념">
+      <nav className="learn-pager" aria-label="이전과 다음 개념">
         {concept.previous ? (
           <Link to={`/learn/${concept.previous.slug}`} rel="prev">
             <span>이전 개념</span>

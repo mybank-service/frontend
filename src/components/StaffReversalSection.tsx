@@ -141,7 +141,7 @@ export default function StaffReversalSection({
             <div>
               <dt>납입액</dt>
               <dd>
-                {won(target.payment)} (원금 {won(target.principal)} · 이자 {won(target.interest)})
+                {won(target.payment)} (원금 {won(target.principal)}, 이자 {won(target.interest)})
               </dd>
             </div>
           </dl>
@@ -199,7 +199,7 @@ export default function StaffReversalSection({
               <dt>반대 거래</dt>
               <dd>
                 차) 대출채권 {won(target.principal)}
-                {target.interest > 0 && <> · 차) 이자수익 {won(target.interest)}</>} / 대) 가상 결제
+                {target.interest > 0 && <>, 차) 이자수익 {won(target.interest)}</>} / 대) 가상 결제
                 자금 {won(target.payment)}
               </dd>
             </div>
@@ -210,7 +210,7 @@ export default function StaffReversalSection({
             <div>
               <dt>취소 후 상태</dt>
               <dd>
-                {target.installment - 1}/{loan.termMonths}회 납부 · 상환 중
+                {target.installment - 1}/{loan.termMonths}회 납부, 상환 중
               </dd>
             </div>
           </dl>

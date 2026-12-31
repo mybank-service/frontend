@@ -107,7 +107,7 @@ export default function DepositTool() {
               <span>세후 연환산 수익률 연 {rate(result.effectiveAnnualRateAfterTax)}%</span>
             </p>
             <ResultTable
-              caption={`원금 ${wonText(result.principal)} · ${result.termMonths}개월 · 연 ${rate(result.annualRate)}% · ${interestTypeLabels[result.interestType]} · ${taxTypeLabels[result.taxType]}`}
+              caption={`원금 ${wonText(result.principal)}, ${result.termMonths}개월, 연 ${rate(result.annualRate)}%, ${interestTypeLabels[result.interestType]}, ${taxTypeLabels[result.taxType]}`}
               rows={[
                 ['세전 이자', wonText(result.interest)],
                 ['이자소득세(14%)', wonText(result.incomeTax)],

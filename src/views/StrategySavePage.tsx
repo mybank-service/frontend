@@ -133,8 +133,7 @@ function SavedDetail({
         <div>
           <h1>{saved.name}</h1>
           <p>
-            {dateTime(saved.createdAt)} 저장 · 규칙 {saved.ruleVersion} · 금리표{' '}
-            {saved.ratesVersion}
+            {dateTime(saved.createdAt)} 저장, 규칙 {saved.ruleVersion}, 금리표 {saved.ratesVersion}
             (교육용 가정값)
           </p>
         </div>
@@ -243,13 +242,13 @@ export function InputFacts({ input }: { input: StrategyRequest }) {
         {input.goals.length === 0
           ? '없음'
           : input.goals
-              .map((goal) => `${goal.name} ${won(goal.targetAmount)}·${goal.months}개월`)
+              .map((goal) => `${goal.name} ${won(goal.targetAmount)}, ${goal.months}개월`)
               .join(', ')}
-        {' · '}보유 대출{' '}
+        {', '}보유 대출{' '}
         {input.loans.length === 0
           ? '없음'
           : input.loans
-              .map((loan) => `${loan.name} ${won(loan.balance)}·연 ${rate(loan.annualRate)}%`)
+              .map((loan) => `${loan.name} ${won(loan.balance)}, 연 ${rate(loan.annualRate)}%`)
               .join(', ')}
       </p>
     </>

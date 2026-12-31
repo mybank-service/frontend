@@ -48,7 +48,7 @@ const draft: AgreementDraft = {
   notice: '교육용',
 }
 
-// Golden L1 (banking-rules G7): 10,000,000원 · 12개월 · 12%.
+// Golden L1 (banking-rules G7): 10,000,000원, 12개월, 12%.
 function installment(index: number, paid: boolean): Installment {
   return {
     installment: index,

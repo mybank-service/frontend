@@ -348,7 +348,7 @@ export function contributionOptions(years: YouthPolicy['future']['contribution']
       const planned = status !== 'CONFIRMED'
       if (!options.has(percent))
         options.set(percent, {
-          label: `${percent}% · ${typeLabels[type]}${planned ? ` (${year}년 예정)` : ''}`,
+          label: `${percent}%, ${typeLabels[type]}${planned ? ` (${year}년 예정)` : ''}`,
           planned,
         })
     }

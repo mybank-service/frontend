@@ -39,9 +39,9 @@ export default function ToolsPage() {
           <div>
             <h1>계산기</h1>
             <p>
-              예금·적금·대출·DSR·목표 저축과 거치·변동금리, 금리 시나리오, 계좌 설계, 실질금리를
-              숫자로 확인합니다. 모든 계산은 공개된 규칙으로 서버가 하고, 화면은 그 결과만 보여
-              줍니다.
+              예금, 적금, 대출, DSR, 목표 저축과 거치, 변동금리, 금리 시나리오, 계좌 설계,
+              실질금리를 숫자로 확인합니다. 모든 계산은 공개된 규칙으로 서버가 하고, 화면은 그
+              결과만 보여 줍니다.
             </p>
           </div>
         </div>
@@ -62,8 +62,8 @@ export default function ToolsPage() {
         <span>
           <strong>은행 경영 시뮬레이터</strong>
           <span>
-            고객이 아니라 은행의 눈으로 봅니다. 가상 은행의 NIM·BIS 자기자본비율·LCR·예대율과
-            기준금리·연체 충격을 계산합니다.
+            고객이 아니라 은행의 눈으로 봅니다. 가상 은행의 NIM, BIS 자기자본비율, LCR, 예대율과
+            기준금리와 연체 충격을 계산합니다.
           </span>
         </span>
         <AppIcon name="chevron" size={18} />
@@ -72,7 +72,7 @@ export default function ToolsPage() {
         <div className="section-heading">
           <div>
             <h2 id="rules-title">계산 규칙과 모의 금리표</h2>
-            <p>제도 수치는 출처·확인일과 함께, 모의 상품 금리는 교육용 가정값으로 구분합니다.</p>
+            <p>제도 수치는 출처, 확인일과 함께, 모의 상품 금리는 교육용 가정값으로 구분합니다.</p>
           </div>
           {rules && <span className="tool-rule-tag">규칙 {rules.ruleVersion}</span>}
         </div>
@@ -118,7 +118,7 @@ export default function ToolsPage() {
                   <tr>
                     <th scope="row">예금자보호 한도</th>
                     <td>
-                      1인·1금융회사 원금+이자 {compactWon(rules.depositProtectionLimit)}(
+                      1인 1금융회사 원금+이자 {compactWon(rules.depositProtectionLimit)}(
                       {wonText(rules.depositProtectionLimit)})
                     </td>
                     <td>제도</td>
@@ -136,7 +136,7 @@ export default function ToolsPage() {
               모의 상품 금리표 <span className="tool-assumption">교육용 가정값</span>
             </h3>
             <p className="form-help">
-              특정 은행·시점의 고시 금리가 아닙니다. 나의 전략과 모의 운용이 같은 금리표를 씁니다.
+              특정 은행과 시점의 고시 금리가 아닙니다. 나의 전략과 모의 운용이 같은 금리표를 씁니다.
             </p>
             <TableScroll captionId="tools-rates-caption">
               <table className="tool-table">

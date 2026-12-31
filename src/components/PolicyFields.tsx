@@ -43,7 +43,7 @@ const inputs: Record<
   },
   explanationVersion: {
     label: '설명서 버전',
-    help: '영문·숫자·._- 40자 이내 (예: youth-v1)',
+    help: '영문, 숫자, ._- 40자 이내 (예: youth-v1)',
     inputMode: 'text',
   },
 }
@@ -91,8 +91,8 @@ export default function PolicyFields({
         </div>
         <p className="bank-application-help" id={`${id}-help`}>
           {input.help}
-          {amount !== null && amount > 0 && <> · 입력값 {koreanWon(amount)}</>}
-          {current && <> · 현재 {current}</>}
+          {amount !== null && amount > 0 && <>, 입력값 {koreanWon(amount)}</>}
+          {current && <>, 현재 {current}</>}
         </p>
         {error && (
           <p className="bank-application-error" id={`${id}-error`}>

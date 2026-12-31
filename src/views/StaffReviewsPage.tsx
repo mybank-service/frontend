@@ -142,7 +142,7 @@ export default function StaffReviewsPage() {
                   <th scope="col" className="bank-amount-cell">
                     신청금액
                   </th>
-                  <th scope="col">기간·금리</th>
+                  <th scope="col">기간과 금리</th>
                   <th scope="col">진행상태</th>
                   <th scope="col">규칙 결과</th>
                   <th scope="col">
@@ -163,8 +163,8 @@ export default function StaffReviewsPage() {
                     <td className="bank-amount-cell" data-label="신청금액">
                       {won(item.requestedAmount)}
                     </td>
-                    <td data-label="기간·금리">
-                      {item.termMonths}개월 · 연 {rate(item.annualInterestRate)}%
+                    <td data-label="기간과 금리">
+                      {item.termMonths}개월, 연 {rate(item.annualInterestRate)}%
                     </td>
                     <td data-label="진행상태">
                       <span className={`status-badge ${item.status.toLowerCase()}`}>

@@ -44,7 +44,7 @@ export default function ContinueLearningCard({
       </dl>
       {next ? (
         <Link to={`/learn/${next.slug}`} className="learn-progress-next">
-          <span>이어서 학습 · {continueReasonLabel(next.reason)}</span>
+          <span>이어서 학습, {continueReasonLabel(next.reason)}</span>
           <strong>{next.title}</strong>
           <AppIcon name="chevron" size={15} />
         </Link>

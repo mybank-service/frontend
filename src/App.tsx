@@ -290,11 +290,11 @@ function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
             <h3>저축</h3>
             <Link to="/save">저축 추천</Link>
             <Link to="/strategy">나의 전략 세우기</Link>
-            <Link to="/simulation">예·적금 모의 운용 (고객 로그인)</Link>
+            <Link to="/simulation">예적금 모의 운용 (고객 로그인)</Link>
           </section>
           <section>
             <h3>계산기</h3>
-            <Link to="/tools">계산기 안내·금리표</Link>
+            <Link to="/tools">계산기 안내와 금리표</Link>
             {calculatorKinds.map((kind) => (
               <Link key={kind} to={`/tools/${kind}`}>
                 {calculatorInfo[kind].title}
@@ -310,7 +310,7 @@ function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
           </section>
           <section>
             <h3>은행 업무 체험</h3>
-            <Link to="/products/loans">대출상품 조회·신청</Link>
+            <Link to="/products/loans">대출상품 조회와 신청</Link>
             <Link to={staff ? '/staff' : '/my#loans'}>
               {staff ? '직원 업무 범위' : '대출 신청 내역'}
             </Link>
@@ -340,7 +340,7 @@ function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
             {user ? (
               <>
                 <Link to="/account">
-                  {user.name}님 · {role}
+                  {user.name}님, {role}
                 </Link>
                 <button
                   className="signout"
@@ -357,7 +357,7 @@ function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
               <Link to={loginPath(location)}>로그인</Link>
             )}
             {!user && <Link to="/login?mode=register">회원가입</Link>}
-            {user && <Link to="/account">내 정보·비밀번호 변경</Link>}
+            {user && <Link to="/account">내 정보와 비밀번호 변경</Link>}
           </section>
         </div>
       </dialog>
@@ -638,7 +638,7 @@ function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
               <br />
               카드 추천과 저축 추천에서 추천하는 상품은 모두 가상입니다.
               <br />
-              계산·전략 결과는 공개된 교육용 규칙의 결과입니다.
+              계산과 전략 결과는 공개된 교육용 규칙의 결과입니다.
               <br />
               회원가입과 신청에는 실제 개인정보와 금융정보를 입력하지 마세요.
             </p>

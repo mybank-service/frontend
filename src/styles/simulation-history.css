@@ -1,4 +1,4 @@
-/* 지난 모의 운용 목록과 성과 리포트. 공통 표·요약·배지는 simulation.css를 쓴다. */
+/* 지난 모의 운용 목록과 성과 리포트. 공통 표, 요약, 배지는 simulation.css를 쓴다. */
 .sim-history-list {
   display: grid;
   gap: 14px;

@@ -88,7 +88,7 @@ describe('sign-up agreements', () => {
     })
     expect(signupConsentProblem(required, {}, false)).toEqual({
       message:
-        '만 14세 이상임을 확인하고 이용약관·개인정보 처리방침에 동의해야 가입할 수 있습니다.',
+        '만 14세 이상임을 확인하고 이용약관, 개인정보 처리방침에 동의해야 가입할 수 있습니다.',
       focusId: 'agreement-AGE',
     })
   })

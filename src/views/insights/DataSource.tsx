@@ -170,7 +170,7 @@ export default function DataSource({
             512KB까지 지원해요.
           </p>
           <p className="mb-note">
-            카테고리 · {categories.join(', ')}
+            카테고리, {categories.join(', ')}
             {!bank && (
               <>
                 <br />

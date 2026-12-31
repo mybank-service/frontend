@@ -82,7 +82,7 @@ describe('저축 추천 결과', () => {
   })
   it('나눠 넣기, 파킹통장과의 차이, 순위, 못 채운 조건, 빠진 이유를 보여 준다', () => {
     const shown = text()
-    expect(shown).toContain('해담 청년 첫 적금매달 30만원 · 연 4.0%65,990원')
+    expect(shown).toContain('해담 청년 첫 적금매달 30만원, 연 4.0%65,990원')
     expect(shown).toContain('나눠 넣으면 65,650원 더 받아요')
     expect(shown).toContain('세후 이자가 큰 순서')
     expect(shown).toContain('한도를 넘는 13만원은 파킹통장에 넣어 14,310원')

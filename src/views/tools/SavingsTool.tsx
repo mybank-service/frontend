@@ -113,7 +113,7 @@ export default function SavingsTool() {
               <span>예금 환산 금리 연 {rate(result.depositEquivalentRate)}%</span>
             </p>
             <ResultTable
-              caption={`월 ${wonText(result.monthlyDeposit)} · ${result.termMonths}개월 · 연 ${rate(result.annualRate)}% · ${interestTypeLabels[result.interestType]} · ${taxTypeLabels[result.taxType]}`}
+              caption={`월 ${wonText(result.monthlyDeposit)}, ${result.termMonths}개월, 연 ${rate(result.annualRate)}%, ${interestTypeLabels[result.interestType]}, ${taxTypeLabels[result.taxType]}`}
               rows={[
                 ['총 납입액', wonText(result.totalDeposit)],
                 ['세전 이자', wonText(result.interest)],

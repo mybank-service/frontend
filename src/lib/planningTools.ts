@@ -1,4 +1,4 @@
-/** Contract: docs/api/banking-learning.md 2장 `account-plan`·`real-rate`, rules 3.8·3.9 (L02). */
+/** Contract: docs/api/banking-learning.md 2장 `account-plan`, `real-rate`, rules 3.8, 3.9 (L02). */
 
 export type AccountRole = 'SALARY_FIXED' | 'LIVING' | 'EMERGENCY_PARKING' | 'SAVINGS'
 export type AccountPlanWarningCode = 'NEGATIVE_CASHFLOW' | 'EMERGENCY_TOPUP_PARTIAL'
@@ -143,6 +143,6 @@ export function monthsToTargetText(months: number | null) {
 /** The bars span the income only when spending fits in it; otherwise they span the spending. */
 export function allocationChartNote(monthlyShortfall: number) {
   return monthlyShortfall > 0
-    ? '지출이 소득보다 많아 막대 전체가 월 지출 합계입니다. 소득으로 채우지 못하는 부족액만큼 비상금·저축 배분이 없습니다.'
+    ? '지출이 소득보다 많아 막대 전체가 월 지출 합계입니다. 소득으로 채우지 못하는 부족액만큼 비상금과 저축 배분이 없습니다.'
     : '막대 전체가 월 소득입니다. 비상금 목표에 도달하면 파킹통장 적립분이 저축 계좌로 옮겨 갑니다.'
 }

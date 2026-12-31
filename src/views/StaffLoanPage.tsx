@@ -49,7 +49,7 @@ export default function StaffLoanPage() {
         <div>
           <h1>대출 계정 상세</h1>
           <p>
-            고객의 모의 대출 상환 일정과 거래원장·대사 결과를 조회합니다. 운영 관리자는 가장 최근
+            고객의 모의 대출 상환 일정과 거래원장, 대사 결과를 조회합니다. 운영 관리자는 가장 최근
             납부를 반대 거래로 취소할 수 있습니다.
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function StaffLoanPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt>심사·신청</dt>
+                  <dt>심사와 신청</dt>
                   <dd>
                     <Link to={`/staff/reviews/${loan.applicationId}`}>심사 상세 보기</Link>
                   </dd>
@@ -131,7 +131,7 @@ export default function StaffLoanPage() {
             <div>
               <h2 id="staff-loan-notice-title">확인해 주세요</h2>
               <p>
-                {loan.notice} 직원 화면은 고객 이메일·연소득 등 개인정보를 표시하지 않습니다. 납부
+                {loan.notice} 직원 화면은 고객 이메일과 연소득 등 개인정보를 표시하지 않습니다. 납부
                 취소는 원거래를 지우지 않는 반대 거래로만 기록됩니다.
               </p>
             </div>

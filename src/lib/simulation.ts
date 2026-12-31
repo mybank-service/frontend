@@ -352,7 +352,7 @@ const guidance: Record<string, string> = {
   SANDBOX_ALREADY_ACTIVE: '이미 진행 중인 모의 운용이 있습니다. 화면을 새로 불러왔습니다.',
   INSUFFICIENT_BALANCE:
     '파킹통장 잔액이 부족합니다. 금액을 줄이거나 시간을 진행해 급여를 받은 뒤 다시 가입해 주세요.',
-  ACCOUNT_LIMIT_EXCEEDED: '운용 중인 정기예금·적금은 합계 20개까지 가입할 수 있습니다.',
+  ACCOUNT_LIMIT_EXCEEDED: '운용 중인 정기예금과 적금은 합계 20개까지 가입할 수 있습니다.',
   AMOUNT_OUT_OF_RANGE: '상품별 가입 금액 범위 안에서 입력해 주세요.',
   UNKNOWN_PRODUCT: '모의 운용에서 가입할 수 없는 상품입니다. 상품을 다시 선택해 주세요.',
   AGE_NOT_CONFIRMED: '가입할 수 있는 나이인지 확인란에 표시해 주세요.',

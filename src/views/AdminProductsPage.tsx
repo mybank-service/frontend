@@ -84,9 +84,9 @@ export default function AdminProductsPage() {
         </Link>
       </section>
       <div className="notice bank-admin-scope">
-        등록·정책 발행·판매 중지는 즉시 고객 화면에 반영됩니다. 정책은 버전으로 보존되며 이미 접수된
-        신청의 조건은 바뀌지 않습니다. 상품명·설명 수정은 정보 이력으로 남고, 판매 중지한 상품은
-        현재 정책 그대로 판매를 재개할 수 있습니다.
+        등록, 정책 발행, 판매 중지는 즉시 고객 화면에 반영됩니다. 정책은 버전으로 보존되며 이미
+        접수된 신청의 조건은 바뀌지 않습니다. 상품명과 설명 수정은 정보 이력으로 남고, 판매 중지한
+        상품은 현재 정책 그대로 판매를 재개할 수 있습니다.
       </div>
       <section className="bank-record-section" aria-labelledby="bank-admin-list-title">
         <div className="section-heading bank-admin-list-heading">

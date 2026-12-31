@@ -55,7 +55,7 @@ export default function AccountWithdrawalSection({ role }: { role: Role }) {
       <section className="account-card" aria-labelledby="account-withdrawal-title">
         <h2 id="account-withdrawal-title">회원 탈퇴</h2>
         <p>
-          심사 담당자·운영 관리자 계정은 화면에서 스스로 탈퇴할 수 없습니다. 업무 기록의 책임자를
+          심사 담당자와 운영 관리자 계정은 화면에서 스스로 탈퇴할 수 없습니다. 업무 기록의 책임자를
           남겨야 하므로 운영 관리자가 운영 절차에 따라 계정을 정리합니다. 운영 관리자에게 요청해
           주세요.
         </p>
@@ -221,8 +221,8 @@ export default function AccountWithdrawalSection({ role }: { role: Role }) {
         onClose={() => setConfirming(false)}
       >
         <p>
-          탈퇴하면 이 계정의 이메일·이름·비밀번호와 저장한 전략·학습 진도가 지워지고 모든 기기에서
-          로그아웃됩니다. 대출·모의 운용 기록은 누구의 것인지 알 수 없는 상태로 남습니다.
+          탈퇴하면 이 계정의 이메일, 이름, 비밀번호와 저장한 전략, 학습 진도가 지워지고 모든
+          기기에서 로그아웃됩니다. 대출과 모의 운용 기록은 누구의 것인지 알 수 없는 상태로 남습니다.
         </p>
         <label className="bank-confirm-acknowledge">
           <input

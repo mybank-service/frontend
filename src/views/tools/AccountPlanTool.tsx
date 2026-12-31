@@ -83,7 +83,7 @@ export default function AccountPlanTool() {
           unit="원"
           value={fixedExpense}
           onChange={setFixedExpense}
-          help="월세·관리비·보험료·통신비·대출 상환처럼 매달 같은 날 빠지는 돈"
+          help="월세, 관리비, 보험료, 통신비, 대출 상환처럼 매달 같은 날 빠지는 돈"
           error={errorFor('fixedExpense', local, fieldErrors)}
           reading
         />
@@ -93,7 +93,7 @@ export default function AccountPlanTool() {
           unit="원"
           value={livingExpense}
           onChange={setLivingExpense}
-          help="식비·교통비·쇼핑처럼 달마다 달라지는 돈"
+          help="식비, 교통비, 쇼핑처럼 달마다 달라지는 돈"
           error={errorFor('livingExpense', local, fieldErrors)}
           reading
         />

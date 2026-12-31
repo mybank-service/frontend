@@ -106,11 +106,11 @@ export default function LoanTool() {
             <p className="tool-headline">
               총 이자 <strong>{wonText(result.totalInterest)}</strong>
               <span>
-                첫 회 {wonText(result.firstPayment)} · 최대 {wonText(result.maxPayment)}
+                첫 회 {wonText(result.firstPayment)}, 최대 {wonText(result.maxPayment)}
               </span>
             </p>
             <ResultTable
-              caption={`원금 ${wonText(result.principal)} · ${result.termMonths}개월 · 연 ${rate(result.annualRate)}% · ${methodLabels[result.method]}`}
+              caption={`원금 ${wonText(result.principal)}, ${result.termMonths}개월, 연 ${rate(result.annualRate)}%, ${methodLabels[result.method]}`}
               rows={[
                 ['첫 회 납입액', wonText(result.firstPayment)],
                 ['가장 큰 납입액', wonText(result.maxPayment)],

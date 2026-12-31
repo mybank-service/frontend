@@ -39,7 +39,7 @@ function RateTable({ policy }: { policy: HousingPolicy }) {
     <details className="housing-details">
       <summary>가입 기간별 금리</summary>
       <table className="tool-table housing-table">
-        <caption>연 %, 세전 · 확인일 {policy.checkedOn}</caption>
+        <caption>연 %, 세전, 확인일 {policy.checkedOn}</caption>
         <thead>
           <tr>
             <th scope="col">가입 기간</th>

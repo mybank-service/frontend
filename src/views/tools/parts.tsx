@@ -111,7 +111,7 @@ export function NumberField({
       </div>
       <p className="bank-application-help" id={`${id}-help`}>
         {amount !== null && amount > 0 && (
-          <strong className="tool-reading">{koreanWon(amount)} · </strong>
+          <strong className="tool-reading">{koreanWon(amount)}, </strong>
         )}
         {help}
       </p>

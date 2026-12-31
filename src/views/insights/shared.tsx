@@ -7,11 +7,11 @@ export type Match = ReturnType<typeof rankCards>[number]
 export const dateTitle = (date: string) =>
   Number(date.slice(5, 7)) + '월 ' + Number(date.slice(8)) + '일'
 export const money = (v: number) => v.toLocaleString('ko-KR') + '원'
-/** 연속한 달이면 "9~11월", 아니면 "9·11월" */
+/** 연속한 달이면 "9~11월", 아니면 "9, 11월" */
 export const monthTitles = (months: string[]) => {
   const numbers = months.map((month) => Number(month.slice(5)))
   const joined = shiftMonth(months[0], months.length - 1) === months.at(-1)
-  return (joined ? numbers[0] + '~' + numbers.at(-1) : numbers.join('·')) + '월'
+  return (joined ? numbers[0] + '~' + numbers.at(-1) : numbers.join(', ')) + '월'
 }
 export const colors: Record<Category, string> = {
   식비: '#0bb397',

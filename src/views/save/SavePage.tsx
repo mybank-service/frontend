@@ -420,7 +420,7 @@ export function MatchAnswer({
           )}
           {result.surplus > 0 && (
             <p className="save-note">
-              남는 돈 {koreanWon(result.surplus)} · 권장액 {koreanWon(result.suggestedMonthly)}.
+              남는 돈 {koreanWon(result.surplus)}, 권장액 {koreanWon(result.suggestedMonthly)}.
               권장액은 남는 돈의 70%이고, 30%는 여유로 남긴 <b>가정값</b>이에요.
             </p>
           )}
@@ -431,7 +431,7 @@ export function MatchAnswer({
                 <div>
                   <b>{product(line.code)}</b>
                   <span>
-                    매달 {koreanWon(line.monthly)} · 연 {rate(line.rate)}%
+                    매달 {koreanWon(line.monthly)}, 연 {rate(line.rate)}%
                   </span>
                 </div>
                 <strong>{wonText(line.netInterest)}</strong>
@@ -458,7 +458,7 @@ export function MatchAnswer({
                 <div>
                   <b>{product(item.code)}</b>
                   <span>
-                    매달 {koreanWon(item.monthly)} · 연 {rate(item.rate)}%
+                    매달 {koreanWon(item.monthly)}, 연 {rate(item.rate)}%
                     {item.metConditions.length > 0 &&
                       ` (우대 ${item.metConditions.map((code) => preferentialInfo[code].name).join(', ')})`}
                   </span>

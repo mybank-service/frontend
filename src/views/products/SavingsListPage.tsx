@@ -152,7 +152,7 @@ export function SavingsProductCards({
                     <dd>연 {rate(term.maxRate)}%</dd>
                     <dd className="savings-condition">
                       {conditions.length
-                        ? `${conditions.join('·')}${conditions.length > 1 ? ' 모두' : ''} 채우면`
+                        ? `${conditions.join(', ')}${conditions.length > 1 ? ' 모두' : ''} 채우면`
                         : '우대 조건 없음'}
                     </dd>
                   </div>
@@ -160,7 +160,7 @@ export function SavingsProductCards({
                     <dt>기간</dt>
                     <dd>
                       {term.months
-                        ? `${product.terms.map((option) => option.months).join('·')}개월`
+                        ? `${product.terms.map((option) => option.months).join(', ')}개월`
                         : '만기 없음'}
                     </dd>
                   </div>

@@ -228,7 +228,7 @@ export default function Trend({
                 className="plot-tooltip"
                 style={{ left: 'clamp(75px,' + x(hover) / 6 + '%,100% - 75px)' }}
               >
-                {month}월 {hover + 1}일 · {bars ? '일별' : '누적'}
+                {month}월 {hover + 1}일, {bars ? '일별' : '누적'}
                 <strong>{money(now[hover])}</strong>
                 {before && <>지난달 {money(before[hover])}</>}
               </div>

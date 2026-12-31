@@ -91,7 +91,7 @@ describe('product list', () => {
   it('shows both rates with the conditions of the higher one, and the order used', () => {
     const shown = text(list(null))
     expect(shown).toContain('기본금리 (12개월) 연 3.0% 최고금리 (12개월) 연 4.1%')
-    expect(shown).toContain('급여이체·카드 실적·자동이체 모두 채우면')
+    expect(shown).toContain('급여이체, 카드 실적, 자동이체 모두 채우면')
     expect(shown).toContain('빠짐없이 납입 채우면')
     expect(shown).toContain('최고금리가 높은 순서')
     expect(shown).toContain('월 1만원 ~ 50만원')

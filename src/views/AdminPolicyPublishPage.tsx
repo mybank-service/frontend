@@ -317,10 +317,10 @@ export default function AdminPolicyPublishPage() {
           </form>
           <aside className="bank-admin-aside" aria-labelledby="bank-admin-base-title">
             <h2 id="bank-admin-base-title">
-              <AppIcon name="layers" size={18} /> 현재 정책 · 버전 {base.version}
+              <AppIcon name="layers" size={18} /> 현재 정책, 버전 {base.version}
             </h2>
             <p className="bank-admin-aside-meta">
-              {product.name} · {dateTime(base.createdAt)} 발행
+              {product.name}, {dateTime(base.createdAt)} 발행
             </p>
             <dl className="bank-admin-base-terms">
               {policyRows.map((row) => (
@@ -333,7 +333,7 @@ export default function AdminPolicyPublishPage() {
             <ul>
               <li>발행하면 새 버전이 현재 정책이 되고 새 신청부터 적용됩니다.</li>
               <li>이미 접수된 신청은 접수 당시 버전의 조건을 유지합니다.</li>
-              <li>발행한 버전은 수정·삭제할 수 없습니다.</li>
+              <li>발행한 버전은 수정, 삭제할 수 없습니다.</li>
             </ul>
           </aside>
         </div>
@@ -414,7 +414,7 @@ export default function AdminPolicyPublishPage() {
               <span>
                 발행하면 새 신청부터 바뀐 조건이 적용됩니다. 이미 접수된 신청은 버전{' '}
                 {review.expectedCurrentVersion} 이하의 접수 당시 조건을 유지하며, 발행한 버전은
-                수정·삭제할 수 없습니다.
+                수정, 삭제할 수 없습니다.
               </span>
             </p>
           </>

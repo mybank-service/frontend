@@ -103,7 +103,7 @@ export default function SignupAgreements({
         <Link to="/notice" target="_blank" rel="noopener" aria-label="서비스 고지 (새 창)">
           서비스 고지
         </Link>
-        를 확인해 주세요. 실제 금융거래·투자 자문·실제 금융상품 추천이 아닌 교육용 모의
+        를 확인해 주세요. 실제 금융거래, 투자 자문, 실제 금융상품 추천이 아닌 교육용 모의
         서비스입니다.
       </p>
     </fieldset>

@@ -167,7 +167,7 @@ export default function YouthEligibility({
             checked={form.nonCapitalWorkplace}
             onChange={(nonCapitalWorkplace) => set({ nonCapitalWorkplace })}
           >
-            일하는 곳이 서울·경기·인천 밖이에요
+            일하는 곳이 서울, 경기, 인천 밖이에요
           </Check>
         )}
         <div className="bank-application-field youth-household">
