@@ -83,6 +83,11 @@ describe('service introduction', () => {
     expect(html.indexOf('2분 둘러보기')).toBeLessThan(html.indexOf('id="purpose"'))
     expect(linkTargets(html)).toEqual(expect.arrayContaining(['/tools/loan', '/spending']))
   })
+  it('says the public demo reviews a loan application by rule at once, unlike a bank', () => {
+    expect(html).toContain('정해진 규칙으로 바로 심사합니다')
+    expect(html).toContain('실제 은행에서는 직원이 심사합니다')
+    expect(html).not.toContain('결과가 바로 나오지 않습니다')
+  })
   it('links outside only to the public repository', () => {
     const outside = [...html.matchAll(/href="(https?:[^"]*)"/g)].map((match) => match[1])
     expect(outside).toEqual(['https://github.com/mybank-service/frontend'])

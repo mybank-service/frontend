@@ -27,7 +27,7 @@ export interface LoanApplication {
   annualInterestRate: string
   status: string
   createdAt: string
-  /** Mock review result, present only once a reviewer approved or rejected the application. */
+  /** Mock review result, present only once the application is approved or rejected. */
   decision?: ApplicationDecision | null
 }
 export interface ApplicationDecision {
@@ -36,6 +36,8 @@ export interface ApplicationDecision {
   approvedTerms: { amount: number; termMonths: number; annualInterestRate: string } | null
   reasonCode: string | null
   reasonMessage: string | null
+  /** True when the public demo decided by rule at once; false when staff decided. */
+  automatic: boolean
   notice: string
 }
 export interface ApplicationInput {

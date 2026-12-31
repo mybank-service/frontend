@@ -209,6 +209,10 @@ export function commandApplied(command: ReviewCommand, latest: ReviewDetail) {
   return latest.status === (command === 'approve' ? 'APPROVED' : 'REJECTED')
 }
 
+/** Beside a decision the public demo made by rule, so nobody takes it for how a bank decides. */
+export const automaticReviewNote =
+  '공개 데모라 정해진 규칙으로 바로 심사했습니다. 실제 은행에서는 직원이 심사합니다.'
+
 /** What a customer sees about the review of their own application; no rule evidence or staff. */
 export function customerReviewStage(status: string, decision?: ApplicationDecision | null) {
   if (decision?.result === 'APPROVED')

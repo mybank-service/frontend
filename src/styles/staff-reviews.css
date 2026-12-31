@@ -170,6 +170,16 @@
   margin: 0;
   line-height: 1.75;
 }
+.bank-decision-demo {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--info-border);
+  border-radius: 6px;
+  background: var(--info-soft);
+  color: var(--info);
+  font-size: 14px;
+  line-height: 1.7;
+}
 
 .staff-review-filters {
   display: flex;

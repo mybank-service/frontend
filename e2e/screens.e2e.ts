@@ -96,6 +96,14 @@ const screens: Record<string, Screen[]> = {
     at('/simulation/history'),
     at('/simulation/history/:id', (ids) => `/simulation/history/${ids.closedSandboxId}`),
     at('/applications/:id', (ids) => `/applications/${ids.applicationId}`),
+    {
+      ...at('/applications/:id', (ids) => `/applications/${ids.decidedApplicationId}`),
+      label: '승인 결과',
+    },
+    {
+      ...at('/applications/:id', (ids) => `/applications/${ids.rejectedApplicationId}`),
+      label: '거절 결과',
+    },
     at('/loans/:id', (ids) => `/loans/${ids.loanId}`),
   ],
   reviewer: [

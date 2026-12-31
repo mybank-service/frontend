@@ -177,6 +177,7 @@ describe('customer review stage', () => {
       approvedTerms: { amount: 10000000, termMonths: 24, annualInterestRate: '5.125' },
       reasonCode: null,
       reasonMessage: null,
+      automatic: false,
       notice: '교육용',
     })
     expect(approved?.tone).toBe('approved')
@@ -189,6 +190,7 @@ describe('customer review stage', () => {
       approvedTerms: null,
       reasonCode: 'STAFF_DECISION',
       reasonMessage: '모의 심사 담당자의 종합 판단으로 승인되지 않았습니다.',
+      automatic: false,
       notice: '교육용',
     })
     expect(rejected?.description).toBe('모의 심사 담당자의 종합 판단으로 승인되지 않았습니다.')

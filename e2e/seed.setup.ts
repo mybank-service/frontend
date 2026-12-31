@@ -85,25 +85,34 @@ setup('seed', async ({ baseURL }) => {
   await customer.send('POST', '/simulation/close')
   const active = await sandbox()
 
-  // One loan that went all the way to execution, and one application still waiting for a review.
+  // One loan that went all the way to execution, one rejected application and one that waits for a
+  // review. A backend with the public demo's automatic review on has decided all three by itself;
+  // otherwise staff decide the first two.
   const products = (await customer.send('GET', '/loan-products')).items
-  const apply = () =>
+  const apply = (annualIncome: number) =>
     customer.send('POST', '/loan-applications', {
       productId: products[0].id,
       requestedAmount: 3_000_000,
       termMonths: 12,
-      annualIncome: 40_000_000,
+      annualIncome,
     })
-  const executed = await apply()
-  await reviewer.send('POST', `/reviews/${executed.id}/start`)
-  await reviewer.send('POST', `/reviews/${executed.id}/approve`)
+  const decide = async (id: string, decision: 'approve' | 'reject', data?: Json) => {
+    if ((await customer.send('GET', `/loan-applications/${id}`)).decision) return
+    await reviewer.send('POST', `/reviews/${id}/start`)
+    await reviewer.send('POST', `/reviews/${id}/${decision}`, data)
+  }
+  const executed = await apply(40_000_000)
+  await decide(executed.id, 'approve')
   const draft = await customer.send('GET', `/loan-applications/${executed.id}/agreement-draft`)
   await customer.send('POST', `/loan-applications/${executed.id}/agreement`, {
     explanationVersion: draft.explanation.version,
     acknowledgements: draft.requiredAcknowledgements.map((item: Json) => item.code),
   })
   const loan = await customer.send('POST', `/loan-applications/${executed.id}/execution`)
-  const waiting = await apply()
+  // No income never meets the rule.
+  const rejected = await apply(0)
+  await decide(rejected.id, 'reject', { reasonCode: 'DSR_LIMIT_EXCEEDED' })
+  const waiting = await apply(40_000_000)
 
   const savings = (await customer.send('GET', '/savings-products')).items
   const concepts = (await customer.send('GET', '/learning/concepts')).items
@@ -113,6 +122,8 @@ setup('seed', async ({ baseURL }) => {
     simAccountId: active.accounts.find((account: Json) => account.kind === 'TIME_DEPOSIT').id,
     closedSandboxId: closed.id,
     applicationId: waiting.id,
+    decidedApplicationId: executed.id,
+    rejectedApplicationId: rejected.id,
     loanId: loan.id,
     productId: products[0].id,
     depositCode: savings.find((item: Json) => item.category === 'DEPOSIT').code,

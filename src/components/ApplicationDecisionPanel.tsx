@@ -1,5 +1,5 @@
 import { dateTime, rate, won } from '../lib/format'
-import { customerReviewStage } from '../lib/reviews'
+import { automaticReviewNote, customerReviewStage } from '../lib/reviews'
 import type { LoanApplication } from '../types'
 import AppIcon from './AppIcon'
 import '../styles/staff-reviews.css'
@@ -29,6 +29,7 @@ export default function ApplicationDecisionPanel({
       </div>
       <div className="bank-statement-body">
         <p>{stage.description}</p>
+        {decision?.automatic && <p className="bank-decision-demo">{automaticReviewNote}</p>}
         {decision?.approvedTerms && (
           <dl className="details-list bank-decision-terms">
             <div>
