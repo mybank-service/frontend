@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
+import { brand } from '../lib/brand'
 import { calculatorInfo, calculatorKinds } from '../lib/learning'
 import '../styles/launch.css'
 
@@ -8,6 +10,35 @@ type MapArea = { icon: string; title: string; text: string; links: MapLink[] }
 
 /** Only routes the app actually serves; `note` says when an account is required. */
 const featureMap: MapArea[] = [
+  {
+    icon: 'layers',
+    title: '상품',
+    text: '가상 예금·적금·대출·카드와 주택청약·청년 제도를 종류별로 살펴봅니다.',
+    links: [
+      { to: '/products', label: '상품 홈' },
+      { to: '/products/deposits', label: '예금' },
+      { to: '/products/savings', label: '적금' },
+      { to: '/products/housing', label: '주택청약' },
+      { to: '/products/youth', label: '청년 상품' },
+      { to: '/products/loans', label: '대출' },
+      { to: '/cards', label: '카드 추천' },
+    ],
+  },
+  {
+    icon: 'chart',
+    title: '소비',
+    text: '월별 지출과 카테고리별 비중을 확인합니다.',
+    links: [
+      { to: '/', label: '홈' },
+      { to: '/spending', label: '소비 분석' },
+    ],
+  },
+  {
+    icon: 'target',
+    title: '저축',
+    text: '남는 돈으로 얼마를 모을 수 있는지 알아봅니다.',
+    links: [{ to: '/save', label: '저축 추천' }],
+  },
   {
     icon: 'book',
     title: '배우기',
@@ -53,8 +84,8 @@ const featureMap: MapArea[] = [
     title: '은행 업무 체험',
     text: '가상 대출상품 조회·신청과 신청 내역 조회, 직원 계정의 모의 심사·대출 계정 조회, 운영 관리자의 상품·정책 관리',
     links: [
-      { to: '/products', label: '대출상품 조회·신청' },
-      { to: '/my', label: '나의 대출', note: '고객 로그인' },
+      { to: '/products/loans', label: '대출상품 조회·신청' },
+      { to: '/my', label: '내 계좌', note: '고객 로그인' },
       { to: '/staff', label: '직원 업무', note: '직원 계정' },
     ],
   },
@@ -71,8 +102,8 @@ const featureMap: MapArea[] = [
 
 const principles: Array<[title: string, text: string]> = [
   [
-    '서버가 계산합니다',
-    '모든 금액은 원 단위 정수, 금리는 정밀 십진수로 서버가 계산하고 화면은 그 결과만 표시합니다. 결과에는 규칙 버전(예: BANK_RULES_V1, BANK_STRATEGY_V1)을 함께 붙입니다.',
+    '소비 내역은 브라우저에서 계산합니다',
+    '지출 내역과 카드 비교는 브라우저에서 처리합니다. 연습용 가짜 은행에서 불러온 내역만 서버를 지나가며 저장하지 않습니다. 금융 계산기와 전략은 서버가 계산합니다. 결과에는 규칙 버전(예: BANK_RULES_V1, BANK_STRATEGY_V1)을 함께 붙입니다.',
   ],
   [
     '공식 출처를 밝힙니다',
@@ -83,7 +114,7 @@ const principles: Array<[title: string, text: string]> = [
     '모의 상품 금리·중도해지이율·비상금 기준처럼 실제 제도가 아닌 값은 "교육용 가정값"으로 표시하며 실제 은행의 금리를 수집하거나 보여 주지 않습니다.',
   ],
   [
-    '자문·추천이 아닙니다',
+    '자문이나 실제 금융상품 추천이 아닙니다',
     '계산기와 나의 전략의 결과는 공개된 교육용 규칙의 계산 결과입니다. 실제 금융상품 판매·추천·광고·중개나 투자 자문을 제공하지 않습니다.',
   ],
   [
@@ -105,11 +136,15 @@ export default function AboutPage() {
   return (
     <>
       <header className="page-title">
-        <h1>서비스 소개</h1>
-        <p>
-          Oh My Bank는 은행업을 배우고, 숫자로 확인하고, 내 전략을 세우고, 가상 시간으로 운용해 보는
-          교육용 모의 서비스입니다.
-        </p>
+        <div className="page-title-mascot">
+          <BrandMascot pose="hello" size={102} />
+          <div>
+            <h1>서비스 소개</h1>
+            <p>
+              {brand.name}은 {brand.description}입니다. 실제 금융거래는 일어나지 않습니다.
+            </p>
+          </div>
+        </div>
       </header>
       <nav className="guide-index" aria-label="서비스 소개 목차">
         <a href="#purpose">목적</a>
@@ -202,8 +237,8 @@ export default function AboutPage() {
           <div>
             <strong>실제 금융거래·자문을 제공하지 않습니다.</strong>
             <p>
-              실제 금리 수집·비교, 실제 상품 추천·광고·중개, 실제 계좌·이체·인증서, 주식·펀드·외환
-              모의투자는 다루지 않습니다. 자세한 유의 사항은{' '}
+              실제 금리 수집·비교, 실제 금융상품 추천·광고·중개, 실제 계좌·이체·인증서,
+              주식·펀드·외환 모의투자는 다루지 않습니다. 자세한 유의 사항은{' '}
               <Link to="/guide#notice">시뮬레이션 안내</Link>에서 확인해 주세요.
             </p>
           </div>

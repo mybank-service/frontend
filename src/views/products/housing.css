@@ -1,0 +1,135 @@
+/* 주택청약 */
+.housing-tabs {
+  flex-wrap: wrap;
+}
+.housing-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.housing-privacy {
+  margin: 14px 0 20px;
+}
+.housing-question {
+  margin-bottom: 20px;
+}
+.housing-question .tool-choice {
+  margin-bottom: 0;
+}
+.housing-details {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.housing-details > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--brand);
+  font-weight: 600;
+  cursor: pointer;
+}
+.housing-details ul,
+.housing .tool-explain ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.housing-details li,
+.housing .tool-explain li {
+  margin-bottom: 6px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.housing-details .learn-sources {
+  padding-left: 0;
+}
+.housing-form-details {
+  margin: -14px 0 20px;
+}
+.housing-details dl {
+  margin: 0;
+}
+.housing-details dl > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.housing-details dt {
+  font-weight: 650;
+  word-break: keep-all;
+}
+.housing-details dd {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+.housing-answer + .housing-answer {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-strong);
+}
+.housing-answer h3 {
+  margin-top: 20px;
+  font-size: 16px;
+}
+.housing-answer .tool-headline {
+  margin-top: 6px;
+}
+.housing .tool-statement th {
+  word-break: keep-all;
+}
+.housing .tool-statement th > small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.housing-unmet {
+  color: var(--danger);
+  font-weight: 650;
+}
+.housing-changed,
+.housing-callout {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 14px;
+}
+.housing-table th {
+  word-break: keep-all;
+}
+.tool-table.housing-table td,
+.tool-table.housing-table thead th:not(:first-child) {
+  text-align: right;
+}
+.housing-table tr.emphasis th,
+.housing-table tr.emphasis td {
+  font-weight: 700;
+  color: var(--brand-dark);
+  background: var(--surface-soft);
+}
+.housing-guide {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-strong);
+}
+.housing-guide h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+.housing-guide > .button {
+  margin: 12px 0;
+}
+.housing input[type='date'][aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.housing-table td {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .housing-table th,
+  .housing-table td {
+    padding-inline: 4px;
+  }
+}

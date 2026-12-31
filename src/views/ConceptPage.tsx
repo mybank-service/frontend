@@ -4,6 +4,7 @@ import { ApiError } from '../lib/api'
 import {
   fetchConcept,
   gradeQuiz,
+  knownTools,
   levelLabel,
   paragraphs,
   relatedToolLinks,
@@ -18,6 +19,7 @@ import {
   type ConceptProgress,
 } from '../lib/learningProgress'
 import { useLearningProgress } from '../lib/useLearningProgress'
+import { documentTitle } from '../lib/pageTitle'
 import { dateTime } from '../lib/format'
 import AppIcon from '../components/AppIcon'
 import ErrorNotice from '../components/ErrorNotice'
@@ -249,7 +251,7 @@ export default function ConceptPage() {
     fetchConcept(slug, controller.signal)
       .then((detail) => {
         setConcept(detail)
-        document.title = `${detail.title} | Oh My Bank`
+        document.title = documentTitle(detail.title)
       })
       .catch((cause) => {
         if (!controller.signal.aborted) setError(cause)
@@ -411,11 +413,11 @@ export default function ConceptPage() {
               </ul>
             </section>
           )}
-          {concept.relatedTools.length > 0 && (
+          {knownTools(concept.relatedTools).length > 0 && (
             <section>
               <h2>직접 해 보기</h2>
               <ul className="learn-tool-links">
-                {concept.relatedTools.map((tool) => (
+                {knownTools(concept.relatedTools).map((tool) => (
                   <li key={tool}>
                     <Link to={relatedToolLinks[tool].to}>
                       {relatedToolLinks[tool].label}

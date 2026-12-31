@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   fetchConcepts,
+  knownTools,
   levelLabel,
   relatedToolLinks,
   type Category,
@@ -12,6 +13,7 @@ import { progressBadges, type ConceptProgress } from '../lib/learningProgress'
 import { anchorId } from '../lib/navigation'
 import { useLearningProgress } from '../lib/useLearningProgress'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
 import ContinueLearningCard from '../components/ContinueLearningCard'
 import ErrorNotice from '../components/ErrorNotice'
 import '../styles/learning.css'
@@ -56,12 +58,15 @@ export default function LearnPage() {
   return (
     <>
       <header className="page-title">
-        <div>
-          <h1>은행업 학습</h1>
-          <p>
-            은행이 하는 일부터 예금·대출·금리·규제·소비자 보호까지, 분류별 개념을 읽고 확인 문제로
-            점검합니다. 개념마다 공식 기관 출처를 달았습니다.
-          </p>
+        <div className="page-title-mascot">
+          <BrandMascot pose="reading" size={102} />
+          <div>
+            <h1>은행업 학습</h1>
+            <p>
+              은행이 하는 일부터 예금·대출·금리·규제·소비자 보호까지, 분류별 개념을 읽고 확인 문제로
+              점검합니다. 개념마다 공식 기관 출처를 달았습니다.
+            </p>
+          </div>
         </div>
         <Link to="/glossary" className="button button-outline small">
           <AppIcon name="list" size={17} />
@@ -221,9 +226,9 @@ function LearningPathSection({ path }: { path: LearningPath }) {
                 </li>
               ))}
             </ol>
-            {stage.practice.length > 0 && (
+            {knownTools(stage.practice).length > 0 && (
               <ul className="learn-path-practice" aria-label={`${stage.title} 직접 해 보기`}>
-                {stage.practice.map((tool) => (
+                {knownTools(stage.practice).map((tool) => (
                   <li key={tool}>
                     <Link to={relatedToolLinks[tool].to}>
                       {relatedToolLinks[tool].label}

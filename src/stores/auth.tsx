@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { recheckAccount, watchReturn } from '../lib/accountCheck'
 import { ApiError, request, resetCsrf } from '../lib/api'
 import type { User } from '../types'
 import type { Agreement } from '../lib/legal'
@@ -26,20 +27,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
   const [sessionExpired, setSessionExpired] = useState(false)
-  const signedIn = useRef(false)
+  const current = useRef<User | null>(null)
+  const recheck = useRef<AbortController | null>(null)
+  const changing = useRef(0)
   useEffect(() => {
-    signedIn.current = !!user
+    current.current = user
   }, [user])
   useEffect(() => {
     let active = true
     const controller = new AbortController()
     const unauthorized = () => {
       // Only a session that was signed in can expire; an anonymous 401 is not news.
-      if (signedIn.current) setSessionExpired(true)
+      if (current.current) setSessionExpired(true)
       setUser(null)
       resetCsrf()
     }
-    window.addEventListener('omb:unauthorized', unauthorized)
+    window.addEventListener('mybank:unauthorized', unauthorized)
     void request<User>('/auth/me', { signal: controller.signal })
       .then((result) => {
         if (active) setUser(result)
@@ -58,11 +61,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false
       controller.abort()
-      window.removeEventListener('omb:unauthorized', unauthorized)
+      window.removeEventListener('mybank:unauthorized', unauthorized)
     }
   }, [])
+  // Another tab may have signed out or into another account while the reader was away.
+  useEffect(() => {
+    if (!ready) return
+    const stop = watchReturn(() => {
+      if (changing.current) return
+      recheck.current?.abort()
+      const controller = (recheck.current = new AbortController())
+      void recheckAccount(() => current.current, controller.signal).then((next) => {
+        if (controller.signal.aborted || next === current.current) return
+        setUser(next)
+        if (!next) return
+        setError('')
+        setSessionExpired(false)
+      })
+    })
+    return () => {
+      stop()
+      recheck.current?.abort()
+    }
+  }, [ready])
+  /** Keeps an answer about the previous session from undoing a sign-in or sign-out made here. */
+  async function changeSession<T>(send: () => Promise<T>): Promise<T> {
+    recheck.current?.abort()
+    changing.current++
+    try {
+      return await send()
+    } finally {
+      changing.current--
+    }
+  }
   async function login(input: { email: string; password: string }) {
-    const result = await request<User>('/auth/login', { method: 'POST', body: input })
+    const result = await changeSession(() =>
+      request<User>('/auth/login', { method: 'POST', body: input }),
+    )
     resetCsrf()
     setUser(result)
     setError('')
@@ -76,7 +111,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     ageConfirmed: boolean
     agreements: Agreement[]
   }) {
-    const result = await request<User>('/auth/register', { method: 'POST', body: input })
+    const result = await changeSession(() =>
+      request<User>('/auth/register', { method: 'POST', body: input }),
+    )
     resetCsrf()
     setUser(result)
     setError('')
@@ -84,12 +121,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return result
   }
   async function logout() {
-    await request<void>('/auth/logout', { method: 'POST' })
+    await changeSession(() => request<void>('/auth/logout', { method: 'POST' }))
     resetCsrf()
     setUser(null)
     setSessionExpired(false)
   }
   function endSession() {
+    recheck.current?.abort()
     resetCsrf()
     setUser(null)
     setSessionExpired(false)

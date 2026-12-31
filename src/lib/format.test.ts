@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { isReviewApproved, koreanWon, rate } from './format'
+import { isReviewApproved, koreanWon, rate, won } from './format'
 
 describe('amount and rate display', () => {
+  it('writes won amounts with the unit behind the number', () => {
+    expect(won(1234567890)).toBe('1,234,567,890원')
+    expect(won(-1234)).toBe('-1,234원')
+    expect(won(0)).toBe('0원')
+  })
   it('reads whole-won amounts exactly in Korean units', () => {
     expect(koreanWon(10000000000)).toBe('100억원')
     expect(koreanWon(50000000)).toBe('5,000만원')

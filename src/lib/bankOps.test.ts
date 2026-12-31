@@ -49,7 +49,7 @@ describe('bank-scale amounts', () => {
     expect(bankAmount(140_000_000_000_000)).toBe('140조원')
     expect(bankAmount(855_000_000_000)).toBe('8,550억원')
     expect(bankAmount(150_000_000)).toBe('1.5억원')
-    expect(bankAmount(-57_509)).toBe('−57,509원')
+    expect(bankAmount(-57_509)).toBe('-57,509원')
   })
 })
 

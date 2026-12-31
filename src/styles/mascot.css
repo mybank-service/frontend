@@ -1,0 +1,217 @@
+/* Haedam (해담) mascot palette & accessible micro-animations.
+ * Colors sampled directly from `/brand/mascot-hero.png` for seamless parity across poses. */
+:root {
+  --haedam-fur: #7f756c;
+  --haedam-dark: #494037;
+  --haedam-seam: #6b6259;
+  --haedam-cream: #f4f3ee;
+  --haedam-ink: #232826;
+  --haedam-cheek: #f1a6ab;
+  --haedam-teal: #027a6e;
+  --haedam-teal-dark: #164840;
+  --haedam-coin: #e6a93e;
+  --haedam-coin-rim: #c98b1e;
+  --haedam-lens: #dceae6;
+}
+
+.brand-mascot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: var(--radius-md);
+}
+
+.brand-mascot img,
+.brand-mascot .haedam-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 88%;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 6px 14px rgba(21, 63, 56, 0.08));
+}
+
+.brand-mascot.is-interactive {
+  cursor: pointer;
+}
+
+.brand-mascot.is-interactive:hover img,
+.brand-mascot.is-interactive:hover .haedam-svg {
+  transform: translateY(-3px) rotate(-1.5deg);
+}
+
+.brand-mascot.is-hero img {
+  animation: haedam-float 4.8s ease-in-out infinite;
+}
+
+.brand-mascot .haedam-tail {
+  transform-origin: 106px 138px;
+  animation: haedam-tail-sway 5.2s ease-in-out infinite;
+}
+.brand-mascot .haedam-tail.is-tucked {
+  transform: rotate(-16deg) translate(-4px, -4px);
+  animation: none;
+}
+
+.brand-mascot.is-hello .haedam-wave {
+  transform-origin: 52px 108px;
+  animation: haedam-wave-gentle 3.4s ease-in-out infinite;
+}
+
+.brand-mascot.is-acting img,
+.brand-mascot.is-acting .haedam-svg {
+  animation: haedam-hop 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-mascot.is-acting .haedam-wave {
+  animation: haedam-wave-fast 450ms ease-in-out 2;
+}
+
+.brand-mascot.is-acting .haedam-magnifier {
+  transform-origin: 81px 117px;
+  animation: haedam-scan 700ms ease-in-out;
+}
+
+.brand-mascot.is-acting .haedam-page-flip {
+  transform-origin: 84px 127px;
+  animation: haedam-flip 650ms ease-in-out;
+}
+
+.brand-mascot .haedam-fx-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: haedam-pop 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.brand-mascot .haedam-ear-l.is-droop {
+  transform-origin: 47px 40px;
+  transform: translate(-2px, 5px) rotate(-20deg);
+}
+
+.brand-mascot .haedam-ear-r.is-droop {
+  transform-origin: 119px 40px;
+  transform: translate(2px, 5px) rotate(20deg);
+}
+
+.brand-mascot .haedam-eyes.is-scan {
+  transform: translateX(3px);
+}
+
+@keyframes haedam-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes haedam-tail-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes haedam-wave-gentle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes haedam-wave-fast {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes haedam-hop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-9px) rotate(-2.5deg) scale(1.03);
+  }
+  60% {
+    transform: translateY(-2px) rotate(1.5deg) scale(0.99);
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
+@keyframes haedam-scan {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.07) rotate(-6deg);
+  }
+}
+
+@keyframes haedam-flip {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-0.7);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes haedam-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(6px);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.1) translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1) translateY(-2px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mascot.is-hero img,
+  .brand-mascot .haedam-tail,
+  .brand-mascot.is-hello .haedam-wave,
+  .brand-mascot.is-acting img,
+  .brand-mascot.is-acting .haedam-svg,
+  .brand-mascot.is-acting .haedam-wave,
+  .brand-mascot.is-acting .haedam-magnifier,
+  .brand-mascot.is-acting .haedam-page-flip,
+  .brand-mascot .haedam-fx-pop {
+    animation: none !important;
+  }
+  .brand-mascot.is-interactive:hover img,
+  .brand-mascot.is-interactive:hover .haedam-svg {
+    transform: none;
+  }
+}

@@ -41,7 +41,7 @@ describe('saved strategy helpers', () => {
   })
   it('signs the comparison delta and picks the unit', () => {
     expect(deltaText(200000, 'won')).toBe('+200,000원')
-    expect(deltaText(-1200000, 'won')).toBe('−1,200,000원')
+    expect(deltaText(-1200000, 'won')).toBe('-1,200,000원')
     expect(deltaText(0, 'won')).toBe('차이 없음')
     expect(deltaText(1, metricUnit('warningCount'))).toBe('+1개')
     expect(metricUnit('monthlySurplus')).toBe('won')

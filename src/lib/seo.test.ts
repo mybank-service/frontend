@@ -7,7 +7,7 @@ describe('search engine files', () => {
     expect(normalizeSiteUrl(undefined)).toBeNull()
     expect(normalizeSiteUrl('  ')).toBeNull()
     expect(normalizeSiteUrl('https://bank.example/')).toBe('https://bank.example')
-    expect(normalizeSiteUrl('https://example.org/omb/')).toBe('https://example.org/omb')
+    expect(normalizeSiteUrl('https://example.org/mybank/')).toBe('https://example.org/mybank')
   })
   it('rejects addresses a sitemap cannot use', () => {
     expect(() => normalizeSiteUrl('/relative')).toThrow()
@@ -29,6 +29,19 @@ describe('search engine files', () => {
     expect(xml).toContain('<loc>https://bank.example/about</loc>')
     expect(xml.match(/<url>/g)).toHaveLength(sitemapPaths.length)
     expect(sitemapXml('https://a.example', ['/x?a=1&b=2'])).toContain('/x?a=1&amp;b=2')
+  })
+  it('includes the public product and saving screens', () => {
+    expect(sitemapPaths).toEqual(
+      expect.arrayContaining([
+        '/save',
+        '/products',
+        '/products/deposits',
+        '/products/savings',
+        '/products/housing',
+        '/products/youth',
+        '/products/loans',
+      ]),
+    )
   })
   it('includes every calculator', () => {
     for (const kind of calculatorKinds) expect(sitemapPaths).toContain(`/tools/${kind}`)

@@ -82,8 +82,8 @@ describe('policy terms input', () => {
       description: '상품 설명을 입력해 주세요.',
     })
     expect(readProduct('가'.repeat(101), 'x', form()).errors).toHaveProperty('name')
-    expect(readProduct(' OMB 대출 ', ' 설명 ', form()).input).toEqual({
-      name: 'OMB 대출',
+    expect(readProduct(' 해담 대출 ', ' 설명 ', form()).input).toEqual({
+      name: '해담 대출',
       description: '설명',
       policy: terms,
     })
@@ -185,14 +185,14 @@ describe('administrator errors', () => {
   it('finds a product on sale with the same name ignoring case, as the server compares names', () => {
     const product = (name: string, active: boolean) =>
       ({ id: name, name, active }) as unknown as AdminProduct
-    const products = [product('OMB Loan', false), product('omb loan', true)]
-    expect(findActiveByName(products, ' OMB LOAN ')?.id).toBe('omb loan')
-    expect(findActiveByName([product('OMB Loan', false)], 'OMB Loan')).toBeUndefined()
+    const products = [product('Haedam Loan', false), product('haedam loan', true)]
+    expect(findActiveByName(products, ' HAEDAM LOAN ')?.id).toBe('haedam loan')
+    expect(findActiveByName([product('Haedam Loan', false)], 'Haedam Loan')).toBeUndefined()
   })
 })
 
 describe('product details and reactivation', () => {
-  const current = { name: 'OMB 생활자금 대출', description: '가상 상품 설명입니다.' }
+  const current = { name: '해담 생활자금 대출', description: '가상 상품 설명입니다.' }
   const detail = (version: number, name: string, description = current.description) => ({
     version,
     name,
@@ -201,9 +201,9 @@ describe('product details and reactivation', () => {
   })
 
   it('trims the edit like the server and reports an unchanged edit before sending', () => {
-    expect(readDetails('  OMB 새 이름  ', ` ${current.description} `, current)).toEqual({
+    expect(readDetails('  해담 새 이름  ', ` ${current.description} `, current)).toEqual({
       errors: {},
-      input: { name: 'OMB 새 이름', description: current.description },
+      input: { name: '해담 새 이름', description: current.description },
     })
     expect(readDetails(` ${current.name}`, current.description, current)).toEqual({
       errors: {},
@@ -215,9 +215,9 @@ describe('product details and reactivation', () => {
     })
   })
   it('judges an uncertain details edit from the versions after the one it started from', () => {
-    const input = { name: 'OMB 새 이름', description: current.description }
+    const input = { name: '해담 새 이름', description: current.description }
     expect(detailsOutcome([detail(1, current.name)], 1, input)).toEqual({ state: 'not-applied' })
-    expect(detailsOutcome([detail(2, 'OMB 새 이름'), detail(1, current.name)], 1, input)).toEqual({
+    expect(detailsOutcome([detail(2, '해담 새 이름'), detail(1, current.name)], 1, input)).toEqual({
       state: 'applied',
       version: 2,
     })

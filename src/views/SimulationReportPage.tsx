@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { request } from '../lib/api'
 import { rate, won, wonText } from '../lib/format'
+import { brand } from '../lib/brand'
 import {
   accountKindLabel,
   accountStatus,
@@ -181,7 +182,7 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
               <tr>
                 <th scope="col">계좌</th>
                 <th scope="col">상태</th>
-                <th scope="col">연 금리</th>
+                <th scope="col">기본금리</th>
                 <th scope="col" className="sim-number">
                   넣은 원금
                 </th>
@@ -213,7 +214,11 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
                     <td data-label="상태">
                       <span className={`sim-badge tone-${status.tone}`}>{status.label}</span>
                     </td>
-                    <td data-label="연 금리">{rate(item.annualRate)}%</td>
+                    <td data-label="기본금리">
+                      {item.kind === 'HOUSING_SUBSCRIPTION'
+                        ? '기간별로 다름'
+                        : `${rate(item.annualRate)}%`}
+                    </td>
                     <td data-label="넣은 원금" className="sim-number">
                       {item.principal === null ? '수시입출금' : won(item.principal)}
                     </td>
@@ -236,7 +241,8 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
           </table>
         </div>
         <p className="sim-help">
-          비중은 계좌마다 소수 둘째 자리에서 반올림해 합이 100%와 조금 다를 수 있습니다.
+          비중은 계좌마다 소수 둘째 자리에서 반올림해 합이 100%와 조금 다를 수 있습니다. 기본금리는
+          우대금리를 뺀 약정 금리이고, 이자에는 만기에 받은 우대금리가 들어 있습니다.
         </p>
       </section>
 
@@ -313,9 +319,9 @@ function Report({ report, sandbox }: { report: SimulationReport; sandbox: Sandbo
           만기 후 경과 이율 비교 <small>교육용 가정값</small>
         </h2>
         <p className="sim-help">
-          OMB 모의 운용은 만기일에 원리금을 자동으로 파킹통장에 넣습니다. 실제 은행에서는 만기 후
-          찾지 않은 돈에 약정 금리보다 낮은 만기후이율을 주는 경우가 많습니다. 아래는 만기 지급액을
-          그대로 두었다고 가정한 비교이며 실제 원장에는 반영되지 않습니다.
+          {brand.name} 모의 운용은 만기일에 원리금을 자동으로 파킹통장에 넣습니다. 실제 은행에서는
+          만기 후 찾지 않은 돈에 약정 금리보다 낮은 만기후이율을 주는 경우가 많습니다. 아래는 만기
+          지급액을 그대로 두었다고 가정한 비교이며 실제 원장에는 반영되지 않습니다.
         </p>
         <div className="sim-report-tiers">
           <table className="sim-table">

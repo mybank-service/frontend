@@ -12,6 +12,7 @@ import {
 import type { Product } from '../types'
 import ProductCard from '../components/ProductCard'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
 import '../styles/learning.css'
 
 const journey = [
@@ -95,49 +96,6 @@ function LearningMap() {
   )
 }
 
-function BankingIllustration() {
-  return (
-    <svg className="banking-illustration" viewBox="0 0 380 300" fill="none" aria-hidden="true">
-      <ellipse cx="192" cy="263" rx="147" ry="17" fill="#daeae3" />
-      <path d="M76 241V123L179 65l103 58v118H76Z" fill="#fff" stroke="#b9d5c8" strokeWidth="2" />
-      <path
-        d="m63 125 116-67 117 67"
-        stroke="#198577"
-        strokeWidth="9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M98 139h162v20H98z" fill="#dfede6" />
-      <path d="M114 172v64m42-64v64m46-64v64m43-64v64" stroke="#60a28f" strokeWidth="15" />
-      <path d="M68 245h223v10H68z" fill="#248878" />
-      <path
-        d="m167 107 10 9 19-23"
-        stroke="#258977"
-        strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M285 216c-6-35-1-62 18-87 17 34 17 62-7 87" fill="#84b19b" />
-      <path d="M292 229c-29-5-47-19-50-42 31-1 49 11 53 35" fill="#b7cdb0" />
-      <path d="M293 198v48" stroke="#4b8771" strokeWidth="3" strokeLinecap="round" />
-      <path d="M271 230h47l-6 29h-35l-6-29Z" fill="#f0d48e" />
-      <circle cx="86" cy="72" r="22" fill="#f6d36e" />
-      <path
-        d="M75 72h22m-18-6 4 14 4-13 5 13 4-14"
-        stroke="#a4802c"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M319 88h14m-7-7v14M51 170h11m-5-5v10"
-        stroke="#9ec4af"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-}
 export default function HomePage() {
   const { user } = useAuth()
   const location = useLocation()
@@ -178,19 +136,30 @@ export default function HomePage() {
             <h1>
               은행을 이해하고,
               <br />
-              <strong>내 돈의 계획을 직접 세워 보세요.</strong>
+              <strong>
+                내 돈의 계획을
+                <br />
+                직접 세워 보세요.
+              </strong>
             </h1>
             <p>
               은행업 개념을 배우고 예금·대출을 계산한 뒤,
               <br />
               나의 전략을 세워 가상 시간으로 예·적금을 운용해 봅니다.
             </p>
-            <Link to="/learn" className="banner-link">
-              은행업 학습 시작하기
-              <AppIcon name="arrow" size={18} />
-            </Link>
+            <div className="banner-actions">
+              <Link to="/learn" className="button button-primary">
+                은행업 학습 시작하기
+                <AppIcon name="arrow" size={18} />
+              </Link>
+              <Link to="/tools" className="button button-outline">
+                계산기 둘러보기
+              </Link>
+            </div>
           </div>
-          <BankingIllustration />
+          <div className="haedam-hero-stage">
+            <BrandMascot pose="hero" size={244} />
+          </div>
           <span className="banner-footnote">
             가상 자금·가상 시간으로 진행하는 교육용 서비스입니다.
           </span>
@@ -202,7 +171,9 @@ export default function HomePage() {
           <ol>
             {journey.map((step) => (
               <li key={step.to}>
-                <AppIcon name={step.icon} size={24} />
+                <span className="journey-icon-badge" aria-hidden="true">
+                  <AppIcon name={step.icon} size={20} />
+                </span>
                 <div>
                   <strong>{step.title}</strong>
                   <span>{step.text}</span>
@@ -305,7 +276,7 @@ export default function HomePage() {
             <span className="section-caption">가상 대출상품 조회·신청과 신청 내역 조회</span>
             <h2 id="home-products-title">은행 업무 체험 · 대출 창구</h2>
           </div>
-          <Link to="/products" className="text-button">
+          <Link to="/products/loans" className="text-button">
             전체 상품 보기
             <AppIcon name="plus" size={17} />
           </Link>
@@ -316,7 +287,8 @@ export default function HomePage() {
           </div>
         ) : failed ? (
           <div className="notice">
-            상품 정보를 불러오지 못했습니다. <Link to="/products">상품 조회에서 다시 확인하기</Link>
+            상품 정보를 불러오지 못했습니다.{' '}
+            <Link to="/products/loans">상품 조회에서 다시 확인하기</Link>
           </div>
         ) : products.length ? (
           <div className="product-grid">
@@ -339,7 +311,7 @@ export default function HomePage() {
           <ul>
             <li>
               <Link to="/guide#notice">
-                <span>실제 개인정보와 금융정보를 입력하지 마세요.</span>
+                <span>회원가입과 신청에는 실제 개인정보와 금융정보를 입력하지 마세요.</span>
                 <AppIcon name="chevron" size={15} />
               </Link>
             </li>

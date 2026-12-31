@@ -5,6 +5,7 @@ import App from './App'
 import RouteErrorBoundary from './components/RouteErrorBoundary'
 import { AuthProvider } from './stores/auth'
 import './style.css'
+import './views/insights/report.css'
 
 createRoot(document.getElementById('app')!).render(
   <StrictMode>

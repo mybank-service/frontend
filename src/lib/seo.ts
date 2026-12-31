@@ -1,12 +1,15 @@
 /**
  * Search engine files generated at build time. A sitemap and the robots `Sitemap:` line need
- * absolute URLs, and the public address is not decided yet, so both come from `VITE_SITE_URL`.
+ * absolute URLs, so both come from `VITE_SITE_URL`, the public address of the deployment.
  * Without it the build still ships a robots.txt but no sitemap.xml (see the README).
  */
 
 /** Public, crawlable screens only; every entry must be a route declared in `pageTitle.ts`. */
 export const sitemapPaths = [
   '/',
+  '/spending',
+  '/cards',
+  '/academy',
   '/about',
   '/guide',
   '/terms',
@@ -26,7 +29,13 @@ export const sitemapPaths = [
   '/tools/real-rate',
   '/strategy',
   '/bank-lab',
+  '/save',
   '/products',
+  '/products/deposits',
+  '/products/savings',
+  '/products/housing',
+  '/products/youth',
+  '/products/loans',
 ] as const
 
 /** Account, staff and administrator screens; they need a session and carry no public content. */

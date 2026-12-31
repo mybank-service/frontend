@@ -5,7 +5,7 @@ import { normalizeSiteUrl, robotsTxt, sitemapXml } from './src/lib/seo.ts'
 /** robots.txt always; sitemap.xml and og:url only when the public address is configured. */
 function searchFiles(siteUrl: string | null): Plugin {
   return {
-    name: 'omb-search-files',
+    name: 'mybank-search-files',
     apply: 'build',
     transformIndexHtml() {
       return siteUrl

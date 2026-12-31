@@ -435,7 +435,7 @@
 }
 .bank-confirm-summary {
   margin: 0;
-  border-top: 2px solid var(--brand-dark);
+  border-top: 1px solid var(--border-strong);
 }
 .bank-confirm-summary > div {
   display: grid;

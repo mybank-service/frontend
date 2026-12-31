@@ -1,0 +1,68 @@
+/* Design tokens for Haedam — neutral crisp canvas, deep teal trust tone, restrained brass coin accent. */
+:root {
+  --font-sans:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Core Brand */
+  --brand: #007c6e;
+  --brand-hover: #00665b;
+  --brand-dark: #153f38;
+  --brand-soft: #e8f5f1;
+  --brand-border: #c3ddd4;
+
+  /* Accent (Haedam brass coin — use sparingly for chips, illustration backdrop, and calm notices) */
+  --accent: #e5a93b;
+  --accent-dark: #855609;
+  --accent-soft: #fcf6e7;
+  --accent-border: #ead8ac;
+
+  /* Neutrals & Surfaces */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f2f7f5;
+  --surface-tint: #ebf4f0;
+  --surface-muted: #f5f7f6;
+  --surface-subtle: #fafcfb;
+
+  /* Ink */
+  --text: #192220;
+  --text-secondary: #3f4d48;
+  --muted: #5c6c65;
+  --muted-light: #718079;
+
+  /* Hairlines */
+  --border: #dce4e0;
+  --border-strong: #c2cec8;
+
+  /* Semantic */
+  --success: #1b6b57;
+  --success-soft: #e8f5f0;
+  --success-border: #c5e1d6;
+  --danger: #a43b2e;
+  --danger-soft: #fff4f1;
+  --danger-border: #edd0c8;
+  --info: #1f5f73;
+  --info-soft: #edf6f8;
+  --info-border: #c9e1e7;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Subtle elevation (no heavy drop shadows) */
+  --shadow-xs: 0 1px 2px rgba(21, 63, 56, 0.04);
+  --shadow-sm: 0 4px 16px rgba(21, 63, 56, 0.06);
+  --shadow-md: 0 14px 36px rgba(21, 63, 56, 0.09);
+
+  /* Focus ring */
+  --focus-ring: #6db3a5;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

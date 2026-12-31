@@ -1,7 +1,8 @@
 import { matchPath } from 'react-router-dom'
+import { brand } from './brand'
 import { calculatorInfo, isCalculatorKind } from './learning'
 
-export const siteName = 'Oh My Bank'
+export const siteName = brand.name
 export const notFoundTitle = '페이지를 찾을 수 없음'
 
 type TitleRule = readonly [pattern: string, title: string | ((params: Params) => string)]
@@ -13,6 +14,9 @@ type Params = Readonly<Record<string, string | undefined>>
  */
 const titleRules: readonly TitleRule[] = [
   ['/', '홈'],
+  ['/spending', '소비 분석'],
+  ['/cards', '카드 추천'],
+  ['/academy', '금융 학습'],
   ['/about', '서비스 소개'],
   ['/guide', '이용안내'],
   ['/terms', '이용약관'],
@@ -36,8 +40,16 @@ const titleRules: readonly TitleRule[] = [
   ['/simulation/history', '지난 모의 운용'],
   ['/simulation/history/:id', '모의 운용 리포트'],
   ['/login', '로그인'],
-  ['/my', '나의 대출'],
-  ['/products', '대출상품'],
+  ['/my', '내 계좌'],
+  ['/save', '저축 추천'],
+  ['/products', '상품'],
+  ['/products/deposits', '예금'],
+  ['/products/deposits/:code', '예금 상품'],
+  ['/products/savings', '적금'],
+  ['/products/savings/:code', '적금 상품'],
+  ['/products/housing', '주택청약'],
+  ['/products/youth', '청년 상품'],
+  ['/products/loans', '대출상품'],
   ['/products/:id', '대출 신청'],
   ['/applications/:id', '신청 내역'],
   ['/loans/:id', '대출 상세'],

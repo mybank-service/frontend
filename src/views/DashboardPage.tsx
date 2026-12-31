@@ -9,9 +9,11 @@ import ErrorNotice from '../components/ErrorNotice'
 import ProductCard from '../components/ProductCard'
 import MyLearningSection from '../components/MyLearningSection'
 import MyLoansSection from '../components/MyLoansSection'
+import Accounts, { SimulationAccounts } from './insights/Accounts'
+import type { useReport } from './insights/Report'
 import '../styles/banking-records.css'
 
-export default function DashboardPage() {
+export default function DashboardPage({ report }: { report: ReturnType<typeof useReport> }) {
   const { user } = useAuth()
   const [applications, setApplications] = useState<LoanApplication[]>([])
   const [products, setProducts] = useState<Product[]>([])
@@ -51,10 +53,19 @@ export default function DashboardPage() {
     <>
       <section className="page-title bank-title-actions">
         <div>
-          <h1>나의 대출</h1>
-          <p>{user?.name}님의 대출 신청 내역과 진행 상태를 확인하세요.</p>
+          <h1>내 계좌</h1>
+          <p>{user?.name}님의 계좌와 모의 예·적금, 대출을 한곳에서 확인하세요.</p>
         </div>
-        <Link to="/products" className="button button-primary">
+      </section>
+
+      <div className="report my-accounts">
+        <Accounts model={report} />
+        <SimulationAccounts />
+      </div>
+
+      <section className="section-heading my-loans" id="loans" aria-labelledby="my-loans-title">
+        <h2 id="my-loans-title">대출</h2>
+        <Link to="/products/loans" className="button button-primary">
           대출상품 알아보기
           <AppIcon name="arrow" size={17} />
         </Link>
@@ -124,7 +135,7 @@ export default function DashboardPage() {
             <AppIcon name="document" size={30} />
             <h3>아직 신청한 대출이 없습니다.</h3>
             <p>상품별 금리와 한도를 확인하고 대출을 신청해 보세요.</p>
-            <Link to="/products" className="button button-outline">
+            <Link to="/products/loans" className="button button-outline">
               대출상품 조회
             </Link>
           </div>
@@ -196,7 +207,7 @@ export default function DashboardPage() {
             <h2 id="bank-dashboard-products-title">대출상품 안내</h2>
             <p>금리, 한도, 기간을 비교하고 원하는 상품을 선택하세요.</p>
           </div>
-          <Link to="/products" className="text-button">
+          <Link to="/products/loans" className="text-button">
             전체 상품
             <AppIcon name="chevron" size={15} />
           </Link>

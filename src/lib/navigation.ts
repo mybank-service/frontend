@@ -2,7 +2,8 @@ import type { Role } from '../types'
 
 /**
  * Only return an internal destination; a new customer has no preexisting private records, so
- * registration continues only to the simulation start screen (with any plan prefill) or `/my`.
+ * registration continues only to the simulation start screen (with any plan prefill), a public
+ * spending, savings or product screen, or `/my`.
  * An administrator returns to the product management screen they were sent away from, and staff
  * to the review screen.
  */
@@ -18,8 +19,7 @@ export function destinationAfterAuthentication(
     return internal && (isAdminPath(internal) || isStaffPath(internal)) ? internal : '/staff'
   // Staff return to the review screen they were sent away from; customer pages are not theirs.
   if (role !== 'CUSTOMER') return internal && isStaffPath(internal) ? internal : '/staff'
-  if (registering)
-    return internal === '/simulation' || internal?.startsWith('/simulation?') ? internal : '/my'
+  if (registering) return internal && continuesAfterRegistration(internal) ? internal : '/my'
   if (!internal || internal === '/') return '/my'
   return internal
 }
@@ -29,8 +29,35 @@ export function destinationAfterAuthentication(
  * `redirect`. It must be a page load, not a route.
  */
 export function staffLoginHref(redirect: string | null) {
-  const start = '/api/v1/auth/staff/login/oh-my-auth'
+  const start = '/api/v1/auth/staff/login/staff-auth'
   return redirect ? `${start}?redirect=${encodeURIComponent(redirect)}` : start
+}
+
+/** Sign-in address that comes back to the screen it was opened from. */
+export function loginPath({
+  pathname,
+  search,
+  hash,
+}: {
+  pathname: string
+  search: string
+  hash: string
+}) {
+  // The sign-in screen itself keeps the destination it already has.
+  const from =
+    pathname === '/login' ? new URLSearchParams(search).get('redirect') : pathname + search + hash
+  return from && from !== '/' ? `/login?redirect=${encodeURIComponent(from)}` : '/login'
+}
+
+function continuesAfterRegistration(path: string) {
+  // The browser resolves `..`, so the check runs on the path it would really open.
+  const { pathname } = new URL(path, 'http://internal')
+  return ['/simulation', '/save', '/spending'].includes(pathname) || isProductsPath(pathname)
+}
+
+/** Screens under the 상품 main menu item; card matching is one of the product kinds. */
+export function isProductsPath(path: string) {
+  return path === '/products' || path.startsWith('/products/') || path === '/cards'
 }
 
 export function isStaffPath(path: string) {

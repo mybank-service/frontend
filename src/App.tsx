@@ -1,14 +1,24 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from './stores/auth'
-import BrandLogo from './components/BrandLogo'
+import BrandLogo, { BrandMark } from './components/BrandLogo'
+import { brand } from './lib/brand'
 import AppIcon from './components/AppIcon'
 import ErrorNotice from './components/ErrorNotice'
-import HomePage from './views/HomePage'
+import Report, { useReport } from './views/insights/Report'
+const Academy = lazy(() => import('./views/HomePage'))
 import './styles/legal.css'
 import AdminAccessDenied from './components/AdminAccessDenied'
-import { anchorId, destinationAfterAuthentication, isAdminPath } from './lib/navigation'
+import {
+  anchorId,
+  destinationAfterAuthentication,
+  isAdminPath,
+  isProductsPath,
+  loginPath,
+} from './lib/navigation'
+import { saveFlow } from './lib/accounts'
 import { calculatorInfo, calculatorKinds } from './lib/learning'
+import type { MatchMemory } from './lib/savingsMatch'
 import { documentTitle, notFoundTitle, routeTitle } from './lib/pageTitle'
 import { scrollToElementWhenReady } from './lib/scroll'
 import RouteErrorBoundary from './components/RouteErrorBoundary'
@@ -18,6 +28,12 @@ const AuthPage = lazy(() => import('./views/AuthPage'))
 const DashboardPage = lazy(() => import('./views/DashboardPage'))
 const ProductsPage = lazy(() => import('./views/ProductsPage'))
 const ProductPage = lazy(() => import('./views/ProductPage'))
+const ProductHubPage = lazy(() => import('./views/products/ProductHubPage'))
+const SavingsListPage = lazy(() => import('./views/products/SavingsListPage'))
+const SavingsProductPage = lazy(() => import('./views/products/SavingsProductPage'))
+const HousingPage = lazy(() => import('./views/products/HousingPage'))
+const YouthPage = lazy(() => import('./views/products/YouthPage'))
+const SavePage = lazy(() => import('./views/save/SavePage'))
 const ApplicationPage = lazy(() => import('./views/ApplicationPage'))
 const LoanPage = lazy(() => import('./views/LoanPage'))
 const StaffPage = lazy(() => import('./views/StaffPage'))
@@ -78,9 +94,42 @@ function Protected({
 }
 const adminRoute = (page: ReactNode) => <Protected admin>{page}</Protected>
 export default function App() {
+  const { user } = useAuth()
+  const { key } = useLocation()
+  const id = user?.id
+  const [match, setMatch] = useState<{ id?: string; memory: MatchMemory; leftAt?: string }>({
+    id,
+    memory: {},
+  })
+  // Signing in keeps what a guest typed; a sign-out or an expired session clears it.
+  if (match.id !== id)
+    setMatch(match.id ? { id, memory: {}, leftAt: key } : { id, memory: match.memory })
+  return <Site key={id ?? 'guest'} memory={match.memory} leftAt={match.leftAt} />
+}
+/** `leftAt` is the history entry that was open when the previous account was signed out. */
+function Site({ memory, leftAt }: { memory: MatchMemory; leftAt?: string }) {
+  const report = useReport(() => {
+    memory.current = undefined
+  })
+  const { data, bank, merged } = report
+  const flow = useMemo(() => saveFlow({ data, bank, merged }), [data, bank, merged])
+  const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
   const { user, ready, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
+  // That entry can carry the previous account's amounts for a form to start from. The address
+  // stays when nobody is signed in, because the same customer may sign in again and return to it.
+  const shown =
+    location.key === leftAt
+      ? { ...location, search: user ? '' : location.search, state: null }
+      : location
+  useEffect(() => {
+    // A sign-out that already moved on to another screen has replaced or left the entry. An entry
+    // opened from outside has no key of its own; the router calls it `default`.
+    if (location.key !== leftAt || (window.history.state?.key ?? 'default') !== leftAt) return
+    const { pathname, search, hash } = shown
+    void navigate({ pathname, search, hash }, { replace: true, state: null })
+  }, [])
   const [loggingOut, setLoggingOut] = useState(false)
   const [logoutError, setLogoutError] = useState<unknown>(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -91,6 +140,8 @@ export default function App() {
   const role = user
     ? { CUSTOMER: '고객', REVIEWER: '심사 담당자', ADMIN: '운영 관리자' }[user.role]
     : ''
+  const reporting = ['/', '/spending', '/cards'].includes(location.pathname)
+  const inProducts = isProductsPath(location.pathname)
   const knownTitle = routeTitle(location.pathname, location.search)
   // Other roles only see the access notice on an administrator path, so the title stays generic.
   const title = !knownTitle
@@ -142,69 +193,63 @@ export default function App() {
     menuButton.current?.focus()
   }
   return (
-    <div className="bank-site">
+    <div
+      className={
+        'bank-site modern' + (reporting ? ' reports' : '') + (dark && reporting ? ' night' : '')
+      }
+    >
       <a className="skip-link" href="#main">
         본문 바로가기
       </a>
       <header className="bank-header">
-        <div className="bank-utility content-width">
-          <span className="bank-simulation">은행업 학습·모의 서비스</span>
-          <div>
-            {user ? (
-              <>
-                <span className="utility-user">
-                  <strong>{user.name}</strong>님<span className="utility-role">{role}</span>
-                </span>
-                <button disabled={loggingOut} onClick={signOut}>
-                  {loggingOut ? '로그아웃 중' : '로그아웃'}
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/login">로그인</Link>
-                <Link to="/login?mode=register">회원가입</Link>
-              </>
-            )}
-            {user && (
-              <Link to="/account" className="utility-guide">
-                내 정보
-              </Link>
-            )}
-            {user && (
-              <Link to={staff ? '/staff' : '/my'} className="utility-guide">
-                {staff ? '직원업무' : '신청조회'}
-              </Link>
-            )}
-            {admin && (
-              <Link to="/admin/products" className="utility-guide">
-                상품관리
-              </Link>
-            )}
-            <Link to="/guide" className="utility-guide">
-              이용안내
-            </Link>
-          </div>
-        </div>
         <div className="bank-gnb content-width">
           <BrandLogo />
           <nav aria-label="주 메뉴" className="bank-main-nav">
-            <NavLink to="/learn">은행업 학습</NavLink>
-            <NavLink to="/tools">계산기</NavLink>
-            <NavLink to="/strategy">나의 전략</NavLink>
-            <NavLink to="/simulation">모의 운용</NavLink>
-            <NavLink to="/products">업무 체험</NavLink>
+            <NavLink to="/" end>
+              <AppIcon name="home" />홈
+            </NavLink>
+            <NavLink to="/spending">
+              <AppIcon name="chart" />
+              소비 분석
+            </NavLink>
+            <Link
+              to="/products"
+              className={inProducts ? 'active' : undefined}
+              aria-current={inProducts ? 'page' : undefined}
+            >
+              <AppIcon name="layers" />
+              상품
+            </Link>
+            <NavLink to="/save">
+              <AppIcon name="target" />
+              저축 추천
+            </NavLink>
+            <NavLink to="/tools">
+              <AppIcon name="calculator" />
+              계산기
+            </NavLink>
           </nav>
-          <button
-            className="all-menu-button"
-            ref={menuButton}
-            aria-label="전체메뉴"
-            aria-expanded={menuOpen}
-            aria-controls="all-menu"
-            onClick={() => setMenuOpen(true)}
-          >
-            <AppIcon name="menu" size={25} />
-            <span>전체메뉴</span>
-          </button>
+          <div className="user-tools">
+            {reporting && (
+              <button
+                aria-label={dark ? '라이트 모드' : '다크 모드'}
+                onClick={() => setDark(!dark)}
+              >
+                <AppIcon name={dark ? 'sun' : 'moon'} size={21} />
+              </button>
+            )}
+            <Link to={user ? '/account' : loginPath(location)}>{user ? '내 정보' : '로그인'}</Link>
+            <button
+              className="all-menu-button"
+              ref={menuButton}
+              aria-label="전체메뉴"
+              aria-expanded={menuOpen}
+              aria-controls="all-menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <AppIcon name="menu" size={25} />
+            </button>
+          </div>
         </div>
       </header>
       <dialog
@@ -228,9 +273,26 @@ export default function App() {
           }}
         >
           <section>
-            <h3>배우기</h3>
-            <Link to="/learn">은행업 개념 학습</Link>
-            <Link to="/glossary">은행 용어 사전</Link>
+            <h3>상품</h3>
+            <Link to="/products">상품 홈</Link>
+            <Link to="/products/deposits">예금</Link>
+            <Link to="/products/savings">적금</Link>
+            <Link to="/products/housing">주택청약</Link>
+            <Link to="/products/youth">청년 상품</Link>
+            <Link to="/products/loans">대출</Link>
+            <Link to="/cards">카드 추천</Link>
+          </section>
+          <section>
+            <h3>내 계좌와 소비</h3>
+            <Link to="/">홈</Link>
+            {!staff && <Link to="/my">내 계좌</Link>}
+            <Link to="/spending">소비 분석</Link>
+          </section>
+          <section>
+            <h3>저축</h3>
+            <Link to="/save">저축 추천</Link>
+            <Link to="/strategy">나의 전략 세우기</Link>
+            <Link to="/simulation">예·적금 모의 운용 (고객 로그인)</Link>
           </section>
           <section>
             <h3>계산기</h3>
@@ -243,14 +305,17 @@ export default function App() {
             <Link to="/bank-lab">은행 경영 시뮬레이터</Link>
           </section>
           <section>
-            <h3>전략·운용</h3>
-            <Link to="/strategy">나의 전략 세우기</Link>
-            <Link to="/simulation">예·적금 모의 운용 (고객 로그인)</Link>
+            <h3>금융 학습</h3>
+            <Link to="/academy">학습 홈</Link>
+            <Link to="/learn">은행업 개념 학습</Link>
+            <Link to="/glossary">은행 용어 사전</Link>
           </section>
           <section>
             <h3>은행 업무 체험</h3>
-            <Link to="/products">대출상품 조회·신청</Link>
-            <Link to={staff ? '/staff' : '/my'}>{staff ? '직원 업무 범위' : '나의 신청 조회'}</Link>
+            <Link to="/products/loans">대출상품 조회·신청</Link>
+            <Link to={staff ? '/staff' : '/my#loans'}>
+              {staff ? '직원 업무 범위' : '대출 신청 내역'}
+            </Link>
             {staff && <Link to="/staff/reviews">대출 심사</Link>}
             {staff && <Link to="/staff/loans">대출 계정 조회</Link>}
             {admin && (
@@ -271,6 +336,28 @@ export default function App() {
             <Link to="/notice">서비스 고지</Link>
             <Link to="/terms">이용약관</Link>
             <Link to="/privacy">개인정보 처리방침</Link>
+          </section>
+          <section>
+            <h3>내 계정</h3>
+            {user ? (
+              <>
+                <Link to="/account">
+                  {user.name}님 · {role}
+                </Link>
+                <button
+                  className="signout"
+                  disabled={loggingOut}
+                  onClick={() => {
+                    closeMenu()
+                    void signOut()
+                  }}
+                >
+                  로그아웃
+                </button>
+              </>
+            ) : (
+              <Link to={loginPath(location)}>로그인</Link>
+            )}
             {!user && <Link to="/login?mode=register">회원가입</Link>}
             {user && <Link to="/account">{staff ? '내 정보' : '내 정보·비밀번호 변경'}</Link>}
           </section>
@@ -281,7 +368,7 @@ export default function App() {
         className={`bank-main content-width ${location.pathname === '/' ? 'home-main' : ''}`}
         tabIndex={-1}
       >
-        {location.pathname !== '/' && (
+        {!reporting && (
           <nav className="bank-breadcrumb" aria-label="현재 위치">
             <Link to="/" aria-label="홈">
               <AppIcon name="home" size={14} />
@@ -304,8 +391,14 @@ export default function App() {
                 </div>
               }
             >
-              <Routes>
-                <Route path="/" element={<HomePage />} />
+              <Routes location={shown}>
+                <Route path="/" element={<Report key="home" view="home" model={report} />} />
+                <Route
+                  path="/spending"
+                  element={<Report key="spending" view="spending" model={report} />}
+                />
+                <Route path="/cards" element={<Report key="cards" view="cards" model={report} />} />
+                <Route path="/academy" element={<Academy />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/guide" element={<GuidePage />} />
                 <Route path="/terms" element={<LegalDocumentPage code="TERMS" />} />
@@ -395,11 +488,31 @@ export default function App() {
                   path="/my"
                   element={
                     <Protected>
-                      <DashboardPage />
+                      <DashboardPage report={report} />
                     </Protected>
                   }
                 />
-                <Route path="/products" element={<ProductsPage />} />
+                <Route path="/save" element={<SavePage flow={flow} memory={memory} />} />
+                <Route path="/products" element={<ProductHubPage />} />
+                <Route
+                  path="/products/deposits"
+                  element={<SavingsListPage key="deposits" kind="deposits" />}
+                />
+                <Route
+                  path="/products/savings"
+                  element={<SavingsListPage key="savings" kind="savings" />}
+                />
+                <Route
+                  path="/products/deposits/:code"
+                  element={<SavingsProductPage key={location.pathname} kind="deposits" />}
+                />
+                <Route
+                  path="/products/savings/:code"
+                  element={<SavingsProductPage key={location.pathname} kind="savings" />}
+                />
+                <Route path="/products/housing" element={<HousingPage />} />
+                <Route path="/products/youth" element={<YouthPage />} />
+                <Route path="/products/loans" element={<ProductsPage />} />
                 <Route path="/products/:id" element={<ProductPage key={location.pathname} />} />
                 <Route
                   path="/applications/:id"
@@ -496,13 +609,13 @@ export default function App() {
           <nav className="footer-links" aria-label="하단 메뉴">
             <Link to="/about">서비스 소개</Link>
             <Link to="/guide#notice">시뮬레이션 안내</Link>
-            <Link to="/learn">은행업 학습</Link>
+            <Link to="/academy">금융 학습</Link>
             <Link to="/glossary">용어 사전</Link>
             <Link to="/tools">계산기</Link>
             <Link to="/strategy">나의 전략</Link>
             <Link to="/simulation">모의 운용</Link>
-            <Link to="/products">대출 업무 체험</Link>
-            <Link to={staff ? '/staff' : '/my'}>{staff ? '직원업무' : '신청조회'}</Link>
+            <Link to="/products/loans">대출 업무 체험</Link>
+            <Link to={staff ? '/staff' : '/my'}>{staff ? '직원업무' : '내 계좌'}</Link>
           </nav>
           <nav className="footer-links footer-legal" aria-label="약관 및 정책">
             <Link to="/terms">이용약관</Link>
@@ -513,16 +626,23 @@ export default function App() {
           </nav>
           <div className="footer-bottom">
             <div>
-              <strong>Oh My Bank</strong>
-              <p>은행업을 배우고 계산하고 가상 시간으로 예·적금을 운용해 보는 교육용 모의 서비스</p>
-              <small>© {new Date().getFullYear()} Oh My Bank. All rights reserved.</small>
+              <span className="footer-brand-row">
+                <BrandMark size={20} />
+                <strong>{brand.name}</strong>
+              </span>
+              <p>{brand.description}</p>
+              <small>
+                © {new Date().getFullYear()} {brand.name}. All rights reserved.
+              </small>
             </div>
             <p className="footer-disclaimer">
-              실제 금융상품 판매·추천·대출 중개·자금 이동을 제공하지 않습니다.
+              {brand.notice}
               <br />
-              계산·전략 결과는 공개된 교육용 규칙의 결과이며 금융 자문이 아닙니다.
+              카드 추천과 저축 추천에서 추천하는 상품은 모두 가상입니다.
               <br />
-              실제 개인정보와 금융정보는 입력하지 마세요.
+              계산·전략 결과는 공개된 교육용 규칙의 결과입니다.
+              <br />
+              회원가입과 신청에는 실제 개인정보와 금융정보를 입력하지 마세요.
             </p>
           </div>
         </div>

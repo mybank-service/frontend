@@ -20,7 +20,7 @@ const result: WithdrawalResult = {
 
 describe('withdrawal form checks', () => {
   it('needs the current password and the exact upper-case phrase', () => {
-    expect(withdrawalErrors({ currentPassword: 'OmbDemo123!', confirm: 'WITHDRAW' })).toEqual({})
+    expect(withdrawalErrors({ currentPassword: 'MyBankDemo123!', confirm: 'WITHDRAW' })).toEqual({})
     expect(WITHDRAWAL_CONFIRM_PHRASE).toBe('WITHDRAW')
     const errors = withdrawalErrors({ currentPassword: '', confirm: 'withdraw' })
     expect(Object.keys(errors).sort()).toEqual(['confirm', 'currentPassword'])
@@ -71,7 +71,7 @@ describe('withdrawal request', () => {
       .mockResolvedValueOnce(Response.json(result))
     vi.stubGlobal('fetch', fetch)
     await expect(
-      withdrawAccount({ currentPassword: 'OmbDemo123!', confirm: 'WITHDRAW' }),
+      withdrawAccount({ currentPassword: 'MyBankDemo123!', confirm: 'WITHDRAW' }),
     ).resolves.toEqual(result)
     expect(fetch.mock.calls[1]?.[0]).toBe('/api/v1/account/withdrawal')
     const init = fetch.mock.calls[1]?.[1] as RequestInit & { headers: Record<string, string> }
@@ -79,7 +79,7 @@ describe('withdrawal request', () => {
     expect(init.headers['X-CSRF-TOKEN']).toBe('csrf-one')
     expect(init.headers['Idempotency-Key']).toBeUndefined()
     expect(JSON.parse(init.body as string)).toEqual({
-      currentPassword: 'OmbDemo123!',
+      currentPassword: 'MyBankDemo123!',
       confirm: 'WITHDRAW',
     })
   })

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { ApiError } from './api'
 import {
+  accountKindLabel,
   accountStatus,
   advanceBody,
+  eventTypeLabel,
   installmentStatus,
   productLabel,
   reusesRequestKey,
@@ -34,6 +36,12 @@ describe('labels for server codes', () => {
   it('marks a missed installment and an early close as warnings', () => {
     expect(installmentStatus('MISSED').tone).toBe('warn')
     expect(accountStatus('CLOSED_EARLY').tone).toBe('warn')
+  })
+  it('names the housing account, its close and the money it pays', () => {
+    expect(accountKindLabel('HOUSING_SUBSCRIPTION')).toBe('청약통장')
+    expect(accountStatus('CLOSED').label).toBe('해지')
+    expect(transactionTypeLabel('CLOSE_PAYOUT')).toBe('해지 지급')
+    expect(eventTypeLabel('CLOSED')).toBe('해지')
   })
   it('names rate-table products by kind and term and leaves other codes alone', () => {
     expect(productLabel('TD_12')).toBe('정기예금 12개월')

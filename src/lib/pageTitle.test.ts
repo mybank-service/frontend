@@ -13,7 +13,7 @@ function declaredRoutes() {
 
 describe('route titles', () => {
   it('formats the document title with the service name', () => {
-    expect(documentTitle('은행업 학습')).toBe('은행업 학습 | Oh My Bank')
+    expect(documentTitle('은행업 학습')).toBe('은행업 학습 | 해담')
   })
   it('names the main public screens', () => {
     expect(routeTitle('/')).toBe('홈')
@@ -23,6 +23,22 @@ describe('route titles', () => {
     expect(routeTitle('/glossary')).toBe('용어 사전')
     expect(routeTitle('/guide')).toBe('이용안내')
     expect(routeTitle('/products/abc')).toBe('대출 신청')
+  })
+  it('names every product screen and keeps loan details at their old address', () => {
+    for (const [path, title] of [
+      ['/products', '상품'],
+      ['/products/deposits', '예금'],
+      ['/products/deposits/a', '예금 상품'],
+      ['/products/savings', '적금'],
+      ['/products/savings/a', '적금 상품'],
+      ['/products/housing', '주택청약'],
+      ['/products/youth', '청년 상품'],
+      ['/products/loans', '대출상품'],
+      ['/save', '저축 추천'],
+      ['/cards', '카드 추천'],
+      ['/my', '내 계좌'],
+    ])
+      expect(routeTitle(path), path).toBe(title)
   })
   it('uses the calculator name and falls back for an unknown calculator', () => {
     for (const kind of calculatorKinds)

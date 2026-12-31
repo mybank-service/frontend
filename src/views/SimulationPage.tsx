@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ApiError, request } from '../lib/api'
 import { rate, won } from '../lib/format'
-import { fetchRules, parseWholeNumber, type RuleProduct, type Rules } from '../lib/learning'
+import { parseWholeNumber } from '../lib/learning'
 import {
   accountKindLabel,
   accountStatus,
@@ -15,22 +15,31 @@ import {
   simDate,
   simulationErrorMessage,
   simulationPrefill,
-  subscribableProducts,
   transactionTypeLabel,
   upcomingTypeLabel,
   type AdvanceResult,
   type AdvanceStep,
   type CreateSandboxRequest,
-  type OpenAccountRequest,
   type Processed,
   type Sandbox,
+  type SimAccount,
   type SimulationDraft,
 } from '../lib/simulation'
+import {
+  accountRate,
+  lostFullPayment,
+  preferentialName,
+  preferentialStatus,
+  wantedSearch,
+} from '../lib/simulationProducts'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
 import ConfirmDialog from '../components/ConfirmDialog'
 import ErrorNotice from '../components/ErrorNotice'
+import { LostFullPayment } from '../components/sim/Preferentials'
 import SimField from '../components/sim/SimField'
 import { useSimCommand, type SimCommand, type SimOutcome } from '../components/sim/useSimCommand'
+import OpenAccountPanel from './SimulationOpenPanel'
 import '../styles/simulation.css'
 
 type View =
@@ -92,8 +101,8 @@ export default function SimulationPage() {
         <div>
           <h1>모의 운용</h1>
           <p>
-            가상 자금과 가상 날짜로 파킹통장·정기예금·적금을 운용하며 이자·세금·만기·중도해지를 겪어
-            봅니다.
+            가상 자금과 가상 날짜로 파킹통장·예금·적금·청약통장을 운용하며 이자·세금·만기·해지를
+            겪어 봅니다.
           </p>
         </div>
         <Link className="button button-outline" to="/simulation/history">
@@ -106,7 +115,7 @@ export default function SimulationPage() {
       </p>
       {closedAccount && view.kind === 'active' && (
         <p className="sim-flash" role="status">
-          <AppIcon name="check" size={16} /> {closedAccount} 계좌를 중도해지했습니다. 수령액은
+          <AppIcon name="check" size={16} /> {closedAccount} 계좌를 해지했습니다. 수령액은
           파킹통장에 입금되었습니다.
         </p>
       )}
@@ -155,6 +164,7 @@ function CreateSandbox({
   const location = useLocation()
   const navigate = useNavigate()
   const [prefill] = useState(() => simulationPrefill(location.state, location.search))
+  const wanted = wantedSearch(location.search)
   const [draft, setDraft] = useState<SimulationDraft>(prefill.draft)
   const [checked, setChecked] = useState(false)
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({})
@@ -202,12 +212,22 @@ function CreateSandbox({
       return
     }
     // Drop the strategy hand-off so a reload does not offer it again.
-    if (location.search || location.state) void navigate('/simulation', { replace: true })
+    if (location.search || location.state) void navigate(`/simulation${wanted}`, { replace: true })
     onCreated(outcome.value)
   }
 
   return (
     <div className="sim-create-layout">
+      <div className="sim-create-intro">
+        <BrandMascot pose="inspect" size={106} />
+        <div>
+          <h2>모의 운용을 시작하기 전에 조건을 확인하세요</h2>
+          <p>
+            초기 가상 자금·월 급여·급여일을 정하면 파킹통장이 열립니다. 날짜는 직접 진행하기 전까지
+            움직이지 않습니다.
+          </p>
+        </div>
+      </div>
       {closed && (
         <section className="sim-panel sim-closed" aria-labelledby="sim-closed-title">
           <h2 id="sim-closed-title">모의 운용을 종료했습니다</h2>
@@ -251,6 +271,11 @@ function CreateSandbox({
             <AppIcon name="info" size={16} /> 나의 전략에 입력한 현금성 자산과 월 소득으로
             채웠습니다. 바꿔서 시작해도 됩니다.
             {prefill.adjusted.length > 0 && ' 모의 운용 한도를 넘는 금액은 한도로 맞췄습니다.'}
+          </p>
+        )}
+        {wanted && (
+          <p className="sim-flash">
+            <AppIcon name="info" size={16} /> 시작하면 고른 상품의 가입 창이 이어서 열려요.
           </p>
         )}
         <ErrorNotice error={error} message={simulationErrorMessage(error)} />
@@ -313,8 +338,11 @@ function Dashboard({
   onClosed: (sandbox: Sandbox) => void
   refresh: () => Promise<void>
 }) {
+  const location = useLocation()
+  const navigate = useNavigate()
   const { run, pending } = useSimCommand()
   const [processed, setProcessed] = useState<Processed | null>(null)
+  const [lost, setLost] = useState<SimAccount[]>([])
   const [advanceError, setAdvanceError] = useState<unknown>(null)
   const [closeOpen, setCloseOpen] = useState(false)
   const [closeChecked, setCloseChecked] = useState(false)
@@ -355,6 +383,12 @@ function Dashboard({
       setAdvanceError,
     )
     if (!result) return
+    const before = new Set(sandbox.accounts.filter(lostFullPayment).map((account) => account.id))
+    setLost(
+      result.sandbox.accounts.filter(
+        (account) => lostFullPayment(account) && !before.has(account.id),
+      ),
+    )
     onSandbox(result.sandbox)
     setProcessed(result.processed)
   }
@@ -415,7 +449,7 @@ function Dashboard({
             <dd>{won(summary.parkingBalance)}</dd>
           </div>
           <div>
-            <dt>정기예금·적금</dt>
+            <dt>예금·적금·청약</dt>
             <dd>{won(summary.savingsBalance)}</dd>
           </div>
           <div>
@@ -452,8 +486,8 @@ function Dashboard({
           <div className="sim-panel-heading">
             <h2 id="sim-advance-title">시간 진행</h2>
             <p id="sim-advance-help">
-              진행하는 동안 급여·적금 자동이체·만기 지급·이자 결산이 날짜 순서대로 처리됩니다.
-              진행한 날짜는 되돌릴 수 없습니다.
+              진행하는 동안 급여·자동이체·만기 지급·이자 결산이 날짜 순서대로 처리됩니다. 진행한
+              날짜는 되돌릴 수 없습니다.
             </p>
           </div>
           <div className="sim-advance" role="group" aria-labelledby="sim-advance-title">
@@ -480,7 +514,11 @@ function Dashboard({
           )}
           <ErrorNotice error={advanceError} message={simulationErrorMessage(advanceError)} />
           {processed && (
-            <ProcessedPanel processed={processed} onDismiss={() => setProcessed(null)} />
+            <ProcessedPanel
+              processed={processed}
+              lost={lost}
+              onDismiss={() => setProcessed(null)}
+            />
           )}
           <h3 className="sim-subheading">다가오는 일정</h3>
           {sandbox.upcoming.length ? (
@@ -510,6 +548,11 @@ function Dashboard({
           sandbox={sandbox}
           busy={busy}
           pending={pending === 'open'}
+          search={wantedSearch(location.search)}
+          onSearchUsed={() =>
+            // A reload or coming back must not open the dialog again.
+            void navigate('/simulation', { replace: true, state: { keepScroll: true } })
+          }
           onOpen={async (body, setError) => {
             const result = await command(
               'open',
@@ -523,7 +566,7 @@ function Dashboard({
               setError,
             )
             if (result) onSandbox(result)
-            return !!result
+            return result
           }}
         />
       </div>
@@ -556,6 +599,7 @@ function Dashboard({
             <tbody>
               {sandbox.accounts.map((account) => {
                 const status = accountStatus(account.status)
+                const shown = accountRate(account)
                 return (
                   <tr key={account.id}>
                     <th scope="row" data-label="상품" className="sim-account-name">
@@ -564,11 +608,21 @@ function Dashboard({
                       {account.monthlyAmount !== null && (
                         <small>월 {won(account.monthlyAmount)}</small>
                       )}
+                      <AccountConditions account={account} />
                     </th>
-                    <td data-label="연 금리">{rate(account.annualRate)}%</td>
+                    <td data-label="연 금리">
+                      <span>
+                        {rate(shown.rate)}%
+                        {shown.note && <small className="sim-cell-note">{shown.note}</small>}
+                      </span>
+                    </td>
                     <td data-label="가입일">{simDate(account.openedOn)}</td>
                     <td data-label="만기일">
-                      {account.maturityDate ? simDate(account.maturityDate) : '-'}
+                      {account.maturityDate
+                        ? simDate(account.maturityDate)
+                        : account.kind === 'HOUSING_SUBSCRIPTION'
+                          ? '없음'
+                          : '-'}
                     </td>
                     <td data-label="잔액" className="sim-number">
                       {won(account.balance)}
@@ -748,11 +802,38 @@ function Dashboard({
   )
 }
 
-function ProcessedPanel({ processed, onDismiss }: { processed: Processed; onDismiss: () => void }) {
+/** Conditions in one line under the account name; the account page explains each of them. */
+export function AccountConditions({ account }: { account: SimAccount }) {
+  if (!account.preferentials?.length || account.status === 'CLOSED_EARLY') return null
+  return (
+    <>
+      <small>
+        우대{' '}
+        {account.preferentials
+          .map(
+            ({ code, status }) => `${preferentialName(code)} ${preferentialStatus(status).label}`,
+          )
+          .join(', ')}
+      </small>
+      <LostFullPayment account={account} />
+    </>
+  )
+}
+
+function ProcessedPanel({
+  processed,
+  lost,
+  onDismiss,
+}: {
+  processed: Processed
+  /** Accounts whose full-payment rate this advance took away. */
+  lost: SimAccount[]
+  onDismiss: () => void
+}) {
   const items: [string, number, boolean][] = [
     ['급여 입금', processed.salaryCount, false],
-    ['적금 자동이체', processed.transferCount, false],
-    ['적금 미납', processed.missedTransferCount, processed.missedTransferCount > 0],
+    ['자동이체', processed.transferCount, false],
+    ['미납', processed.missedTransferCount, processed.missedTransferCount > 0],
     ['만기 지급', processed.maturityCount, false],
     ['파킹 이자 결산', processed.interestSettlementCount, false],
   ]
@@ -775,215 +856,16 @@ function ProcessedPanel({ processed, onDismiss }: { processed: Processed; onDism
           </li>
         ))}
       </ul>
+      {lost.map((account) => (
+        <p key={account.id} className="sim-missed">
+          {account.name}: 미납이 생겨 빠짐없이 납입 우대가 사라졌어요.
+        </p>
+      ))}
       {processed.missedTransferCount > 0 && (
         <p className="sim-missed">
-          파킹통장 잔액이 모자라 적금 회차가 미납되었습니다. 미납 회차는 이자 대상이 아닙니다.
+          파킹통장 잔액이 모자라 자동이체가 미납되었습니다. 미납 회차는 이자 대상이 아닙니다.
         </p>
       )}
     </div>
-  )
-}
-
-function OpenAccountPanel({
-  sandbox,
-  busy,
-  pending,
-  onOpen,
-}: {
-  sandbox: Sandbox
-  busy: boolean
-  pending: boolean
-  onOpen: (body: OpenAccountRequest, setError: (error: unknown) => void) => Promise<boolean>
-}) {
-  const [rules, setRules] = useState<Rules | null>(null)
-  const [rulesError, setRulesError] = useState<unknown>(null)
-  const [rulesReload, setRulesReload] = useState(0)
-  const [productCode, setProductCode] = useState('')
-  const [amount, setAmount] = useState('')
-  const [checked, setChecked] = useState(false)
-  const [confirming, setConfirming] = useState<OpenAccountRequest | null>(null)
-  const [error, setError] = useState<unknown>(null)
-  const [opened, setOpened] = useState('')
-
-  useEffect(() => {
-    const controller = new AbortController()
-    setRulesError(null)
-    fetchRules(controller.signal)
-      .then((result) => {
-        if (controller.signal.aborted) return
-        setRules(result)
-        setProductCode((current) => current || subscribableProducts(result.products)[0]?.code || '')
-      })
-      .catch((cause) => {
-        if (!controller.signal.aborted) setRulesError(cause)
-      })
-    return () => controller.abort()
-  }, [rulesReload])
-
-  const products = rules ? subscribableProducts(rules.products) : []
-  const product: RuleProduct | undefined = products.find((item) => item.code === productCode)
-  const installment = product?.kind === 'INSTALLMENT_SAVINGS'
-  const value = parseWholeNumber(amount)
-  const parking = sandbox.summary.parkingBalance
-  const amountError = !product
-    ? ''
-    : value === null
-      ? '금액을 원 단위 정수로 입력해 주세요.'
-      : value < product.minAmount || value > product.maxAmount
-        ? `${won(product.minAmount)}부터 ${won(product.maxAmount)}까지 입력해 주세요.`
-        : value > parking
-          ? `파킹통장 잔액(${won(parking)})보다 많습니다. ${installment ? '1회차 납입액' : '예치 원금'}은 파킹통장에서 이체됩니다.`
-          : ''
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setChecked(true)
-    setOpened('')
-    if (!product || value === null || amountError) return
-    setError(null)
-    setConfirming({ productCode: product.code, amount: value })
-  }
-
-  return (
-    <section className="sim-panel" aria-labelledby="sim-open-title">
-      <div className="sim-panel-heading">
-        <h2 id="sim-open-title">상품 가입</h2>
-        <p>
-          모의 금리표의 정기예금·적금에 가입합니다. 금리는 교육용 가정값이며 가입 금액은
-          파킹통장에서 이체됩니다.
-        </p>
-      </div>
-      {rulesError ? (
-        <div className="sim-load-error">
-          <ErrorNotice error={rulesError} message="모의 상품 금리표를 불러오지 못했습니다." />
-          <button
-            type="button"
-            className="button button-outline small"
-            onClick={() => setRulesReload((count) => count + 1)}
-          >
-            다시 불러오기
-          </button>
-        </div>
-      ) : !rules ? (
-        <p className="sim-empty-note" role="status">
-          모의 상품 금리표를 불러오고 있습니다.
-        </p>
-      ) : (
-        <form onSubmit={submit} noValidate>
-          <fieldset className="sim-products">
-            <legend>상품 선택</legend>
-            {products.map((item) => (
-              <label
-                key={item.code}
-                className={item.code === productCode ? 'sim-product selected' : 'sim-product'}
-              >
-                <input
-                  type="radio"
-                  name="sim-product"
-                  value={item.code}
-                  checked={item.code === productCode}
-                  onChange={() => {
-                    setProductCode(item.code)
-                    setChecked(false)
-                  }}
-                />
-                <span className="sim-product-name">{item.name}</span>
-                <span className="sim-product-rate">연 {rate(item.annualRate)}%</span>
-                <span className="sim-product-range">
-                  {item.kind === 'INSTALLMENT_SAVINGS' ? '월 ' : ''}
-                  {won(item.minAmount)} ~ {won(item.maxAmount)}
-                </span>
-              </label>
-            ))}
-          </fieldset>
-          {product && (
-            <SimField
-              id="sim-open-amount"
-              label={installment ? '월 납입액' : '예치 원금'}
-              unit="원"
-              money
-              value={amount}
-              onChange={(text) => {
-                setAmount(text)
-                setOpened('')
-              }}
-              error={checked ? amountError || undefined : undefined}
-              help={
-                <>
-                  {won(product.minAmount)} ~ {won(product.maxAmount)} · 현재 파킹통장 잔액{' '}
-                  {won(parking)}
-                </>
-              }
-            />
-          )}
-          {opened && (
-            <p className="sim-flash" role="status">
-              <AppIcon name="check" size={16} /> {opened}에 가입했습니다.
-            </p>
-          )}
-          <div className="sim-form-actions">
-            <button type="submit" className="button button-primary" disabled={busy || !product}>
-              가입 내용 확인
-            </button>
-          </div>
-        </form>
-      )}
-      <ConfirmDialog
-        open={!!confirming}
-        title="이 조건으로 가입할까요?"
-        confirmLabel="가입"
-        pendingLabel="가입하는 중…"
-        pending={pending}
-        onConfirm={() => {
-          if (!confirming || !product) return
-          const name = product.name
-          void onOpen(confirming, setError).then((ok) => {
-            if (!ok) return
-            setConfirming(null)
-            setAmount('')
-            setChecked(false)
-            setOpened(name)
-          })
-        }}
-        onClose={() => setConfirming(null)}
-      >
-        <ErrorNotice error={error} message={simulationErrorMessage(error)} />
-        {confirming && product && (
-          <>
-            <dl className="bank-confirm-summary">
-              <div>
-                <dt>상품</dt>
-                <dd>{product.name}</dd>
-              </div>
-              <div>
-                <dt>기간</dt>
-                <dd>{product.termMonths}개월</dd>
-              </div>
-              <div>
-                <dt>연 금리</dt>
-                <dd>{rate(product.annualRate)}% (교육용 가정값, 단리)</dd>
-              </div>
-              <div>
-                <dt>{installment ? '월 납입액' : '예치 원금'}</dt>
-                <dd>{won(confirming.amount)}</dd>
-              </div>
-              <div>
-                <dt>가입일</dt>
-                <dd>{simDate(sandbox.currentDate)} (가상 날짜)</dd>
-              </div>
-              <div>
-                <dt>출금 계좌</dt>
-                <dd>파킹통장 (잔액 {won(parking)})</dd>
-              </div>
-            </dl>
-            <p className="sim-help">
-              {installment
-                ? '가입일에 1회차를 이체하고, 매월 같은 날 파킹통장에서 자동이체합니다. 그날 잔액이 모자라면 그 회차는 미납으로 남고 다시 시도하지 않습니다.'
-                : '만기일에 원금과 세후 이자가 파킹통장으로 자동 입금됩니다. 만기 전에 해지하면 낮은 중도해지이율이 적용됩니다.'}
-            </p>
-          </>
-        )}
-      </ConfirmDialog>
-    </section>
   )
 }

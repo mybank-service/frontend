@@ -9,6 +9,7 @@ import {
   type Rules,
 } from '../lib/learning'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
 import ErrorNotice from '../components/ErrorNotice'
 import SourceList from '../components/SourceList'
 import '../styles/banking-products.css'
@@ -32,13 +33,16 @@ export default function ToolsPage() {
   return (
     <>
       <header className="page-title">
-        <div>
-          <h1>계산기</h1>
-          <p>
-            예금·적금·대출·DSR·목표 저축과 거치·변동금리, 금리 시나리오, 계좌 설계, 실질금리를
-            숫자로 확인합니다. 모든 계산은 공개된 규칙으로 서버가 하고, 화면은 그 결과만 보여
-            줍니다.
-          </p>
+        <div className="page-title-mascot">
+          <BrandMascot pose="thinking" size={102} />
+          <div>
+            <h1>계산기</h1>
+            <p>
+              예금·적금·대출·DSR·목표 저축과 거치·변동금리, 금리 시나리오, 계좌 설계, 실질금리를
+              숫자로 확인합니다. 모든 계산은 공개된 규칙으로 서버가 하고, 화면은 그 결과만 보여
+              줍니다.
+            </p>
+          </div>
         </div>
       </header>
       <ul className="tools-hub">

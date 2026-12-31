@@ -1,15 +1,11 @@
-export const won = (value: number) =>
-  new Intl.NumberFormat('ko-KR', {
-    style: 'currency',
-    currency: 'KRW',
-    maximumFractionDigits: 0,
-  }).format(value)
+/** Exact won amount, e.g. 10,253,800원 or -1,234원. */
+export const won = (value: number) => `${new Intl.NumberFormat('ko-KR').format(value)}원`
+/** The same text under the name the calculators and product screens use. */
+export const wonText = won
 export const compactWon = (value: number) =>
   value >= 100000000
     ? `${new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 }).format(value / 100000000)}억원`
     : `${new Intl.NumberFormat('ko-KR').format(value / 10000)}만원`
-/** Whole-won amount for statements and result tables, e.g. 10,253,800원. */
-export const wonText = (value: number) => `${new Intl.NumberFormat('ko-KR').format(value)}원`
 /** Exact Korean reading of a whole-won amount, e.g. 123만 4,567원. */
 export const koreanWon = (value: number) => {
   const group = new Intl.NumberFormat('ko-KR')

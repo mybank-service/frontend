@@ -1,12 +1,19 @@
 import { Link } from 'react-router-dom'
 import AppIcon from '../components/AppIcon'
+import BrandMascot from '../components/BrandMascot'
 import ProgressSteps from '../components/ProgressSteps'
+import { brand } from '../lib/brand'
 export default function GuidePage() {
   return (
     <>
       <header className="page-title">
-        <h1>이용안내</h1>
-        <p>Oh My Bank를 이용하기 전에 확인해 주세요.</p>
+        <div className="page-title-mascot">
+          <BrandMascot pose="hello" size={96} />
+          <div>
+            <h1>이용안내</h1>
+            <p>{brand.name}을 이용하기 전에 확인해 주세요.</p>
+          </div>
+        </div>
       </header>
       <nav className="guide-index" aria-label="이용안내 목차">
         <a href="#service">서비스 구성</a>
@@ -18,18 +25,45 @@ export default function GuidePage() {
         <div className="section-heading">
           <div>
             <h2>서비스 구성</h2>
-            <p>은행업을 배우고, 숫자로 확인하고, 내 전략을 세우고, 가상 시간으로 운용해 봅니다.</p>
+            <p>
+              내 계좌와 돈 흐름을 보고, 남는 돈에 맞는 상품을 찾아요. 금융 학습과 모의 운용도 이용할
+              수 있어요.
+            </p>
           </div>
         </div>
         <dl className="guide-scope">
           <div>
             <dt>
-              <Link to="/learn">배우기</Link>
+              <Link to="/">홈</Link>
             </dt>
             <dd>
-              은행업 개념(분류·핵심 설명·계산 예시·흔한 오해·체크리스트·출처), 개념별 확인 문제,
-              은행 <Link to="/glossary">용어 사전</Link>. 로그인 없이 이용합니다.
+              내 계좌와 잔액, 들어온 돈과 나간 돈을 먼저 보여 줘요. 로그인하면 연습용 가짜 은행의
+              가상 계좌를 연결할 수 있어요. 불러온 내역은 저장하지 않아요.
             </dd>
+          </div>
+          <div>
+            <dt>
+              <Link to="/spending">소비 분석</Link>
+            </dt>
+            <dd>
+              은행 내역, CSV, 직접 입력으로 지출을 분석해요. CSV와 직접 입력은 브라우저에서만
+              처리하고, 모든 내역은 새로고침하면 사라져요.
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Link to="/products">상품</Link>
+            </dt>
+            <dd>
+              예금·적금·대출·카드는 가상 상품이에요. 주택청약과 청년 상품은 실제 제도를 안내하고
+              모의로 계산해요.
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Link to="/save">저축 추천</Link>
+            </dt>
+            <dd>들어온 돈에서 쓴 돈을 뺀 남는 돈으로 얼마를 모을 수 있는지 알아봐요.</dd>
           </div>
           <div>
             <dt>
@@ -38,6 +72,15 @@ export default function GuidePage() {
             <dd>
               정기예금·적금·대출 상환 일정·DSR·목표 저축. 계산은 서버가 공개 규칙 BANK_RULES_V1로
               하며 로그인 없이 이용합니다.
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Link to="/learn">배우기</Link>
+            </dt>
+            <dd>
+              은행업 개념(분류·핵심 설명·계산 예시·흔한 오해·체크리스트·출처), 개념별 확인 문제,
+              은행 <Link to="/glossary">용어 사전</Link>. 로그인 없이 이용합니다.
             </dd>
           </div>
           <div>
@@ -60,7 +103,7 @@ export default function GuidePage() {
           </div>
           <div>
             <dt>
-              <Link to="/products">은행 업무 체험</Link>
+              <Link to="/products/loans">은행 업무 체험</Link>
             </dt>
             <dd>
               가상 대출상품 조회·신청과 본인 신청 내역·모의 심사 결과 조회(고객), 모의 심사
@@ -79,7 +122,7 @@ export default function GuidePage() {
             <span>01</span>
             <h3>상품 조건 확인</h3>
             <p>대출상품에서 금리, 신청 가능한 금액과 기간, 상환방식을 확인합니다.</p>
-            <Link to="/products" className="text-button">
+            <Link to="/products/loans" className="text-button">
               상품 조회
               <AppIcon name="chevron" size={14} />
             </Link>
@@ -93,8 +136,8 @@ export default function GuidePage() {
             <span>03</span>
             <h3>접수·심사 결과 확인</h3>
             <p>
-              접수 후 나의 대출에서 신청 조건과 진행 상태를, 모의 심사가 끝나면 승인 시 확정
-              조건이나 거절 안내를 조회합니다.
+              접수 후 내 계좌에서 신청 조건과 진행 상태를, 모의 심사가 끝나면 승인 시 확정 조건이나
+              거절 안내를 조회합니다.
             </p>
             <Link to="/my" className="text-button">
               신청 조회
@@ -124,8 +167,8 @@ export default function GuidePage() {
           <div>
             <dt>다루지 않음</dt>
             <dd>
-              실제 금리 수집·비교, 실제 상품 추천·광고·중개, 실제 계좌·이체·인증서, 주식·펀드·외환
-              모의투자
+              실제 금리 수집·비교, 실제 금융상품 추천·광고·중개, 실제 계좌·이체·인증서,
+              주식·펀드·외환 모의투자
             </dd>
           </div>
         </dl>
@@ -139,8 +182,8 @@ export default function GuidePage() {
           <div>
             <strong>실제 금융거래가 발생하지 않습니다.</strong>
             <p>
-              OMB는 은행업 학습용 모의 서비스입니다. 금융상품을 판매·추천하거나 대출을 중개하지
-              않으며, 실제 금융기관·신용정보와 연결하지 않습니다.
+              {brand.name}은 은행업 학습용 모의 서비스입니다. 실제 금융상품을 판매·추천하거나 대출을
+              중개하지 않으며, 실제 금융기관·신용정보와 연결하지 않습니다.
             </p>
           </div>
         </div>
@@ -155,11 +198,11 @@ export default function GuidePage() {
           </li>
           <li>
             계산기와 나의 전략의 결과는 공개된 교육용 규칙의 계산 결과입니다. 실제 은행의
-            이자·상환액과 원 단위로 다를 수 있으며 금융 자문이나 상품 추천이 아닙니다.
+            이자·상환액과 원 단위로 다를 수 있으며 금융 자문이나 실제 금융상품 추천이 아닙니다.
           </li>
           <li>모의 운용의 계좌·거래는 가상 원장이며 실제 자금이 이동하지 않습니다.</li>
           <li>
-            대출 접수 결과가 불분명하면 다시 신청하기 전에 나의 대출에서 신청 내역을 먼저 확인해
+            대출 접수 결과가 불분명하면 다시 신청하기 전에 내 계좌에서 신청 내역을 먼저 확인해
             주세요.
           </li>
           <li>다른 사람과 기기를 함께 사용하는 경우 이용 후 로그아웃해 주세요.</li>
